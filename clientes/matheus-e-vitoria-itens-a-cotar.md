@@ -21,7 +21,7 @@
 
 **Dia 31/12 — Paris**
 - Reserva de horário na Notre-Dame (gratuita) — **09h30**
-- Ingresso para a Sainte-Chapelle — **11h00** (a 5 min a pé da Notre-Dame; vitrais com luz do dia)
+- Ingresso combinado Sainte-Chapelle + Conciergerie (Civitatis) — **11h00** (€34 por pessoa, tarifa para não residentes no EEE; o site oficial está esgotado)
 
 **Dia 03/01 — Lucerna 💍**
 - Bilhete do funicular Gütschbahn — **13h00**

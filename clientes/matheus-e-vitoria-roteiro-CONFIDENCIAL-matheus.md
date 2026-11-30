@@ -101,8 +101,10 @@ Alsácia, o vinho quente costuma ser branco.
 - **20h00** — Jantar perto da Torre (região da Rue Cler / 7º distrito).
 
 ## 31/12 (qui) — Paris: Île de la Cité · Réveillon
-- **Manhã** — **Notre-Dame** (reaberta em dez/2024, entrada gratuita) e **Sainte-Chapelle**
-  (vitrais), na Île de la Cité. Depois, Pont Neuf e Quartier Latin.
+- **09h30** — **Notre-Dame** (reaberta em dez/2024, entrada gratuita).
+- **11h00** — **Sainte-Chapelle** (vitrais) e, ao lado, a **Conciergerie**, o palácio medieval
+  onde Maria Antonieta ficou presa (ingresso combinado).
+- Depois, Pont Neuf e Quartier Latin.
 - Almoço e **tarde de descanso** — a noite vai ser longa.
 - **Noite** — **Réveillon com os amigos.**
 
