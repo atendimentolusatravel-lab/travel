@@ -22,6 +22,21 @@
 > (Victoria-Jungfrau) · Zurique 05–06/01 · volta ZRH 06/01 10h45 → CDG → GIG 21h25.
 > Roteiro completo: `matheus-e-vitoria-roteiro-CONFIDENCIAL-matheus.md`. As seções abaixo
 > sobre KLM, Londres e Zurique às 06h50 ficaram superadas.
+
+### Checklist interno (não vai no roteiro do cliente) — 30/11
+- [ ] Apartamento em Paris a partir de 26/12? (anotação de 12/11 dizia "a partir do dia 29")
+- [ ] **Almoço do pedido 03/01 às 13h30** no Restaurant Lumières — o site informa almoço
+      das 12h às 14h: confirmar que aceitam reserva às 13h30 com menu completo. Fecha
+      seg/ter de 02/11/2026 a 23/03/2027; domingo funciona.
+- [ ] Louvre (30/12) e Versalhes (29/12) **com visita guiada em português** — o casal faz
+      questão do Louvre guiado.
+- [ ] 🎁 **Spa no Victoria-Jungfrau = presente surpresa da agência.** Não aparece no roteiro.
+      Reservar com o hotel (sugestão: 04/01 entre 16h30 e 19h, no tempo livre a dois).
+- [ ] Victoria-Jungfrau: check-in antecipado e avisar do noivado.
+- [ ] Hotel Royal Luzern como "Family Room" — confirmar.
+- [ ] Ingressos com horário: Sainte-Chapelle, Torre Eiffel, Arco do Triunfo, Lindt.
+- [ ] Conexão de 1h40 em CDG (T2F → T2E) com controle de passaporte.
+- [ ] Seguro viagem (Schengen).
 ---
 
 ## ✈️ Aéreo cotado (KLM, econômica) — 18/11
