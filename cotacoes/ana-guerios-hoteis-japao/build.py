@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera src/index.html — cotação de hospedagem · Milton e Luciana · 2 adultos · Japão · 26/12/2026 a 20/01/2027.
+"""Gera src/index.html — cotação de hospedagem · Ana Carolina Guérios · 2 adultos · Japão · 26/12/2026 a 20/01/2027.
 
 Fonte: tabela do fornecedor enviada pela agência em 30/11/2026 (valores em BRL, totais por estada, 1 quarto, 2 adultos).
 A tabela traz Niseko "31/01/2027 - 03/01/2027"; tratado como 31/12/2026 a 03/01/2027 (erro de digitação: a estada
@@ -216,8 +216,8 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<title>Japão — Milton e Luciana · Lusa Travel</title>
-<meta property="og:title" content="Japão — Milton e Luciana">
+<title>Japão — Ana Carolina Guérios · Lusa Travel</title>
+<meta property="og:title" content="Japão — Ana Carolina Guérios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -231,7 +231,7 @@ html = f"""<!DOCTYPE html>
     <div class="eyebrow">Cotação de hospedagem</div>
     <h1>JAPÃO <span class="amp">·</span> TÓQUIO, NISEKO, FUJI, KYOTO <span class="amp">&amp;</span> OSAKA</h1>
     <div class="accent-line"></div>
-    <p class="hero-sub"><b>Milton e Luciana</b> · 2 adultos — <b>26 de dezembro de 2026 a 20 de janeiro de 2027</b></p>
+    <p class="hero-sub"><b>Ana Carolina Guérios</b> · 2 adultos — <b>26 de dezembro de 2026 a 20 de janeiro de 2027</b></p>
     <div class="hero-img">
       {capa}
     </div>

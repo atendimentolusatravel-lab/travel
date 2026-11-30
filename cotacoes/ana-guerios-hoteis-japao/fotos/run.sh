@@ -3,7 +3,7 @@
 # Uso: bash run.sh <sha>   (os scripts vêm do jsDelivr fixados no commit)
 set -x
 SHA=$1
-B=https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@$SHA/cotacoes/milton-luciana-japao/fotos
+B=https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@$SHA/cotacoes/ana-guerios-hoteis-japao/fotos
 mkdir -p /tmp/w && cd /tmp/w
 for f in sites.js escolha.py complemento.py booking.json; do curl -sfL -o $f $B/$f || exit 1; done
 cp booking.json /tmp/bk.json; cp escolha.py /tmp/escolha.py

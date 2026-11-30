@@ -69,7 +69,7 @@ for hid, h in BK.items():
             continue
         vistos.add(u)
         try:
-            b, ct = get(u, ref="https://cotacao-milton-luciana-japao.vercel.app/")
+            b, ct = get(u, ref="https://cotacao-ana-guerios-hoteis.vercel.app/")
             im = Image.open(io.BytesIO(b)).convert("RGB")
         except Exception as e:
             print("ERR", hid, src, str(e)[:80], file=sys.stderr); continue
