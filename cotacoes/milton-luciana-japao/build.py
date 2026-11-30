@@ -91,7 +91,8 @@ H = {
                      aviso="Os banhos termais não aceitam hóspedes com tatuagens visíveis."),
     "hoshinoya": dict(fid="g:hoshinoya-fuji", nome="HOSHINOYA Fuji", loc="Kawaguchiko, na encosta sobre o lago · glamping de luxo",
                       quarto="Quarto Mountain View, 2 camas de solteiro", regime=SEM, valor=7733.00, noites=2,
-                      bom="Cabines com terraço e vista para o lago, lareira na floresta e atividades ao ar livre: o jeito mais diferente de dormir perto do Fuji."),
+                      bom="Cabines com terraço e vista para o lago, lareira na floresta e atividades ao ar livre: o jeito mais diferente de dormir perto do Fuji.",
+                      aviso="O hotel serve café da manhã, mas ele não está incluído na tarifa: pode ser pedido como box breakfast, servido no próprio hotel, ou tomado direto no restaurante do hotel."),
     "tenyu": dict(fid="1867624", nome="Hakone Kowakien Ten-yu", loc="Hakone · ryokan 5★ · nota 9,1",
                   quarto="Quarto Superior com banheira termal ao ar livre, 2 camas de solteiro", regime=CAFE, valor=9004.00, noites=2,
                   bom="Banheira de água termal privativa ao ar livre no quarto, vista para as montanhas de Hakone, spa, piscina e café da manhã em buffet.",
@@ -269,8 +270,9 @@ html = f"""<!DOCTYPE html>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p>Condições confirmadas no fechamento.</p>
-        <p class="sm">Para parcelamento, consulte-nos.</p>
+        <p>Todos os hotéis podem ser parcelados em <b>até 10x sem acréscimos</b>.</p>
+        <p>Pagamento via <b>Pix</b>: <b>3% de desconto</b>.</p>
+        <p class="sm">Os valores finais são confirmados na data do fechamento, de acordo com o câmbio do dia.</p>
       </div>
       <div class="box">
         <h4>Referência</h4>
@@ -287,7 +289,7 @@ html = f"""<!DOCTYPE html>
       </ul>
       <h4>Observações</h4>
       <ul>
-        <li>Chatrium Niseko e HOSHINOYA Fuji são sem café da manhã. No Hakone Gora KARAKU, o regime de refeições ainda será confirmado.</li>
+        <li>Chatrium Niseko é sem café da manhã. No HOSHINOYA Fuji, o café da manhã é pago à parte: box breakfast servido no hotel ou no restaurante do hotel. No Hakone Gora KARAKU, o regime de refeições ainda será confirmado.</li>
         <li>The Blossom Hibiya (26 a 31/12), Always Niseko e Chatrium Niseko têm cancelamento com multa.</li>
         <li>No Mercure Niseko Resort, o quarto cotado tem 3 camas de solteiro.</li>
         <li>No Monte Fuji, Fuji Lake Hotel e HOSHINOYA ficam no Lago Kawaguchi; Ten-yu e KARAKU ficam em Hakone, a outra base clássica para ver o Fuji, com acesso mais direto a Tóquio.</li>
