@@ -16,14 +16,12 @@
 
 **Dia 30/12 — Paris**
 - ⭐ Visita guiada em português ao Museu do Louvre + ingresso — **09h00** (abertura; salas mais vazias)
-- Ingresso para o terraço do Arco do Triunfo — **16h30** (pega o pôr do sol e as luzes da Champs-Élysées)
+- ⭐ Ingresso para a Torre Eiffel – topo pelos elevadores + taça de champanhe — **18h30** (€121,40 para 2 adultos; Paris iluminada)
+- Ingresso para o terraço do Arco do Triunfo (opcional) — **16h00**
 
 **Dia 31/12 — Paris**
 - Reserva de horário na Notre-Dame (gratuita) — **09h30**
 - Ingresso para a Sainte-Chapelle — **11h00** (a 5 min a pé da Notre-Dame; vitrais com luz do dia)
-
-**Dia 01/01 — Paris**
-- ⭐ Ingresso para a Torre Eiffel até o topo — **16h30** (vista de dia, pôr do sol e a cidade acendendo)
 
 **Dia 03/01 — Lucerna 💍**
 - Bilhete do funicular Gütschbahn — **13h00**

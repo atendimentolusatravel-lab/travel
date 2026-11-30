@@ -88,13 +88,17 @@ Alsácia, o vinho quente costuma ser branco.
   monumentos iluminados de uma vez.
 - Jantar em Saint-Germain-des-Prés.
 
-## 30/12 (qua) — Paris: Louvre e Champs-Élysées
-- **Manhã** — **Museu do Louvre com visita guiada em português** (~2h30): Mona Lisa,
+## 30/12 (qua) — Paris: Louvre, Champs-Élysées e Torre Eiffel à noite
+- **09h00** — **Museu do Louvre com visita guiada em português** (~2h30): Mona Lisa,
   Vênus de Milo, Vitória de Samotrácia.
-- Almoço.
-- **Tarde** — Caminhada: Jardim das Tulherias → Place de la Concorde → **Champs-Élysées**
-  decorada para o Natal → **Arco do Triunfo**, subindo ao terraço no pôr do sol (~17h).
-- Noite livre.
+- **12h30** — Almoço.
+- **14h00** — Caminhada: Jardim das Tulherias → Place de la Concorde → **Champs-Élysées**
+  decorada para o Natal → **Arco do Triunfo** (por fora).
+  Opcional: subir ao terraço do Arco por volta das 16h.
+- **~16h30** — Pausa: café ou descanso no apartamento.
+- **18h30 — 🥂 Torre Eiffel: subida ao topo pelos elevadores, com taça de champanhe.**
+  Paris toda iluminada lá de cima. Chegar à entrada uns 20 min antes, por causa da revista.
+- **20h00** — Jantar perto da Torre (região da Rue Cler / 7º distrito).
 
 ## 31/12 (qui) — Paris: Île de la Cité · Réveillon
 - **Manhã** — **Notre-Dame** (reaberta em dez/2024, entrada gratuita) e **Sainte-Chapelle**
@@ -102,14 +106,13 @@ Alsácia, o vinho quente costuma ser branco.
 - Almoço e **tarde de descanso** — a noite vai ser longa.
 - **Noite** — **Réveillon com os amigos.**
 
-## 01/01 (sex) — Paris: Montmartre e Torre Eiffel
+## 01/01 (sex) — Paris: Montmartre
 > Louvre e Versalhes fecham; muitas lojas e restaurantes também. Reservar o jantar.
 
-- Manhã livre para descansar.
-- **14h00** — **Montmartre**: Sacré-Cœur, Place du Tertre e as ruelas do bairro.
-- **16h30** — **Torre Eiffel**, subindo ao entardecer (pôr do sol ~17h). Comprar o ingresso
-  com antecedência e confirmar o funcionamento em 01/01.
-- Jantar.
+- Manhã livre para descansar depois do Réveillon.
+- **14h00** — **Montmartre**: Place du Tertre, as ruelas e as escadarias do bairro.
+- **~16h30** — **Sacré-Cœur** e o pôr do sol na escadaria, com a vista de Paris (~17h).
+- Jantar em Montmartre.
 
 ## 02/01 (sáb) — Paris → Lucerna
 - Café da manhã e check-out.
