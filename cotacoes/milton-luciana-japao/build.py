@@ -50,7 +50,7 @@ def brl(x):
 
 
 BLDG = '<span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span>'
-CAFE, SEM, CONF = "cafe", "sem", "conf"
+CAFE, SEM, CONF, PARTE = "cafe", "sem", "conf", "parte"
 H = {
     # Tóquio · 26–31/12
     "royalgz": dict(fid="10645358", nome="The Royal Park Hotel Ginza 6-chome", loc="Ginza 6-chome, no centro de Ginza · 4★ · nota 8,8",
@@ -90,7 +90,7 @@ H = {
                      bom="Quarto com vista para o Lago Kawaguchi, banhos termais e translado gratuito da estação de Kawaguchiko.",
                      aviso="Os banhos termais não aceitam hóspedes com tatuagens visíveis."),
     "hoshinoya": dict(fid="g:hoshinoya-fuji", nome="HOSHINOYA Fuji", loc="Kawaguchiko, na encosta sobre o lago · glamping de luxo",
-                      quarto="Quarto Mountain View, 2 camas de solteiro", regime=SEM, valor=7733.00, noites=2,
+                      quarto="Quarto Mountain View, 2 camas de solteiro", regime=PARTE, valor=7733.00, noites=2,
                       bom="Cabines com terraço e vista para o lago, lareira na floresta e atividades ao ar livre: o jeito mais diferente de dormir perto do Fuji.",
                       aviso="O hotel serve café da manhã, mas ele não está incluído na tarifa: pode ser pedido como box breakfast, servido no próprio hotel, ou tomado direto no restaurante do hotel."),
     "tenyu": dict(fid="1867624", nome="Hakone Kowakien Ten-yu", loc="Hakone · ryokan 5★ · nota 9,1",
@@ -150,8 +150,8 @@ MAX = round(sum(max(H[k]["valor"] for k in c["hoteis"]) for c in CIDADES), 2)
 assert (MIN, MAX) == (64134.80, 143709.07), (MIN, MAX)
 NOITES = sum(H[c["hoteis"][0]]["noites"] for c in CIDADES)
 assert NOITES == 25
-REG = {CAFE: ("Café da manhã", "ok"), SEM: ("Sem café da manhã", "no"), CONF: ("Regime a confirmar", "no")}
-REGTXT = {CAFE: "café da manhã", SEM: "sem café da manhã", CONF: "regime a confirmar"}
+REG = {CAFE: ("Café da manhã", "ok"), SEM: ("Sem café da manhã", "no"), CONF: ("Regime a confirmar", "no"), PARTE: ("Café da manhã à parte", "no")}
+REGTXT = {CAFE: "café da manhã", SEM: "sem café da manhã", CONF: "regime a confirmar", PARTE: "café da manhã à parte"}
 
 
 def galeria(fid):
