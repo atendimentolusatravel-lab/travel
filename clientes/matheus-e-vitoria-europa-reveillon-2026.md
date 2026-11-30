@@ -15,6 +15,13 @@
 | Perfil | "Cliente mais delicado" — tratar com atenção redobrada |
 | Status | Aéreo KLM cotado (R$ 19.517,28) · aguardando endereço em Paris · cotar hotéis, trens e guias |
 
+
+> **ESTRUTURA FINAL (30/11):** Air France GIG 25/12 23h40 → CDG 26/12 14h45 · Paris
+> 26/12–02/01 (apartamento do amigo) com Colmar 27–28/12 · Lucerna 02–04/01 (pedido no
+> almoço de 03/01, Restaurant Lumières / Château Gütsch) · Interlaken 04–05/01
+> (Victoria-Jungfrau) · Zurique 05–06/01 · volta ZRH 06/01 10h45 → CDG → GIG 21h25.
+> Roteiro completo: `matheus-e-vitoria-roteiro-CONFIDENCIAL-matheus.md`. As seções abaixo
+> sobre KLM, Londres e Zurique às 06h50 ficaram superadas.
 ---
 
 ## ✈️ Aéreo cotado (KLM, econômica) — 18/11
