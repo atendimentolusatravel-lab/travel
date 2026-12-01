@@ -2,9 +2,9 @@
 """Gera src/index.html — cotação de hospedagem · Rodrigo Barrozo · 2 adultos · Barcelona e Andorra · 29/01 a 06/02/2027.
 
 Fonte: tabela do fornecedor enviada pela agência em 01/12/2026 (valores em BRL, totais por estada, 1 quarto, 2 adultos):
-- Barcelona 29–30/01: NH Collection Gran Hotel Calderón R$ 1.937,57 · Hotel Condes de Barcelona R$ 2.641,56
+- Barcelona 29–30/01: NH Collection Gran Hotel Calderón R$ 1.937,57 · Hotel Condes de Barcelona R$ 2.727,27 (quarto Superior; versão 2, antes Confort Atrium R$ 2.641,56)
 - Andorra 30/01–05/02: Andorra Park Hotel R$ 13.717,00 · Casa Serras R$ 15.678,00 · Grand Plaza Hotel & Wellness R$ 18.000,31
-- Barcelona 05–06/02: NH Collection Gran Hotel Calderón R$ 2.323,76 · Hotel Condes de Barcelona R$ 3.601,18
+- Barcelona 05–06/02: NH Collection Gran Hotel Calderón R$ 2.323,76 · Hotel Condes de Barcelona R$ 3.529,45 (quarto Superior; antes R$ 3.601,18)
 Pedido da agência: sem foto de capa, só verde e dourado, sem preto.
 Fotos: fotos/escolha.json (galerias da Booking.com classificadas por fotos/escolha.py e fotos/complemento.py).
 """
@@ -62,7 +62,7 @@ H = {
                      quarto="1 quarto Premium com vista, cama queen", regime=CAFE, valor=1937.57, noites=1,
                      bom="Piscina na cobertura aberta o ano todo, com vista da cidade, academia e bar. A um quarteirão da Casa Batlló e a 10 minutos a pé do Bairro Gótico."),
     "condes": dict(fid="92782", nome="Hotel Condes de Barcelona", loc="Passeig de Gràcia, Eixample · 4★ · nota 8,6",
-                   quarto="1 quarto Confort Atrium, cama queen", regime=CAFE, valor=2641.56, noites=1,
+                   quarto="1 quarto Superior, cama queen", regime=CAFE, valor=2727.27, noites=1,
                    bom="Em um edifício modernista do século XIX no Passeig de Gràcia, com piscina e o bar Alaire no terraço da cobertura. A 200 m da estação Passeig de Gràcia, com trem direto para o aeroporto."),
     "park": dict(fid="16812", nome="Andorra Park Hotel", loc="Centro de Andorra-a-Velha · 5★ · nota 9,2",
                  quarto="1 suíte standard com varanda, cama king", regime=CAFE, valor=13717.00, noites=6,
@@ -75,7 +75,7 @@ H = {
                   bom="Hotel clássico de decoração inglesa, com restaurante gourmet, piano-bar com música ao vivo e o Diamond Spa (1 hora de acesso incluída por dia)."),
 }
 H["calderon2"] = dict(H["calderon"], valor=2323.76, noites=1)
-H["condes2"] = dict(H["condes"], valor=3601.18, noites=1)
+H["condes2"] = dict(H["condes"], valor=3529.45, noites=1)
 CIDADES = [
     dict(nome="Barcelona", datas="29 – 30 JAN · 1 noite", sec="Barcelona · 29 a 30/01", hoteis=["calderon", "condes"]),
     dict(nome="Andorra", datas="30 JAN – 05 FEV · 6 noites", sec="Andorra · 30/01 a 05/02", hoteis=["park", "serras", "plaza"]),
@@ -87,7 +87,7 @@ for c in CIDADES:
 PRINC = [c for c in CIDADES if not c.get("alt")]
 MIN = round(sum(min(H[k]["valor"] for k in c["hoteis"]) for c in PRINC), 2)
 MAX = round(sum(max(H[k]["valor"] for k in c["hoteis"]) for c in PRINC), 2)
-assert (MIN, MAX) == (17978.33, 24243.05), (MIN, MAX)
+assert (MIN, MAX) == (17978.33, 24257.03), (MIN, MAX)
 NOITES = sum(H[c["hoteis"][0]]["noites"] for c in PRINC)
 assert NOITES == 8
 REG = {CAFE: ("Café da manhã", "ok"), SEM: ("Sem café da manhã", "no"), CONF: ("Regime a confirmar", "no"), PARTE: ("Café da manhã à parte", "no")}
