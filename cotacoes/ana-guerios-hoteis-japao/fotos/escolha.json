@@ -322,5 +322,41 @@
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/515416735.jpg?k=989b26b87c80b0c8d9557ff7c0380551fe69b9a3dfbe91ed498eb4ebe7228cd8&o=",
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/271400022.jpg?k=980438c2b17e1cc8dc54342f19fce00ffb2a11dd88aba4e0fe8dc6761d94d1a7&o="
   ]
+ },
+ "1283342": {
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "cafe",
+   "salao",
+   "spa"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/671427257.jpg?k=c609918d6664af09695f782ae6022aee63e3dcd7f4aa91739b5a84ffa4b59b8f&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/444117800.jpg?k=3f0c32681449d9c469cf20094796c3cf9e3ff4a419c2a79bfaf259f081fa82ac&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/591799289.jpg?k=80495fa6bdacac13ac9ff0d93f003f07824f27d9f5e6baa7ea42cdcc3844d1ce&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/627283387.jpg?k=59d80953b3f5425eafef9c04a959d153b185fa3103f1f6b0b86a96d8bfac1f79&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/741407288.jpg?k=de42f2832fc84c8616d3a06d1864d14df405a537b4bf0b3563eb3231f54f131c&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/444117828.jpg?k=c57d08a0384b582cc08415599ce7c3bac463365fb7f648a52623f94516868420&o="
+  ]
+ },
+ "12156833": {
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "cafe",
+   "jardim",
+   "jardim"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/623104784.jpg?k=e57650926f24550ea87f7d8cab1995804b6aa47c53852fbb51ef9a257fa4d5c6&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/574668189.jpg?k=76c0fe7eda02e82af6de425a371d46a97591615926cae5fc4895f027a35ad329&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/623104826.jpg?k=6996c5323b2eb5779ef9db5dc93644026f0bbfd44ea4b3738c5da3690ea63900&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/623104675.jpg?k=b0faeb29ec0e6fdb966591eb37e70b7dc454a2a496d529be8c51b1e08b9ea62b&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/625354893.jpg?k=90896a1c48fa7ff0ed82e9eb8392ee9c1af6c9100006910a4f2d1de436721a7a&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/623104917.jpg?k=6ee4fa15c148bd69b044a5f14e316ecac4eb6bd1d0e002bc1feee7e6b49b9ffe&o="
+  ]
  }
 }

@@ -35,6 +35,8 @@ CSS = (ROOT / "style.part.html").read_text().replace(
     ".aviso{margin-top:10px;padding:9px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00;font-size:.82rem;line-height:1.5}\n"
     ".hgrid.one{grid-template-columns:1fr}\n"
     ".both{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:12px;padding:3px 10px;margin-bottom:8px}\n"
+    ".city-block.alt{background:#f6f3ea;border:1px dashed #cfc6ad;border-radius:14px;padding:18px 18px 20px;margin-top:22px}\n"
+    ".altnote{margin:-6px 0 14px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00}\n"
     ".bom{margin-top:6px;font-size:.84rem;color:var(--ink);line-height:1.55}\n"
     "@media(max-width:720px){.hotel-top{flex-direction:column}.hotel-price{text-align:left}}\n</style>")
 
@@ -128,6 +130,16 @@ H = {
                         quarto="1 quarto Superior, cama king", regime=CAFE, valor=18855.97, noites=3,
                         bom="O hotel mais bem avaliado desta cotação, com piscina coberta, spa e restaurantes de alta gastronomia."),
 }
+HK = dict(nome="Courtyard by Marriott Hakuba", loc="Hakuba, região de Happo, nos Alpes Japoneses · 4★ · nota 9,0",
+          quarto="1 quarto com 2 camas de solteiro", regime=CAFE,
+          bom="Hotel Marriott em Hakuba, a estação de esqui dos Jogos Olímpicos de Inverno de 1998, com banho termal ao ar livre, restaurante, academia e depósito para esquis.",
+          aviso="O quarto cotado tem 2 camas de solteiro, sem cama de casal.")
+H["cyhakuba1"] = dict(HK, fid="1283342", valor=28032.82, noites=3)
+H["cyhakuba2"] = dict(HK, fid="1283342", valor=29874.45, noites=4)
+H["lavigne"] = dict(fid="12156833", nome="Hotel La Vigne Hakuba by Onko Chishin", loc="Hakuba, região de Happo, nos Alpes Japoneses · 5★ · nota 9,1",
+                    quarto="1 quarto standard, 2 camas de solteiro e 1 sofá-cama de solteiro", regime=CAFE, valor=27414.53, noites=4,
+                    bom="Hotel-boutique 5★ em Hakuba, com restaurante, depósito para esquis e translado gratuito.",
+                    aviso="O quarto cotado tem camas de solteiro, sem cama de casal.")
 # Tóquio · 19–20/01: os mesmos hotéis do início, 1 noite (valores da tabela)
 H["royalgz2"] = dict(H["royalgz"], valor=1807.16, noites=1)
 H["caption2"] = dict(H["caption"], valor=1900.00, noites=1)
@@ -136,8 +148,12 @@ H["blossom2"] = dict(H["blossom"], valor=2640.59, noites=1, multa=False)
 CIDADES = [
     dict(nome="Tóquio", datas="26 – 31 DEZ · 5 noites", sec="Tóquio · 26 a 31/12", hoteis=["royalgz", "mitsuigz", "caption", "blossom"]),
     dict(nome="Niseko · Niseko Village", datas="31 DEZ – 03 JAN · 3 noites", sec="Niseko · 31/12 a 03/01", hoteis=["hilton", "greenleaf"]),
+    dict(nome="Alternativa · Hakuba", datas="31 DEZ – 03 JAN · 3 noites", sec="Alternativa · Hakuba · 31/12 a 03/01 · no lugar de Niseko Village", hoteis=["cyhakuba1"], alt=True,
+         nota="Opção a Niseko Village nas mesmas datas, em Hakuba, nos Alpes Japoneses (Nagano). Hakuba fica na ilha principal: para seguir a Niseko em 03/01 é preciso voar até Sapporo."),
     dict(nome="Niseko · Hirafu", datas="03 – 10 JAN · 7 noites", sec="Niseko · 03 a 10/01", hoteis=["always", "mercure", "chatrium"]),
     dict(nome="Monte Fuji · Kawaguchiko ou Hakone", datas="10 – 12 JAN · 2 noites", sec="Monte Fuji · 10 a 12/01", hoteis=["fujilake", "hoshinoya", "tenyu", "karaku"]),
+    dict(nome="Alternativa · Hakuba", datas="10 – 14 JAN · 4 noites", sec="Alternativa · Hakuba · 10 a 14/01 · no lugar do Monte Fuji", hoteis=["lavigne", "cyhakuba2"], alt=True,
+         nota="Opção para 10 a 14/01, no lugar do Monte Fuji. Com Hakuba, a estada em Kyoto fica de 14 a 16/01 e será recotada para 2 noites."),
     dict(nome="Kyoto", datas="12 – 16 JAN · 4 noites", sec="Kyoto · 12 a 16/01", hoteis=["fauchon", "gate", "sixsenses", "mitsuikyoto"]),
     dict(nome="Osaka", datas="16 – 19 JAN · 3 noites", sec="Osaka · 16 a 19/01", hoteis=["osakastation", "ic", "ritz", "fourseasons"]),
     dict(nome="Tóquio · última noite", datas="19 – 20 JAN · 1 noite", sec="Tóquio · 19 a 20/01", hoteis=["royalgz2", "caption2", "mitsuigz2", "blossom2"]),
@@ -145,10 +161,11 @@ CIDADES = [
 for c in CIDADES:
     v = [H[k]["valor"] for k in c["hoteis"]]
     assert v == sorted(v), c["nome"]
-MIN = round(sum(min(H[k]["valor"] for k in c["hoteis"]) for c in CIDADES), 2)
-MAX = round(sum(max(H[k]["valor"] for k in c["hoteis"]) for c in CIDADES), 2)
+PRINC = [c for c in CIDADES if not c.get("alt")]
+MIN = round(sum(min(H[k]["valor"] for k in c["hoteis"]) for c in PRINC), 2)
+MAX = round(sum(max(H[k]["valor"] for k in c["hoteis"]) for c in PRINC), 2)
 assert (MIN, MAX) == (64134.80, 143709.07), (MIN, MAX)
-NOITES = sum(H[c["hoteis"][0]]["noites"] for c in CIDADES)
+NOITES = sum(H[c["hoteis"][0]]["noites"] for c in PRINC)
 assert NOITES == 25
 REG = {CAFE: ("Café da manhã", "ok"), SEM: ("Sem café da manhã", "no"), CONF: ("Regime a confirmar", "no"), PARTE: ("Café da manhã à parte", "no")}
 REGTXT = {CAFE: "café da manhã", SEM: "sem café da manhã", CONF: "regime a confirmar", PARTE: "café da manhã à parte"}
@@ -179,10 +196,16 @@ def card(k):
 
 def bloco(c):
     cards = "\n".join(card(k) for k in c["hoteis"])
-    return f'''    <div class="city-block">
+    if c.get("alt"):
+        sub = f'<p class="note altnote"><b>Opcional.</b> {c["nota"]}</p>'
+    else:
+        sub = '<p class="note" style="margin:-6px 0 14px"><b>Escolher 1 opção.</b> Da mais em conta para a mais cara.</p>'
+    cls = " alt" if c.get("alt") else ""
+    one = " one" if len(c["hoteis"]) == 1 else ""
+    return f'''    <div class="city-block{cls}">
       <div class="city-head"><h3>{c["nome"]}</h3><span class="dates">{c["datas"]}</span></div>
-      <p class="note" style="margin:-6px 0 14px"><b>Escolher 1 opção.</b> Da mais em conta para a mais cara.</p>
-      <div class="hgrid">
+      {sub}
+      <div class="hgrid{one}">
 {cards}
       </div>
     </div>'''
@@ -196,14 +219,14 @@ def linha(k):
     return f'      <tr><td><b>{h["nome"]}</b><div class="rm">{h["quarto"]} · {REGTXT[h["regime"]]} · {h["noites"]} noite{"s" if h["noites"] > 1 else ""}</div></td><td class="v">{brl(h["valor"])}</td></tr>'
 
 
-rows = "\n".join(sum(([f'      <tr class="sec-row"><td colspan="2">{c["sec"]} · escolher 1</td></tr>'] + [linha(k) for k in c["hoteis"]] for c in CIDADES), []))
+rows = "\n".join(sum(([f'      <tr class="sec-row"><td colspan="2">{c["sec"]}{" · fora do total" if c.get("alt") else " · escolher 1"}</td></tr>'] + [linha(k) for k in c["hoteis"]] for c in CIDADES), []))
 CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="2">{svg}</svg></span><b>{n}</b>&nbsp;{t}</div>')
 chips = "\n      ".join(CHIP.format(**c) for c in [
-    dict(svg='<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', n="5", t="Destinos"),
+    dict(svg='<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', n="6", t="Destinos"),
     dict(svg='<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', n="25", t="Noites"),
     dict(svg='<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="8" r="2.5"/>', n="2", t="Adultos"),
-    dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="21", t="Hotéis"),
+    dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="23", t="Hotéis"),
 ])
 capa = (f'<img src="{esc(CAPA["url"])}" alt="{esc(CAPA["alt"])}" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
         if CAPA["url"] else "")
@@ -266,7 +289,7 @@ html = f"""<!DOCTYPE html>
 {rows}
       <tr class="total-row"><td>Total da hospedagem</td><td class="v">{brl(MIN)} – {brl(MAX)[3:]}</td></tr>
     </table></div>
-    <p class="note">Como é calculado: 1 hotel por cidade. A menor soma usa a opção mais em conta de cada cidade (Royal Park Ginza, Hilton Niseko Village, Always Niseko, Fuji Lake Hotel, Fauchon Kyoto, The Osaka Station Hotel e Royal Park Ginza) = {brl(MIN)}. A maior soma usa a mais cara de cada cidade = {brl(MAX)}. Dá para combinar opções diferentes em cada cidade.</p>
+    <p class="note">Como é calculado: 1 hotel por cidade. A menor soma usa a opção mais em conta de cada cidade (Royal Park Ginza, Hilton Niseko Village, Always Niseko, Fuji Lake Hotel, Fauchon Kyoto, The Osaka Station Hotel e Royal Park Ginza) = {brl(MIN)}. A maior soma usa a mais cara de cada cidade = {brl(MAX)}. Dá para combinar opções diferentes em cada cidade. As alternativas em Hakuba ficam fora dessa soma: se escolhidas, substituem a estada correspondente.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
