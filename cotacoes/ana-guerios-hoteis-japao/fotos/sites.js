@@ -21,6 +21,8 @@ const SITES = {
   '235420': ['https://www.booking.com/hotel/jp/the-ritz-carlton-osaka.pt-br.html'],
   '11873507': ['https://www.booking.com/hotel/jp/osaka-autograph-collection.pt-br.html'],
   '484406': ['https://www.booking.com/hotel/jp/intercontinental-osaka.pt-br.html'],
+  '1283342': ['https://www.booking.com/hotel/jp/laforet-club-hakuba-happo.pt-br.html'],
+  '12156833': ['https://www.booking.com/hotel/jp/la-vigne-hakuba-by-onko-chishin.pt-br.html'],
 };
 (async () => {
   const browser = await chromium.launch();
