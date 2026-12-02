@@ -112,11 +112,23 @@ section{padding:92px 0}
 footer{background:var(--gd);color:#e8e4d4;padding:48px 0;text-align:center;font-size:.86rem}
 footer img{height:40px;margin:0 auto 16px}
 footer .fn{margin-top:12px;opacity:.75;font-size:.76rem}
+/* investimento */
+.inv{background:var(--gd);color:#f3efe2;padding:84px 0}
+.inv h2.t{color:#fff}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.pc{border-radius:18px;padding:30px 28px;background:rgba(255,255,255,.05);border:1px solid rgba(217,191,127,.45)}
+.pc.main{background:var(--gold);border-color:var(--gold);color:var(--gd)}
+.pc .k{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;opacity:.85}
+.pc .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.6rem,5vw,3.6rem);font-weight:700;line-height:1;margin-top:10px}
+.pc .s{font-size:.9rem;margin-top:10px}
+.inv .inc{margin-top:22px;display:inline-block;border:1px dashed var(--gold2);border-radius:30px;padding:8px 18px;font-size:.88rem;color:#f3efe2}
+.inv .note{color:#c9c4ae}
 /* lightbox */
 #lb{position:fixed;inset:0;background:rgba(32,38,20,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
 #lb img{max-width:96vw;max-height:90vh;border-radius:10px}
 #lb.on{display:flex}
 @media(max-width:900px){
+ .price{grid-template-columns:1fr}
  section{padding:64px 0}
  .stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}
  .why,.suites,.feat,.access{grid-template-columns:1fr}
@@ -252,6 +264,18 @@ footer .fn{margin-top:12px;opacity:.75;font-size:.76rem}
     <div><b>Por perto</b><span>Parque Oishi, Pagode Chureito, Santuário Kawaguchi Asama, Museu da Floresta Musical e a 5ª estação do Monte Fuji.</span></div>
   </div>
   <p class="note">Informações do hotel e de parceiros oficiais em dezembro de 2026; estrutura, horários e serviços podem mudar e são confirmados na reserva. Fotos: Booking.com.</p>
+</div></section>
+
+<section class="inv"><div class="wrap">
+  <div class="eyebrow">Investimento</div>
+  <h2 class="t">Valor da hospedagem no FUFU</h2>
+  <div class="rule"></div>
+  <div class="price">
+    <div class="pc main"><div class="k">À vista no Pix</div><div class="v">R$ 16.325,00</div><div class="s">Melhor condição de pagamento.</div></div>
+    <div class="pc"><div class="k">Parcelado no cartão</div><div class="v">R$ 18.072,00</div><div class="s">Em até <b>6x de R$ 3.012,00</b>.</div></div>
+  </div>
+  <div class="inc">✓ Valores já incluem IOF e taxa de remessa</div>
+  <p class="note">Valor total da hospedagem. Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>
 </div></section>
 
 <div class="cta"><div class="wrap">
