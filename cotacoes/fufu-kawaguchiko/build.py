@@ -4,7 +4,7 @@
 Pedido da agência (02/12/2026): apresentação de um hotel só, mais vistosa que a cotação padrão, para convencer o cliente
 de que vale o preço: estrutura, diferenciais, gastronomia, spa, onsen e como funciona, muitas fotos.
 Fontes (lidas em 02/12/2026): att-ryokan.net (parceiro oficial), remotelands.com, nihonryoko.com, selected-ryokan.com,
-staygo.jp; nota 9,7 (116 avaliações) e fotos da Booking.com. Duas Chaves MICHELIN: resultado de busca (confirmar).
+staygo.jp; nota 9,7 (116 avaliações) e fotos da Booking.com. Duas Chaves MICHELIN: resultado de busca (confirmar). Suíte cotada: Tokiwagi Premium Suite (≈ 86 m², Trip.com; Expedia: 936 sq ft na versão twin).
 Fotos: fotos/galeria.txt (galeria da Booking.com classificada por tema com CLIP, fotos/galeria.py).
 """
 import pathlib
@@ -69,6 +69,7 @@ SUITES = [
     ("FUFU Luxury Suite", "suíte ampla", "Sala grande com sofá e vista panorâmica, ambientes separáveis por portas de correr, onsen ao ar livre e banheira de rocha vulcânica."),
     ("FUFU Luxury Premium Suite", "canto do 4º andar", "A mais exclusiva: varanda ampla com rede e lareira, vista do lago em 180° e quarto que parece dormir dentro da floresta."),
 ]
+SUA = "Tokiwagi Premium Suite"
 DIA = [
     ("15h", "Check-in", "Chegada à floresta. A equipe recebe vocês no lounge do lobby, com terraço voltado para as árvores."),
     ("16h", "Primeiro onsen", "Banho na banheira termal da suíte enquanto a luz cai sobre o Fuji, com a lareira acesa."),
@@ -139,6 +140,22 @@ section{padding:92px 0}
 .suite .f{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-top:6px}
 .suite p{font-size:.86rem;color:#d8d3bf;margin-top:8px}
 .sua{margin-top:22px;padding:16px 20px;border-radius:12px;border:1px dashed var(--gold2);color:#f3efe2;font-size:.9rem}
+.suite.sel{border:2px solid var(--gold2);background:rgba(217,191,127,.12);position:relative}
+.selt{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gd);background:var(--gold2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+/* sua suíte */
+.tk{background:linear-gradient(180deg,var(--gd) 0%,#3a4524 100%);color:#f3efe2;padding:92px 0}
+.tk h2.t{color:#fff}.tk .lead{color:#d8d3bf}
+.tkgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start;margin-top:10px}
+.tkfacts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.tkfacts div{border:1px solid rgba(217,191,127,.45);border-radius:14px;padding:18px}
+.tkfacts b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:var(--gold2);line-height:1}
+.tkfacts span{font-size:.84rem;color:#e3dfcf}
+.tklist{list-style:none;margin-top:24px}
+.tklist li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid rgba(255,255,255,.1);font-size:.93rem}
+.tklist li:before{content:"✓";position:absolute;left:4px;top:9px;color:var(--gold2);font-weight:700}
+.tkph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tkph .ph{height:200px}.tkph .ph.w{grid-column:span 2;height:300px}
+.cap{font-size:.74rem;color:#bdb8a3;margin-top:10px}
 /* onsen */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
@@ -197,6 +214,7 @@ footer .fn{margin-top:12px;opacity:.75;font-size:.76rem}
 #lb img{max-width:96vw;max-height:90vh;border-radius:10px}
 #lb.on{display:flex}
 @media(max-width:900px){
+ .tkgrid{grid-template-columns:1fr}.tkfacts{grid-template-columns:1fr 1fr}
  .price{grid-template-columns:1fr}
  section{padding:64px 0}
  .stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}
@@ -268,7 +286,35 @@ html = f"""<!DOCTYPE html>
   </div>
   {faixa(quartos[1:9] + salas[2:], 'Suíte do FUFU Kawaguchiko')}
   <div class="suites">
-{''.join(f'    <div class="suite"><div class="n">{n}</div><div class="f">{f}</div><p>{p}</p></div>' for n, f, p in SUITES)}
+{''.join(f'    <div class="suite{" sel" if n == SUA else ""}">{"<div class=selt>Sua suíte</div>" if n == SUA else ""}<div class="n">{n}</div><div class="f">{f}</div><p>{p}</p></div>' for n, f, p in SUITES)}
+  </div>
+</div></section>
+
+<section class="tk" id="sua-suite"><div class="wrap">
+  <div class="eyebrow">A suíte cotada para vocês</div>
+  <h2 class="t">Tokiwagi Premium Suite</h2>
+  <div class="rule"></div>
+  <div class="tkgrid">
+    <div>
+      <p class="lead">Uma das suítes mais especiais do FUFU. Por ficar no canto do prédio, tem uma posição privilegiada, e a sensação, como o próprio hotel descreve, é a de estar colado ao Monte Fuji, à floresta e às águas do Lago Kawaguchi.</p>
+      <div class="tkfacts">
+        <div><b>≈ 86 m²</b><span>de suíte: bem maior que as categorias de entrada, de cerca de 60 m²</span></div>
+        <div><b>Canto</b><span>posição privilegiada, com vista mais aberta</span></div>
+        <div><b>24h</b><span>onsen privativo ao ar livre, só de vocês</span></div>
+        <div><b>🔥</b><span>lareira de bioetanol na varanda privativa</span></div>
+      </div>
+      <ul class="tklist">
+        <li>Varanda privativa para ficar ao lado da lareira, olhando a floresta e o Fuji.</li>
+        <li>Banheira ao ar livre com água termal natural da fonte do hotel, revestida de pedra vulcânica do Monte Fuji.</li>
+        <li>Ambiente amplo com sofá para relaxar com vista e cama king (ou duas camas, se preferirem).</li>
+        <li>Roupões, roupa de descanso e o tradicional haori japonês para circular pelo hotel.</li>
+        <li>Inverno perfeito: ar frio do lado de fora, água quente, fogo aceso e o Fuji nevado no horizonte.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tkph">{img(onsen_priv[0], 'Onsen privativo de suíte', 'w') if onsen_priv else ''}{''.join(img(u, 'Suíte do FUFU Kawaguchiko') for u in (salas[:1] + quartos[:1]))}</div>
+      <p class="cap">Fotos ilustrativas das suítes do FUFU Kawaguchiko; a decoração e a disposição variam conforme a suíte.</p>
+    </div>
   </div>
 </div></section>
 
@@ -354,11 +400,11 @@ html = f"""<!DOCTYPE html>
   <h2 class="t">Valor da hospedagem no FUFU</h2>
   <div class="rule"></div>
   <div class="price">
-    <div class="pc main"><div class="k">À vista no Pix</div><div class="v">R$ 16.325,00</div><div class="s">Melhor condição de pagamento.</div></div>
-    <div class="pc"><div class="k">Parcelado no cartão</div><div class="v">R$ 18.072,00</div><div class="s">Em até <b>6x de R$ 3.012,00</b>.</div></div>
+    <div class="pc main"><div class="k">Tokiwagi Premium Suite · à vista no Pix</div><div class="v">R$ 16.325,00</div><div class="s">Melhor condição de pagamento.</div></div>
+    <div class="pc"><div class="k">Tokiwagi Premium Suite · parcelado</div><div class="v">R$ 18.072,00</div><div class="s">Em até <b>6x de R$ 3.012,00</b>.</div></div>
   </div>
   <div class="inc">✓ Valores já incluem IOF e taxa de remessa</div>
-  <p class="note">Valor total da hospedagem. Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>
+  <p class="note">Valor total da hospedagem na Tokiwagi Premium Suite. Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>
 </div></section>
 
 <div class="cta"><div class="wrap">
