@@ -1,6 +1,6 @@
 # Cotação — Cibele e marido · Itália · Dezembro/2026
 
-> Status: **briefing registrado e datas/orçamento confirmados — ainda não cotado**
+> Status: **serviços em fechamento — ver [checklist](2026-12-cibele-italia-checklist.md)** (roteiro final: Roma → Veneza → Treviso → Milão)
 > Fonte: observações do CRM (SS-Comercial em 04/11/2026; Maria Victoria em 05/11/2026)
 
 ## Viajantes
