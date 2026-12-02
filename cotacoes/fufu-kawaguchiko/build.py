@@ -4,7 +4,7 @@
 Pedido da agência (02/12/2026): apresentação de um hotel só, mais vistosa que a cotação padrão, para convencer o cliente
 de que vale o preço: estrutura, diferenciais, gastronomia, spa, onsen e como funciona, muitas fotos.
 Fontes (lidas em 02/12/2026): att-ryokan.net (parceiro oficial), remotelands.com, nihonryoko.com, selected-ryokan.com,
-staygo.jp; nota 9,7 (116 avaliações) e fotos da Booking.com. Duas Chaves MICHELIN: resultado de busca (confirmar). Suíte cotada: Tokiwagi Premium Suite (≈ 86 m², Trip.com; Expedia: 936 sq ft na versão twin).
+staygo.jp; nota 9,7 (116 avaliações) e fotos da Booking.com. Duas Chaves MICHELIN: resultado de busca (confirmar). Variantes: Tokiwagi Premium Suite (src/index.html) e Konohana Comfort Suite, 19–21/05/2027 (src/konohana/index.html; ≈ 60 m², Lastminute/Expedia). Tokiwagi (≈ 86 m², Trip.com; Expedia: 936 sq ft na versão twin).
 Fotos: fotos/galeria.txt (galeria da Booking.com classificada por tema com CLIP, fotos/galeria.py).
 """
 import pathlib
@@ -69,7 +69,6 @@ SUITES = [
     ("FUFU Luxury Suite", "suíte ampla", "Sala grande com sofá e vista panorâmica, ambientes separáveis por portas de correr, onsen ao ar livre e banheira de rocha vulcânica."),
     ("FUFU Luxury Premium Suite", "canto do 4º andar", "A mais exclusiva: varanda ampla com rede e lareira, vista do lago em 180° e quarto que parece dormir dentro da floresta."),
 ]
-SUA = "Tokiwagi Premium Suite"
 DIA = [
     ("15h", "Check-in", "Chegada à floresta. A equipe recebe vocês no lounge do lobby, com terraço voltado para as árvores."),
     ("16h", "Primeiro onsen", "Banho na banheira termal da suíte enquanto a luz cai sobre o Fuji, com a lareira acesa."),
@@ -228,8 +227,24 @@ footer .fn{margin-top:12px;opacity:.75;font-size:.76rem}
 }
 """
 
-mos = fachada[:1] + fuji[1:3] + natureza[:2]
-html = f"""<!DOCTYPE html>
+TK_TOKI = '      <p class="lead">Uma das suítes mais especiais do FUFU. Por ficar no canto do prédio, tem uma posição privilegiada, e a sensação, como o próprio hotel descreve, é a de estar colado ao Monte Fuji, à floresta e às águas do Lago Kawaguchi.</p>\n      <div class="tkfacts">\n        <div><b>≈ 86 m²</b><span>de suíte: bem maior que as categorias de entrada, de cerca de 60 m²</span></div>\n        <div><b>Canto</b><span>posição privilegiada, com vista mais aberta</span></div>\n        <div><b>24h</b><span>onsen privativo ao ar livre, só de vocês</span></div>\n        <div><b>🔥</b><span>lareira de bioetanol na varanda privativa</span></div>\n      </div>\n      <ul class="tklist">\n        <li>Varanda privativa para ficar ao lado da lareira, olhando a floresta e o Fuji.</li>\n        <li>Banheira ao ar livre com água termal natural da fonte do hotel, revestida de pedra vulcânica do Monte Fuji.</li>\n        <li>Ambiente amplo com sofá para relaxar com vista e cama king (ou duas camas, se preferirem).</li>\n        <li>Roupões, roupa de descanso e o tradicional haori japonês para circular pelo hotel.</li>\n        <li>Inverno perfeito: ar frio do lado de fora, água quente, fogo aceso e o Fuji nevado no horizonte.</li>\n      </ul>\n'
+PRECO_TOKI = '    <div class="pc main"><div class="k">Tokiwagi Premium Suite · à vista no Pix</div><div class="v">R$ 16.325,00</div><div class="s">Melhor condição de pagamento.</div></div>\n    <div class="pc"><div class="k">Tokiwagi Premium Suite · parcelado</div><div class="v">R$ 18.072,00</div><div class="s">Em até <b>6x de R$ 3.012,00</b>.</div></div>\n  </div>\n  <div class="inc">✓ Valores já incluem IOF e taxa de remessa</div>\n  <p class="note">Valor total da hospedagem na Tokiwagi Premium Suite. Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>\n'
+LAR_TOKI = 'uma lareira de bioetanol que acende o clima das noites de inverno.'
+ONS_TOKI = '<li>Ao lado da lareira: banho quente no frio de janeiro com a floresta em volta.</li>'
+TK_KONO = '      <p class="lead">As Konohana Comfort Suites ficam no 2º e no 3º andar, na altura das copas das árvores: da varanda, o Monte Fuji e o Lago Kawaguchi aparecem emoldurados pela floresta. É uma suíte completa, com o mesmo onsen privativo de água termal natural e a mesma lareira das categorias superiores.</p>\n      <div class="tkfacts">\n        <div><b>≈ 60 m²</b><span>de suíte, com cama, sofá e varanda</span></div>\n        <div><b>2º–3º</b><span>andares, com o Fuji e o lago entre as árvores</span></div>\n        <div><b>24h</b><span>onsen privativo ao ar livre, só de vocês</span></div>\n        <div><b>🔥</b><span>lareira de bioetanol para as noites na montanha</span></div>\n      </div>\n      <ul class="tklist">\n        <li>Varanda com vista para o Monte Fuji e o Lago Kawaguchi através da floresta.</li>\n        <li>Banheira ao ar livre com água termal natural da fonte do hotel, revestida de pedra vulcânica do Monte Fuji.</li>\n        <li>Camas ocidentais confortáveis e sofá para relaxar com vista.</li>\n        <li>Roupões, roupa de descanso e o tradicional haori japonês para circular pelo hotel.</li>\n        <li>Maio no Fuji: floresta em verde intenso, dias amenos e, nas manhãs claras, o Fuji ainda com neve no topo.</li>\n      </ul>\n'
+PRECO_KONO = '    <div class="pc main"><div class="k">Konohana Comfort Suite · à vista</div><div class="v">R$ 11.260,00</div><div class="s">Melhor condição de pagamento.</div></div>\n    <div class="pc"><div class="k">Konohana Comfort Suite · parcelado</div><div class="v">R$ 12.215,00</div><div class="s">Em até <b>4x de R$ 3.053,75</b>.</div></div>\n  </div>\n  <p class="note">Valor total da hospedagem na Konohana Comfort Suite, de 19 a 21 de maio de 2027 (2 noites). Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>\n'
+VARIANTES = [
+    dict(sua="Tokiwagi Premium Suite", saida="src/index.html", estadia="",
+         tk=TK_TOKI, preco=PRECO_TOKI, lareira=LAR_TOKI, onsen_frio=ONS_TOKI),
+    dict(sua="Konohana Comfort Suite", saida="src/konohana/index.html", estadia=" · 19 a 21 de maio de 2027",
+         tk=TK_KONO, preco=PRECO_KONO,
+         lareira="uma lareira de bioetanol que aquece as noites frescas da montanha.",
+         onsen_frio="<li>Ao lado da lareira: banho quente nas noites frescas da primavera, com a floresta em volta.</li>"),
+]
+for V in VARIANTES:
+    SUA = V["sua"]
+    mos = fachada[:1] + fuji[1:3] + natureza[:2]
+    html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -251,7 +266,7 @@ html = f"""<!DOCTYPE html>
     <div class="eyebrow">Apresentação exclusiva · Lusa Travel</div>
     <h1>FUFU <em>Kawaguchiko</em></h1>
     <p>Um ryokan de luxo dentro da floresta, onde cada suíte tem seu próprio onsen de água termal natural e o Monte Fuji aparece no horizonte.</p>
-    <div class="loc">Lago Kawaguchi · Monte Fuji · Yamanashi, Japão</div>
+    <div class="loc">Lago Kawaguchi · Monte Fuji · Yamanashi, Japão{V["estadia"]}</div>
   </div>
 </header>
 
@@ -279,7 +294,7 @@ html = f"""<!DOCTYPE html>
       <div class="eyebrow">As suítes</div>
       <h2 class="t">Uma casa na floresta,<br>com o Fuji na janela</h2>
       <div class="rule"></div>
-      <p class="lead">Todas as acomodações são suítes, decoradas com madeira, pedra e tecidos naturais. Camas ocidentais (king ou duas camas), sofá, varanda e uma lareira de bioetanol que acende o clima das noites de inverno. Do lado de fora, a banheira termal privativa revestida de pedra de lava do Monte Fuji.</p>
+      <p class="lead">Todas as acomodações são suítes, decoradas com madeira, pedra e tecidos naturais. Camas ocidentais (king ou duas camas), sofá, varanda e {V["lareira"]} Do lado de fora, a banheira termal privativa revestida de pedra de lava do Monte Fuji.</p>
       <div class="amen"><span>Onsen privativo ao ar livre</span><span>Lareira de bioetanol</span><span>Varanda</span><span>Cama king ou duas camas</span><span>Roupões, roupa de descanso e haori</span><span>Vista da floresta e do Fuji</span><span>Wi-Fi</span></div>
     </div>
     <div class="duo">{img(quartos[0], 'Suíte do FUFU Kawaguchiko', 'tall') if quartos else ''}{''.join(img(u, 'Sala da suíte') for u in salas[:2])}</div>
@@ -292,25 +307,11 @@ html = f"""<!DOCTYPE html>
 
 <section class="tk" id="sua-suite"><div class="wrap">
   <div class="eyebrow">A suíte cotada para vocês</div>
-  <h2 class="t">Tokiwagi Premium Suite</h2>
+  <h2 class="t">{V["sua"]}</h2>
   <div class="rule"></div>
   <div class="tkgrid">
     <div>
-      <p class="lead">Uma das suítes mais especiais do FUFU. Por ficar no canto do prédio, tem uma posição privilegiada, e a sensação, como o próprio hotel descreve, é a de estar colado ao Monte Fuji, à floresta e às águas do Lago Kawaguchi.</p>
-      <div class="tkfacts">
-        <div><b>≈ 86 m²</b><span>de suíte: bem maior que as categorias de entrada, de cerca de 60 m²</span></div>
-        <div><b>Canto</b><span>posição privilegiada, com vista mais aberta</span></div>
-        <div><b>24h</b><span>onsen privativo ao ar livre, só de vocês</span></div>
-        <div><b>🔥</b><span>lareira de bioetanol na varanda privativa</span></div>
-      </div>
-      <ul class="tklist">
-        <li>Varanda privativa para ficar ao lado da lareira, olhando a floresta e o Fuji.</li>
-        <li>Banheira ao ar livre com água termal natural da fonte do hotel, revestida de pedra vulcânica do Monte Fuji.</li>
-        <li>Ambiente amplo com sofá para relaxar com vista e cama king (ou duas camas, se preferirem).</li>
-        <li>Roupões, roupa de descanso e o tradicional haori japonês para circular pelo hotel.</li>
-        <li>Inverno perfeito: ar frio do lado de fora, água quente, fogo aceso e o Fuji nevado no horizonte.</li>
-      </ul>
-    </div>
+{V["tk"]}    </div>
     <div>
       <div class="tkph">{img(onsen_priv[0], 'Onsen privativo de suíte', 'w') if onsen_priv else ''}{''.join(img(u, 'Suíte do FUFU Kawaguchiko') for u in (salas[:1] + quartos[:1]))}</div>
       <p class="cap">Fotos ilustrativas das suítes do FUFU Kawaguchiko; a decoração e a disposição variam conforme a suíte.</p>
@@ -330,7 +331,7 @@ html = f"""<!DOCTYPE html>
   </div>
   <div class="cols">
     <div class="box"><h3>Na sua suíte</h3><span class="tag">privativo · 24 horas</span>
-      <ul><li>Banheira ao ar livre na varanda, só de vocês dois.</li><li>Água termal natural, renovada direto da fonte.</li><li>Revestida de pedra vulcânica do Monte Fuji.</li><li>Livre a qualquer hora, inclusive de madrugada e ao nascer do sol.</li><li>Ao lado da lareira: banho quente no frio de janeiro com a floresta em volta.</li></ul></div>
+      <ul><li>Banheira ao ar livre na varanda, só de vocês dois.</li><li>Água termal natural, renovada direto da fonte.</li><li>Revestida de pedra vulcânica do Monte Fuji.</li><li>Livre a qualquer hora, inclusive de madrugada e ao nascer do sol.</li>{V["onsen_frio"]}</ul></div>
     <div class="box"><h3>Banhos compartilhados</h3><span class="tag">masculino e feminino</span>
       <ul><li>Grandes banheiras termais com piso de lajes de lava do Fuji.</li><li>Masculino com sauna seca finlandesa; feminino com sauna a vapor (mist sauna).</li><li>Abertos das 15h à meia-noite e das 6h às 11h.</li><li>Ideais para alternar com o onsen da suíte e conhecer o ritual japonês completo.</li></ul></div>
   </div>
@@ -400,11 +401,7 @@ html = f"""<!DOCTYPE html>
   <h2 class="t">Valor da hospedagem no FUFU</h2>
   <div class="rule"></div>
   <div class="price">
-    <div class="pc main"><div class="k">Tokiwagi Premium Suite · à vista no Pix</div><div class="v">R$ 16.325,00</div><div class="s">Melhor condição de pagamento.</div></div>
-    <div class="pc"><div class="k">Tokiwagi Premium Suite · parcelado</div><div class="v">R$ 18.072,00</div><div class="s">Em até <b>6x de R$ 3.012,00</b>.</div></div>
-  </div>
-  <div class="inc">✓ Valores já incluem IOF e taxa de remessa</div>
-  <p class="note">Valor total da hospedagem na Tokiwagi Premium Suite. Sujeito a disponibilidade até a confirmação da reserva. Nada reservado, apenas cotado.</p>
+{V["preco"]}
 </div></section>
 
 <div class="cta"><div class="wrap">
@@ -428,6 +425,7 @@ lb.addEventListener('click',function(){{lb.classList.remove('on');im.src='';}});
 </body>
 </html>
 """
-(ROOT / "src").mkdir(exist_ok=True)
-(ROOT / "src" / "index.html").write_text(html)
-print("ok", len(html.encode()), "fotos", html.count('class="ph'))
+    out = ROOT / V["saida"]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+    print("ok", V["saida"], len(html.encode()), "fotos", html.count('class="ph'))
