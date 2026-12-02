@@ -42,9 +42,20 @@ ENDERECO = "Rua Grã Nicco, 113 — Sala 102, Bloco 2 · Curitiba - PR"
 FOTOS = json.loads((ROOT / "fotos" / "escolha.json").read_text()) if (ROOT / "fotos" / "escolha.json").exists() else {}
 
 # ---------------------------------------------------------------- VIAGEM (preencher com a tarifa)
-VIAGEM = dict(entrada=None, saida=None, noites=None, hospedes=None)
-# hid -> dict(apt="...", regime="Sem café da manhã", cancel="...", reembolsavel=True, total=0.0)
-TARIFAS = {}
+VIAGEM = dict(entrada=None, saida=None, noites=None, hospedes="2 adultos")  # datas: aguardando a agência
+SEM_CAFE = "Sem café da manhã"
+# Tarifas enviadas pela agência em 02/12/2026: totais em reais, 2 adultos, sem café da manhã.
+TARIFAS = {
+    "1279336": dict(apt="Apartamento de 1 quarto", total=13540.00),
+    "6831815": dict(apt="Estúdio Premium · 1 cama de casal · sacada", total=14916.00),
+    "67254": dict(apt="Suíte estúdio · 1 cama king · sacada", total=16892.00),
+    "320344": dict(apt="Apartamento Standard de 1 quarto", total=17825.00),
+    "4093764": dict(apt="Estúdio Deluxe", total=18111.00),
+    "877948": dict(apt="Apartamento de 1 quarto com vista", total=20403.00),
+    "4181417": dict(apt="Estúdio Premium · 1 cama king · sacada", total=21365.00),
+}
+for t in TARIFAS.values():
+    t.setdefault("regime", SEM_CAFE)
 
 HOTEIS = [
     dict(fid="6831815", nome="Aparthotel Adagio Dubai Gold District", nota="7,8",
@@ -78,6 +89,13 @@ HOTEIS = [
 ]
 
 
+def periodo():
+    V = VIAGEM
+    if V["entrada"]:
+        return f'{V["entrada"]} a {V["saida"]} · {V["noites"]} noites'
+    return None
+
+
 def brl(x):
     return "R$ " + f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -90,15 +108,16 @@ def galeria(fid):
 
 def card(i, h):
     t = TARIFAS[h["fid"]]
-    tags = f'<span class="tg ok">{t["regime"]}</span>'
-    tags += f'<span class="tg {"ok" if t.get("reembolsavel") else "no"}">{t["cancel"]}</span>'
+    tags = f'<span class="tg ok">{t["regime"]}</span><span class="tg ok">{VIAGEM["hospedes"]}</span>'
+    if t.get("cancel"):
+        tags += f'<span class="tg {"ok" if t.get("reembolsavel") else "no"}">{t["cancel"]}</span>'
     hl = "".join(f"<li>{x}</li>" for x in h["hl"])
     return (f'    <div class="hotel"><div class="hotel-top"><div class="hotel-name"><span class="n">{i}</span>'
             f'<span>{h["nome"]}<span class="loc2">{h["loc"]}</span></span></div>'
             f'<div class="score"><b>{h["nota"]}</b><br>nota Booking</div></div>'
             f'<div style="margin-top:14px">{galeria(h["fid"])}</div>'
             f'<div class="hbody"><div class="apt">{t["apt"]}</div><ul class="hl">{hl}</ul><div class="tags">{tags}</div></div>'
-            f'<div class="hfoot"><div class="l">Opção {i}<span>{VIAGEM["noites"]} noites · {VIAGEM["hospedes"]}</span></div>'
+            f'<div class="hfoot"><div class="l">Opção {i}<span>{periodo() or VIAGEM["hospedes"]} · {TARIFAS[h["fid"]]["regime"].lower()}</span></div>'
             f'<div class="a"><div class="t">{brl(t["total"])}</div><div class="p">total da estadia</div></div></div></div>')
 
 
@@ -115,7 +134,7 @@ def main():
             'stroke-width="2">{svg}</svg></span><b>{n}</b>&nbsp;{t}</div>')
     chips = "\n      ".join(chip.format(**c) for c in [
         dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n=str(len(hs)), t="Apart hotéis"),
-        dict(svg='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', n=str(V["noites"]), t="Noites"),
+        dict(svg='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 2 6 5.5"/>', n="2", t="Adultos"),
         dict(svg='<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', n="Dubai", t=""),
     ])
     capa = (ROOT / "capa.part.html").read_text() if (ROOT / "capa.part.html").exists() else ""
@@ -140,13 +159,13 @@ def main():
     <div class="eyebrow">Hospedagem · apart hotéis</div>
     <h1>DUBAI</h1>
     <div class="accent-line"></div>
-    <p class="hero-sub"><b>Marly</b> · {V["entrada"]} a {V["saida"]} · {V["noites"]} noites · {V["hospedes"]}</p>
+    <p class="hero-sub"><b>Marly</b> · {(periodo() + " · ") if periodo() else ""}{V["hospedes"]} · apartamentos com cozinha, sem café da manhã</p>
     <div class="hero-img">{capa}</div>
     <div class="hero-info">
       <div>
         <div class="lbl">Detalhes</div>
         <p>{len(hs)} opções de apart hotel em Dubai, apartamentos com cozinha · da mais barata para a mais cara</p>
-        <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em reais, <b>total da estadia</b></p>
+        <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em reais, <b>total da estadia para 2 adultos</b>, sem café da manhã</p>
       </div>
       <div class="r"><div class="lbl">Contato</div><p>{TEL}</p></div>
     </div>
@@ -159,7 +178,7 @@ def main():
     <span class="eyebrow">Hospedagem</span>
     <h2>Apart hotéis em Dubai</h2>
     <div class="accent-line"></div>
-    <p class="lede">Apartamentos com cozinha, com a estrutura de hotel (recepção 24h, limpeza, piscina). De <b>{V["entrada"]} a {V["saida"]}</b> ({V["noites"]} noites). Valores em reais, <b>total da estadia</b>, da opção mais barata para a mais cara.</p>
+    <p class="lede">Apartamentos com cozinha, com a estrutura de hotel (recepção 24h, limpeza, piscina). {("Período: <b>" + periodo() + "</b>. ") if periodo() else ""}Tarifas <b>sem café da manhã</b> — a cozinha do apartamento permite preparar as refeições. Valores em reais, <b>total da estadia</b>, da opção mais barata para a mais cara.</p>
 {cards}
   </section>
 
@@ -167,10 +186,10 @@ def main():
     <span class="eyebrow">Investimento</span>
     <h2>Resumo de valores</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">*Valores em reais, total da estadia de {V["noites"]} noites · {V["hospedes"]}. Escolher 1 opção. Nada reservado, apenas cotado.</p>
+    <p class="note" style="margin-top:16px">*Valores em reais, total da estadia para {V["hospedes"]}, sem café da manhã. Escolher 1 opção. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
       <tr class="head-row"><td>Apart hotel</td><td class="v">Total</td></tr>
-      <tr class="sec-row"><td colspan="2">{V["entrada"]} a {V["saida"]} · {V["noites"]} noites · escolher 1</td></tr>
+      <tr class="sec-row"><td colspan="2">{(periodo() + " · ") if periodo() else ""}{V["hospedes"]} · escolher 1</td></tr>
 {linhas}
       <tr class="total-row"><td>Faixa de valores</td><td class="v">{brl(vmin)} – {brl(vmax)}</td></tr>
     </table></div>
@@ -200,6 +219,8 @@ def main():
       </ul>
       <h4>Observações</h4>
       <ul>
+        <li>Regras de cancelamento de cada tarifa informadas no fechamento.</li>
+        <li>No <b>Staybridge Suites</b>, o próprio hotel informa que o <b>acesso às sacadas está restrito</b> no momento.</li>
         <li>No check-in é preciso apresentar <b>passaporte</b> e <b>cartão de crédito</b> do titular da reserva.</li>
         <li>Brasileiros entram nos Emirados Árabes com isenção de visto para turismo, com passaporte válido por pelo menos 6 meses.</li>
         <li>Tarifas sujeitas a disponibilidade e alteração até a confirmação da reserva.</li>
