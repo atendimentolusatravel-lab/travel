@@ -42,13 +42,14 @@ ENDERECO = "Rua Grã Nicco, 113 — Sala 102, Bloco 2 · Curitiba - PR"
 FOTOS = json.loads((ROOT / "fotos" / "escolha.json").read_text()) if (ROOT / "fotos" / "escolha.json").exists() else {}
 
 # ---------------------------------------------------------------- VIAGEM (preencher com a tarifa)
-VIAGEM = dict(entrada=None, saida=None, noites=None, hospedes="2 adultos")  # datas: aguardando a agência
+VIAGEM = dict(entrada="21/12/2026", saida="02/01/2027", noites=12, hospedes="2 adultos")
 SEM_CAFE = "Sem café da manhã"
 # Tarifas enviadas pela agência em 02/12/2026: totais em reais, 2 adultos, sem café da manhã.
 TARIFAS = {
     "1279336": dict(apt="Apartamento de 1 quarto", total=13540.00),
     "6831815": dict(apt="Estúdio Premium · 1 cama de casal · sacada", total=14916.00),
-    "67254": dict(apt="Suíte estúdio · 1 cama king · sacada", total=16892.00),
+    "67254": dict(apt="Suíte estúdio · 1 cama king · sacada (a confirmar)", total=16892.00,
+                   extra=["Sacada a confirmar", "Caução AED 500 por dia"]),
     "320344": dict(apt="Apartamento Standard de 1 quarto", total=17825.00),
     "4093764": dict(apt="Estúdio Deluxe", total=18111.00),
     "877948": dict(apt="Apartamento de 1 quarto com vista", total=20403.00),
@@ -109,6 +110,8 @@ def galeria(fid):
 def card(i, h):
     t = TARIFAS[h["fid"]]
     tags = f'<span class="tg ok">{t["regime"]}</span><span class="tg ok">{VIAGEM["hospedes"]}</span>'
+    for x in t.get("extra", []):
+        tags += f'<span class="tg no">{x}</span>'
     if t.get("cancel"):
         tags += f'<span class="tg {"ok" if t.get("reembolsavel") else "no"}">{t["cancel"]}</span>'
     hl = "".join(f"<li>{x}</li>" for x in h["hl"])
@@ -134,6 +137,7 @@ def main():
             'stroke-width="2">{svg}</svg></span><b>{n}</b>&nbsp;{t}</div>')
     chips = "\n      ".join(chip.format(**c) for c in [
         dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n=str(len(hs)), t="Apart hotéis"),
+        dict(svg='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', n=str(V["noites"]), t="Noites"),
         dict(svg='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 2 6 5.5"/>', n="2", t="Adultos"),
         dict(svg='<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', n="Dubai", t=""),
     ])
@@ -208,8 +212,9 @@ def main():
     <div class="obs">
       <h4>Pago direto no apart hotel</h4>
       <ul>
-        <li><b>Tourism Dirham</b>: taxa municipal de Dubai cobrada no check-in, <b>por apartamento e por noite</b> (em geral de AED 10 a AED 20, conforme a categoria). Não está incluída nos valores acima.</li>
-        <li><b>Caução</b>: os apart hotéis pedem um depósito de garantia no check-in, devolvido no check-out após a vistoria. Na maioria é de <b>AED 500</b>; no <b>Staybridge Suites</b> é de AED 500 por dia (studio e 1 quarto) ou AED 1.000 por dia (2 e 3 quartos). Vários cobram em dinheiro.</li>
+        <li><b>Taxa municipal de turismo (Tourism Dirham)</b>: <b>não está inclusa</b> nos valores acima. É cobrada pelo apart hotel no check-in, por apartamento e por noite — em geral de AED 10 a AED 20 por noite, conforme a categoria (nas 12 noites, cerca de AED 120 a AED 240).</li>
+        <li><b>Caução</b>: os apart hotéis pedem um depósito de garantia no check-in, devolvido no check-out após a vistoria do apartamento. Na maioria é de <b>AED 500</b> pela estadia, e vários cobram <b>em dinheiro</b>.</li>
+        <li>No <b>Staybridge Suites</b>, a caução é de <b>AED 500 por dia</b> no estúdio, em dinheiro: nas 12 noites, <b>AED 6.000</b>, devolvidos no check-out após a vistoria.</li>
       </ul>
       <h4>Não inclui</h4>
       <ul>
@@ -219,8 +224,8 @@ def main():
       </ul>
       <h4>Observações</h4>
       <ul>
-        <li>Regras de cancelamento de cada tarifa informadas no fechamento.</li>
-        <li>No <b>Staybridge Suites</b>, o próprio hotel informa que o <b>acesso às sacadas está restrito</b> no momento.</li>
+        <li>Para informações de cancelamento, <b>consulte-nos</b>.</li>
+        <li>No <b>Staybridge Suites</b>, o hotel informa que o acesso às sacadas está restrito no momento: <b>sacada a confirmar</b> com o hotel.</li>
         <li>No check-in é preciso apresentar <b>passaporte</b> e <b>cartão de crédito</b> do titular da reserva.</li>
         <li>Brasileiros entram nos Emirados Árabes com isenção de visto para turismo, com passaporte válido por pelo menos 6 meses.</li>
         <li>Tarifas sujeitas a disponibilidade e alteração até a confirmação da reserva.</li>
