@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Lusa Travel · Traslados e passeios — Milton Santoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#404626; --green-dark:#363b1f; --green-soft:#5a6238;--sage:#d9ead3; --sage-head:#c6d8b0;--ink:#333131; --muted:#6f6f68; --line:#e7e7e0; --bg:#ffffff; --cream:#faf9f5;--terra:#b4622f;--shadow:0 10px 30px rgba(64,70,38,.08);}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.06)}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{line-height:1.15}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--green-soft)}
+.accent-line{width:64px;height:4px;background:var(--green);margin:14px 0 0;border-radius:2px}
+.section{padding:60px 56px}
+.section h2{font-size:2.1rem;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.brandbar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:38px 0 6px}
+.brandbar .brandlogo{width:210px;height:auto;display:block}
+.footlogo{width:190px;height:auto;display:block;margin-bottom:14px}
+.hero{padding:56px 56px 40px}
+.hero .eyebrow{margin-bottom:14px}
+.hero h1{font-size:3.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.hero h1 .amp{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:1.02rem}
+.hero-img{margin:34px 0 0;height:330px;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:flex-end;box-shadow:var(--shadow);background:radial-gradient(120% 130% at 12% 8%, rgba(70,120,150,.55), rgba(40,80,110,.15) 42%, transparent 60%),radial-gradient(120% 130% at 92% 96%, rgba(150,170,120,.55), rgba(90,110,70,.2) 44%, transparent 64%),linear-gradient(120deg, #3a5f80 0%, #5a7d92 30%, #8aa0a2 55%, #b0a878 80%, #7a6a3a 100%);}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top, rgba(20,26,32,.6), rgba(20,26,32,.05) 55%, transparent)}
+.hero-img .cap{position:relative;z-index:2;padding:22px 26px;color:#fff}
+.hero-img .cap .k{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.92}
+.hero-img .cap .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:600;line-height:1.15;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-info{display:grid;grid-template-columns:1fr auto;gap:24px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-info .lbl{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--green-soft);margin-bottom:6px}
+.hero-info .r{text-align:right}
+.hero-info p{font-size:.95rem}
+.gloss{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.9rem;font-weight:500}
+.chip b{font-size:1.15rem;font-weight:700}
+.chip .ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--green);color:#fff}
+.chip .ic svg{width:18px;height:18px}
+.svc{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:14px;background:#fff;box-shadow:var(--shadow)}
+.svc .ic{width:52px;height:52px;background:var(--green);border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.svc .ic svg{width:24px;height:24px}
+.svc .t{font-weight:600;font-size:1.02rem}
+.svc .d{color:var(--muted);font-size:.86rem;margin-top:2px}
+.svc .dt{text-align:right;font-weight:700;font-size:.9rem;color:var(--green-soft);white-space:nowrap}
+.dayrow{display:grid;grid-template-columns:92px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dayrow:last-of-type{border-bottom:none}
+.daynum{text-align:right}
+.daynum .d{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:700;color:var(--green);line-height:1}
+.daynum .m{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green-soft);font-weight:700;margin-top:2px}
+.daynum .w{font-size:.7rem;color:var(--muted);margin-top:2px}
+.daybody .city{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--green);border-radius:12px;padding:3px 11px;display:inline-block;margin-bottom:9px}
+.daybody h4{font-size:1.06rem;font-weight:600;margin-bottom:5px;color:var(--green-dark)}
+.daybody p{font-size:.88rem;color:var(--muted)}
+.daybody ul{margin:9px 0 0 18px;font-size:.88rem;color:var(--muted)}
+.daybody li{margin:5px 0}
+.tag-q,.tag-s{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:2px 8px;margin-left:5px;white-space:nowrap}
+.tag-q{color:var(--terra);background:#fdf3ec;border:1px solid #f0dccd}
+@media(max-width:720px){.dayrow{grid-template-columns:64px 1fr;gap:14px}.daynum .d{font-size:1.5rem}}
+.svc .d ul.incl{margin:8px 0 0 18px;padding:0}
+.svc .d ul.incl li{margin:5px 0;font-size:.86rem;line-height:1.55}
+.svc .d .upg{margin-top:9px;background:var(--sage);border-radius:8px;padding:9px 12px;font-size:.8rem;color:var(--green-dark)}
+.svc .d .sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:600;color:var(--green-dark);margin:6px 0 8px;line-height:1.3}
+.svc .d p{margin-bottom:8px;font-size:.86rem;line-height:1.6}
+.tbl-wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+.sec-row td{background:var(--sage);font-weight:700;text-align:center;letter-spacing:.04em;color:var(--green-dark)}
+.head-row td{background:#efeee7;font-weight:600;color:#4a4a44}
+.total-row td{background:#eef2e6;font-weight:700}
+td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.pay .box{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.pay h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green-soft);margin-bottom:10px}
+.pay p{font-size:.9rem;margin-bottom:4px}
+.obs{margin-top:26px;font-size:.82rem;color:var(--muted)}
+.obs li{margin:6px 0 6px 18px}
+.obs h4{color:var(--ink);font-size:.9rem;margin:14px 0 6px}
+.flval{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:#fff;border-radius:12px;padding:16px 24px;margin-top:16px;flex-wrap:wrap;gap:12px}
+.flval .lbl{font-weight:600;font-size:.9rem}
+.flval .amt{text-align:right}
+.flval .amt .t{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;line-height:1}
+.flval .amt .p{font-size:.74rem;opacity:.9;margin-top:3px}
+.footer{background:var(--green);color:#fff;padding:44px 56px}
+.footer .contact{margin-top:4px;font-size:.86rem;opacity:.9;line-height:1.9}
+.footer .fnote{font-size:.8rem;opacity:.7;margin-top:16px}
+.sh .eyebrow{margin-bottom:10px;display:block}
+.brandtext{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:.3em;color:var(--green);text-transform:uppercase}
+.footer .brandtext{color:#fff;margin-bottom:14px}
+@media(max-width:720px){.section,.hero,.footer,.brandbar{padding-left:24px;padding-right:24px}.hero h1{font-size:2.2rem}.hero-info{grid-template-columns:1fr}.hero-info .r{text-align:left}.pay{grid-template-columns:1fr}.svc{grid-template-columns:1fr;text-align:left}.svc .dt{text-align:left}}
+.credit{font-size:.7rem;opacity:.6;margin-top:8px}
+.brandtext{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:.3em;color:var(--green)}
+.footer .brandtext{color:#fff}
+.svc .dt .v{display:block;color:var(--green);font-size:1.15rem}
+.svc .dt .u{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+.svc.opt{border:1px dashed var(--green-soft)}
+.tag-o{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:2px 8px;margin-left:5px;white-space:nowrap;color:#fff;background:var(--green-soft)}
+td .sub{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+tr.opt td{background:#f6f8f0}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="brandbar"><img class="brandlogo" src="img/logo-green.png" alt="Lusa Travel — travel agency" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'"></div>
+<header class="hero">
+<div class="eyebrow">Cotação para sua viagem</div>
+<h1>ARÁBIA SAUDITA <span class="amp">&amp;</span> DUBAI</h1>
+<div class="accent-line"></div>
+<p class="hero-sub"><b>Milton Santoro</b> · traslados e passeios — <b>12 a 19 de dezembro de 2026</b></p>
+<div class="hero-img">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Qasr_al-Farid%2C_Hegra_%28Madain_Salih%29%2C_1st_cent._CE%2C_Saudi_Arabia_%2810%29.jpg/1920px-Qasr_al-Farid%2C_Hegra_%28Madain_Salih%29%2C_1st_cent._CE%2C_Saudi_Arabia_%2810%29.jpg" alt="Qasr al-Farid, em Hegra, AlUla" style="object-position:50% 60%" onerror="this.style.display='none'">
+<div class="cap">
+<div class="k">Traslados e passeios</div>
+<div class="t">Do Mar Vermelho a AlUla, com Hegra, e os traslados em Dubai</div>
+</div>
+</div>
+<div class="hero-info">
+<div>
+<div class="lbl">Detalhes</div>
+<p>2 adultos · Mar Vermelho, AlUla e Dubai · traslados privativos na Arábia Saudita, passeio em AlUla e um passeio opcional em Abu Dhabi</p>
+<p class="muted" style="margin-top:8px;font-size:.86rem">Cotação emitida em <b>03/12/2026</b> · valores em reais, para 2 pessoas · em até <b>6x</b> ou no <b>PIX</b></p>
+</div>
+<div class="r">
+<div class="lbl">Contato</div>
+<p>+55 41 99189-6076<br>Curitiba - PR</p>
+</div>
+</div>
+<div class="gloss">
+<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-6h14l2 6v4H3v-4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></span><b>5</b>&nbsp;Traslados</div>
+<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>1</b>&nbsp;Passeio em AlUla</div>
+<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20v-6a6 6 0 0112 0v6M12 4v4M9 20v-3h6v3"/></svg></span><b>1</b>&nbsp;Passeio opcional</div>
+<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><b>6x</b>&nbsp;ou PIX</div>
+</div>
+</header>
+<section class="section sh">
+<span class="eyebrow">Transporte e passeios</span>
+<h2>Arábia Saudita</h2>
+<div class="accent-line"></div>
+<p class="note" style="margin-top:16px">Pacote privativo de 12 a 15 de dezembro, com os traslados entre aeroporto, Mar Vermelho e AlUla e o passeio por Hegra e pela Old Town.</p>
+<div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-6h14l2 6v4H3v-4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div><div><div class="t">Arábia Saudita · 12 a 15 de dezembro</div>
+<div class="d"><div class="sub">Traslados privativos e passeio em AlUla</div>
+<p>Todos os serviços em <b>carro privativo</b>, só para vocês dois, do pouso no Mar Vermelho até a volta ao aeroporto.</p>
+<ul class="incl">
+<li><b>12/12</b> · traslado do Aeroporto Internacional do Mar Vermelho (RSI) ao hotel no Mar Vermelho</li>
+<li><b>14/12</b> · traslado do Mar Vermelho ao hotel em AlUla</li>
+<li><b>14/12</b> · passeio em AlUla: <b>Hegra (Madain Saleh)</b>, a primeira cidade saudita Patrimônio Mundial da UNESCO, com os túmulos nabateus esculpidos na rocha, e a <b>Old Town</b> de AlUla pela trilha do patrimônio, com volta ao hotel</li>
+<li><b>15/12</b> · traslado do hotel em AlUla ao Aeroporto Internacional do Mar Vermelho, para o voo das 11:45</li>
+</ul></div></div><div class="dt"><span class="v">R$ 20.767,79</span><span class="u">para 2 pessoas</span><span class="u">em até 6x · PIX R$ 18.058,95</span></div></div>
+</section>
+<section class="section sh" style="background:var(--cream)">
+<span class="eyebrow">Transporte</span>
+<h2>Traslados em Dubai</h2>
+<div class="accent-line"></div>
+<p class="note" style="margin-top:16px">Chegada pelo aeroporto de Dubai e saída pelo aeroporto de Sharjah, a cerca de 30 km do centro de Dubai, onde sai o voo para Doha.</p>
+<div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-20-6 4 6-4 6z"/><path d="M6 10h8"/></svg></div><div><div class="t">Chegada em Dubai · 15 de dezembro</div>
+<div class="d">Traslado do <b>Aeroporto Internacional de Dubai (DXB)</b> ao hotel em Dubai, na chegada do voo das 20:55.</div></div><div class="dt"><span class="v">R$ 632,92</span><span class="u">para 2 pessoas</span><span class="u">em até 6x · PIX R$ 550,37</span></div></div>
+<div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-20-6 4 6-4 6z"/><path d="M6 10h8"/></svg></div><div><div class="t">Saída para Doha · 19 de dezembro</div>
+<div class="d">Traslado do hotel em Dubai ao <b>Aeroporto Internacional de Sharjah (SHJ)</b>, para o voo das 19:35 para Doha.</div></div><div class="dt"><span class="v">R$ 870,27</span><span class="u">para 2 pessoas</span><span class="u">em até 6x · PIX R$ 756,76</span></div></div>
+</section>
+<section class="section sh">
+<span class="eyebrow">Passeio opcional</span>
+<h2>Um dia em Abu Dhabi</h2>
+<div class="accent-line"></div>
+<p class="note" style="margin-top:16px">Passeio com guia em português. O valor é separado e não está no total dos traslados.</p>
+<div class="svc opt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20v-6a6 6 0 0112 0v6M12 4v4M9 20v-3h6v3"/></svg></div><div><div class="t">Abu Dhabi · dia inteiro <span class="tag-o">opcional</span></div>
+<div class="d"><div class="sub">Qasr Al Watan, Louvre Abu Dhabi e a Grande Mesquita, com guia em português</div>
+<p>Dia inteiro na capital dos Emirados, a cerca de duas horas de carro de Dubai. No caminho, Jebel Ali, o maior porto artificial do mundo, e a ponte Al Maqta, entrando pelo bairro dos ministros.</p>
+<p>Visita à <b>Mesquita Sheikh Zayed</b>, a Grande Mesquita, uma das maiores do mundo e onde está o túmulo do próprio sheikh. Depois, o bairro de Al Bateen, com os palácios da família real, e o <b>Qasr Al Watan</b> (entrada incluída), o palácio presidencial aberto à visitação, com fachada de granito e calcário, mais de 5.000 padrões geométricos e portas em ouro de 23 quilates.</p>
+<p><b>Almoço</b> de comida internacional em restaurante de hotel 5 estrelas. Parada para fotos no Emirates Palace, meia hora para compras em uma galeria de artesanato, passeio pela Corniche e parada rápida no Ferrari World para fotos e compras (cerca de 20 minutos, entrada no parque não incluída).</p>
+<p>Para fechar, o <b>Louvre Abu Dhabi</b> (entrada incluída). Volta ao hotel em Dubai.</p>
+<ul class="incl"><li>Incluído: transporte, guia em português, entradas do Qasr Al Watan e do Louvre Abu Dhabi, almoço</li>
+<li>Data a escolher entre 16 e 18 de dezembro, conforme disponibilidade</li></ul>
+<div class="upg">Opcional, com valor separado: entra no total só se vocês quiserem incluir.</div></div></div><div class="dt"><span class="v">R$ 4.905,15</span><span class="u">para 2 pessoas</span><span class="u">em até 6x · PIX R$ 4.265,35</span></div></div>
+</section>
+<section class="section sh" style="background:var(--cream)">
+<span class="eyebrow">Roteiro</span>
+<h2>Dia a dia</h2>
+<div class="accent-line"></div>
+<p class="note" style="margin-top:16px"><span class="tag-q">cotado</span> está no total desta cotação · <span class="tag-o">opcional</span> tem valor separado.</p>
+<div class="dayrow"><div class="daynum"><div class="d">12</div><div class="m">Dez</div><div class="w">sáb</div></div><div class="daybody"><span class="city">Mar Vermelho</span><h4>Chegada ao Mar Vermelho</h4><ul><li>Voo de Jeddah com pouso às 14:30 e traslado privativo ao hotel <span class="tag-q">cotado</span></li></ul></div></div>
+<div class="dayrow"><div class="daynum"><div class="d">13</div><div class="m">Dez</div><div class="w">dom</div></div><div class="daybody"><span class="city">Mar Vermelho</span><h4>Dia livre no resort</h4><ul><li>Dia para aproveitar o hotel e a praia</li></ul></div></div>
+<div class="dayrow"><div class="daynum"><div class="d">14</div><div class="m">Dez</div><div class="w">seg</div></div><div class="daybody"><span class="city">AlUla</span><h4>Mar Vermelho → AlUla</h4><ul><li>Traslado privativo ao hotel em AlUla <span class="tag-q">cotado</span></li><li>Visita a Hegra (Madain Saleh) e à Old Town pela trilha do patrimônio <span class="tag-q">cotado</span></li></ul></div></div>
+<div class="dayrow"><div class="daynum"><div class="d">15</div><div class="m">Dez</div><div class="w">ter</div></div><div class="daybody"><span class="city">Dubai</span><h4>AlUla → Dubai</h4><ul><li>Traslado privativo ao Aeroporto do Mar Vermelho para o voo das 11:45, com conexão em Doha <span class="tag-q">cotado</span></li><li>Chegada a Dubai às 20:55 e traslado ao hotel <span class="tag-q">cotado</span></li></ul></div></div>
+<div class="dayrow"><div class="daynum"><div class="d">16</div><div class="m">Dez</div><div class="w">qua</div></div><div class="daybody"><span class="city">Dubai</span><h4>Dubai · 16 a 18 de dezembro</h4><ul><li>Dia inteiro em Abu Dhabi, em uma das datas <span class="tag-o">opcional</span></li><li>Demais dias livres em Dubai</li></ul></div></div>
+<div class="dayrow"><div class="daynum"><div class="d">19</div><div class="m">Dez</div><div class="w">sáb</div></div><div class="daybody"><span class="city">Doha</span><h4>Dubai → Doha</h4><ul><li>Traslado do hotel ao Aeroporto de Sharjah para o voo das 19:35 <span class="tag-q">cotado</span></li></ul></div></div>
+</section>
+<section class="section sh">
+<span class="eyebrow">Investimento</span>
+<h2>Resumo de valores</h2>
+<div class="accent-line"></div>
+<p class="note" style="margin-top:16px">*Valores finais em reais para 2 pessoas, em até <b>6x</b> ou com valor menor no <b>PIX</b>. Hospedagem e aéreo estão nas cotações próprias. Nada reservado, apenas cotado.</p>
+<div class="tbl-wrap"><table>
+<tr class="head-row"><td>Serviço · 2 pessoas</td><td class="v">Em até 6x</td><td class="v">PIX</td></tr>
+<tr><td><b>Arábia Saudita · traslados privativos e passeio em AlUla</b></td><td class="v">R$ 20.767,79</td><td class="v">R$ 18.058,95</td></tr>
+<tr><td><b>Dubai · traslado do aeroporto de Dubai ao hotel</b></td><td class="v">R$ 632,92</td><td class="v">R$ 550,37</td></tr>
+<tr><td><b>Dubai · traslado do hotel ao aeroporto de Sharjah</b></td><td class="v">R$ 870,27</td><td class="v">R$ 756,76</td></tr>
+<tr class="total-row"><td><b>Total dos traslados e do passeio em AlUla</b></td><td class="v"><b>R$ 22.270,98</b></td><td class="v"><b>R$ 19.366,08</b></td></tr>
+<tr class="sec-row"><td colspan="3">Opcional · valor separado</td></tr>
+<tr class="opt"><td><b>Abu Dhabi · dia inteiro com Qasr Al Watan e Louvre</b><span class="sub">passeio opcional, para 2 pessoas</span></td><td class="v">R$ 4.905,15</td><td class="v">R$ 4.265,35</td></tr>
+<tr><td><b>Total com o passeio em Abu Dhabi</b></td><td class="v">R$ 27.176,13</td><td class="v">R$ 23.631,43</td></tr>
+</table></div>
+<div class="flval"><span class="lbl">Traslados e passeio em AlUla · 2 pessoas</span><div class="amt"><div class="t">R$ 22.270,98</div><div class="p">em até 6x de R$ 3.711,83</div></div></div>
+<div class="flval" style="background:var(--green-soft)"><span class="lbl">No PIX</span><div class="amt"><div class="t">R$ 19.366,08</div><div class="p">pagamento à vista</div></div></div>
+<p class="note"><b>Com o passeio opcional em Abu Dhabi</b> (R$ 4.905,15): R$ 27.176,13 em até 6x de R$ 4.529,36, ou R$ 23.631,43 no PIX.</p>
+<div class="pay">
+<div class="box">
+<h4>Condições de pagamento</h4>
+<p><b>Cartão</b>: em até <b>6x</b></p>
+<p><b>PIX</b>: R$ 19.366,08 à vista (R$ 23.631,43 com Abu Dhabi)</p>
+</div>
+<div class="box">
+<h4>Referência</h4>
+<p>Cotação emitida em 03/12/2026 · valores em <b>reais (BRL)</b>, para 2 pessoas</p>
+<p class="sm">Sujeitos a disponibilidade e a variação cambial até o pagamento.</p>
+</div>
+</div>
+<div class="obs">
+<h4>Não inclui</h4>
+<ul>
+<li>Hospedagem e aéreo (em cotações separadas)</li>
+<li>Traslados em Doha · refeições não citadas · gorjetas · despesas pessoais · seguro viagem</li>
+<li>Passeio em Abu Dhabi, a menos que seja incluído como opcional</li>
+</ul>
+<h4>Observações</h4>
+<ul>
+<li>Na Arábia Saudita, todos os serviços são privativos. O trajeto de AlUla ao Aeroporto do Mar Vermelho leva cerca de 4h30 de carro: no dia 15/12 a saída do hotel é bem cedo, por volta das 5h, para o voo das 11:45.</li>
+<li>O traslado do Mar Vermelho a AlUla, em 14/12, também é uma viagem longa de carro, no mesmo dia do passeio por Hegra e pela Old Town.</li>
+<li>O passeio em Abu Dhabi tem mínimo de 2 pessoas. Na Grande Mesquita é exigida roupa que cubra braços e pernas; para mulheres, também o cabelo.</li>
+<li>Horários dos traslados confirmados conforme os voos emitidos.</li>
+<li>Este documento não constitui confirmação ou reserva firme dos serviços descritos.</li>
+</ul>
+</div>
+</section>
+<footer class="footer">
+<img class="footlogo" src="img/logo-white.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'">
+<div class="contact">
++55 41 99189-6076<br>
+Rua Grã Nicco, 113 — Sala 102, Bloco 2 · Curitiba - PR
+</div>
+<div class="fnote">*Nada reservado, apenas cotado.</div>
+<div class="credit">Foto da capa: Richard Mortel, CC BY 2.0, via Wikimedia Commons</div>
+</footer>
+</div>
+</body>
+</html>
