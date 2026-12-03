@@ -5,6 +5,9 @@
   R$ 9.782,50 (valores em USD convertidos a R$ 5,59, informados pela agência). Faixa total: R$ 19.373,50 – 20.627,83.
   Fotos em `fotos/redsea/` (mesmo processo da sandbox). Grand Hyatt: galeria da Booking pequena (hotel novo); fachada e
   vista do Tripadvisor, sem foto de café da manhã (substituída). Os dois hotéis estão em fase de abertura (aviso na página).
+- **AlUla 14–15/12 (03/12/2026):** escolher 1 — Shaden Resort (Superior King, café) R$ 4.572,62 (818 USD × 5,59) ·
+  Our Habitas AlUla (Canyon Villa, café) R$ 5.852,00. Shaden não está na Booking: 4★, fotos do Tripadvisor (sem foto de
+  banheiro; substituída por vista). Faixa total: R$ 17.846,12 – 20.379,83.
 
 - Fonte: tabela do fornecedor em `fonte/hoteis-reservia-v2.png` (27/11/2026, versão 2; a 1ª versão está em
   `fonte/hoteis-reservia.png`). Valores em BRL, totais por estada.

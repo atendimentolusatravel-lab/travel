@@ -161,5 +161,28 @@
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/893322588.jpg?k=db420e720d60a3913fd727a83a2a4b94f9f9fabaf03816abb0523b03b82f6222&o=",
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/922924445.jpg?k=f455c78ebcd975eab62bbc128e5364e71b6da892ec359c00ad034891a108f236&o="
   ]
+ },
+ "ta-shaden": {
+  "nome": "Shaden Resort",
+  "fonte": "Tripadvisor (hotel não está na Booking)",
+  "faltou": [
+   "banheiro"
+  ],
+  "tipos": [
+   "fachada",
+   "quarto",
+   "vista",
+   "cafe",
+   "piscina",
+   "jardim"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/b5/8c/0f/caption.jpg?w=1024&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/63/0f/3f/caption.jpg?w=1024&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/82/1f/66/imagine-waking-up-to.jpg?w=1024&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/c8/63/b2/caption.jpg?w=1024&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/b5/8c/06/caption.jpg?w=1024&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/03/65/aa/caption.jpg?w=1024&h=-1&s=1"
+  ]
  }
 }

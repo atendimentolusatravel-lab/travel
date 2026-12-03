@@ -4,6 +4,8 @@
 Versão 3 (03/12/2026, agência): no Mar Vermelho, 12–14/12, escolher 1 entre Grand Hyatt The Red Sea (quarto King, café)
 R$ 8.737,17 e InterContinental The Red Sea Resort (Classic Room vista mar, café) R$ 9.782,50, no lugar do Desert Rock.
 Valores enviados em USD e convertidos pela agência a R$ 5,59 (1.563 e 1.750 USD, total das 2 noites).
+Em AlUla, 14–15/12, escolher 1: Shaden Resort (Superior King, café) 818 USD × 5,59 = R$ 4.572,62 e Our Habitas AlUla
+(Canyon Villa, café) R$ 5.852,00. Shaden não está na Booking: dados e fotos do Tripadvisor (4★, nota 4,1 com 146 avaliações).
 Fonte anterior: tabela do fornecedor enviada pela agência em 27/11/2026, versão 2 (fonte/hoteis-reservia-v2.png).
 Versão 2: em Dubai, Pullman Dubai Downtown e Anantara Downtown Dubai no lugar do Pullman Creek e do Hyatt Creek Heights. Valores em BRL, totais do período,
 1 quarto para 2 adultos:
@@ -68,8 +70,10 @@ H = {
     "ihg": dict(fid="14142503", nome="InterContinental The Red Sea Resort", loc="Ilha Shura, Mar Vermelho · resort 5★ à beira-mar · cerca de 21 km do aeroporto do Mar Vermelho (RSI)",
                 quarto="1 quarto Classic com vista para o mar", cafe=True, canc=None, valor=9782.50, noites=2,
                 aviso="Resort em fase de abertura: algumas áreas ainda estão sendo inauguradas e pode haver obras nas ilhas vizinhas."),
+    "shaden": dict(fid="ta-shaden", nome="Shaden Resort", loc="AlUla · resort 4★ entre as formações de arenito, com piscina e cinema ao ar livre",
+                   quarto="1 quarto Superior King", cafe=True, canc=None, valor=4572.62, noites=1),
     "habitas": dict(fid="6875158", nome="Our Habitas AlUla", loc="Vale de Ashar, AlUla · resort 5★ só para adultos",
-                    quarto="1 Vila, 1 cama king", cafe=True, canc=True, valor=6100.00, noites=1),
+                    quarto="1 Canyon Villa, cama king", cafe=True, canc=None, valor=5852.00, noites=1),
     "pullman": dict(fid="1500727", nome="Pullman Dubai Downtown", loc="Business Bay, perto do Burj Khalifa e do Dubai Mall · 5★",
                     quarto="1 quarto duplo Superior, cama king", cafe=True, canc=True, valor=3862.45, noites=3),
     "anantara": dict(fid="551509", nome="Anantara Downtown Dubai", loc="Business Bay, a cerca de 800 m do Pullman · 5★ · piscina na cobertura",
@@ -81,16 +85,17 @@ H = {
 }
 CIDADES = [
     dict(nome="Mar Vermelho · Arábia Saudita", datas="12 – 14 DEZ · 2 noites", hoteis=["hyatt", "ihg"], escolher=True),
-    dict(nome="AlUla · Arábia Saudita", datas="14 – 15 DEZ · 1 noite", hoteis=["habitas"], escolher=False),
+    dict(nome="AlUla · Arábia Saudita", datas="14 – 15 DEZ · 1 noite", hoteis=["shaden", "habitas"], escolher=True),
     dict(nome="Dubai · Emirados Árabes", datas="15 – 18 DEZ · 3 noites", hoteis=["pullman", "anantara"], escolher=True),
     dict(nome="Doha · Catar", datas="19 – 20 DEZ · 1 noite", hoteis=["crowne", "oryx"], escolher=True),
 ]
 assert round(1563 * 5.59, 2) == H["hyatt"]["valor"] and round(1750 * 5.59, 2) == H["ihg"]["valor"]
-FIXO = H["habitas"]["valor"]
-GRUPOS = [("hyatt", "ihg"), ("pullman", "anantara"), ("crowne", "oryx")]
+assert round(818 * 5.59, 2) == H["shaden"]["valor"]
+FIXO = 0
+GRUPOS = [("hyatt", "ihg"), ("shaden", "habitas"), ("pullman", "anantara"), ("crowne", "oryx")]
 MIN = round(FIXO + sum(min(H[a]["valor"], H[b]["valor"]) for a, b in GRUPOS), 2)
 MAX = round(FIXO + sum(max(H[a]["valor"], H[b]["valor"]) for a, b in GRUPOS), 2)
-assert (MIN, MAX) == (19373.50, 20627.83), (MIN, MAX)
+assert (MIN, MAX) == (17846.12, 20379.83), (MIN, MAX)
 
 
 def galeria(fid):
@@ -137,7 +142,7 @@ def linha(k):
 
 rows = "\n".join([
     '      <tr class="sec-row"><td colspan="2">Mar Vermelho · 12 a 14/12 · escolher 1</td></tr>', linha("hyatt"), linha("ihg"),
-    '      <tr class="sec-row"><td colspan="2">AlUla · 14 a 15/12</td></tr>', linha("habitas"),
+    '      <tr class="sec-row"><td colspan="2">AlUla · 14 a 15/12 · escolher 1</td></tr>', linha("shaden"), linha("habitas"),
     '      <tr class="sec-row"><td colspan="2">Dubai · 15 a 18/12 · escolher 1</td></tr>', linha("pullman"), linha("anantara"),
     '      <tr class="sec-row"><td colspan="2">Doha · 19 a 20/12 · escolher 1</td></tr>', linha("crowne"), linha("oryx"),
 ])
@@ -148,7 +153,7 @@ chips = "\n      ".join(CHIP.format(**c) for c in [
     dict(svg='<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', n="4", t="Destinos"),
     dict(svg='<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', n="7", t="Noites"),
     dict(svg='<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="8" r="2.5"/>', n="2", t="Adultos"),
-    dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="7", t="Hotéis 5★"),
+    dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="8", t="Hotéis"),
 ])
 capa = (f'<img src="{esc(CAPA["url"])}" alt="{esc(CAPA["alt"])}" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
         if CAPA["url"] else "")
@@ -183,7 +188,7 @@ html = f"""<!DOCTYPE html>
     <div class="hero-info">
       <div>
         <div class="lbl">Detalhes</div>
-        <p>Mar Vermelho e AlUla, na Arábia Saudita · Dubai · Doha · 7 hotéis 5 estrelas, 1 quarto com cama king para 2 adultos</p>
+        <p>Mar Vermelho e AlUla, na Arábia Saudita · Dubai · Doha · 8 hotéis, 1 quarto com cama king para 2 adultos</p>
         <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em <b>reais</b>, totais de cada estada para 2 adultos, com taxas</p>
       </div>
       <div class="r"><div class="lbl">Contato</div><p>atendimentolusatravel@gmail.com<br>+55 41 99189-6076</p></div>
@@ -197,7 +202,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Hospedagem</span>
     <h2>Onde ficar</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Valores em reais, <b>totais de cada estada para 2 adultos</b>. Em AlUla, o hotel faz parte do roteiro. No Mar Vermelho, em Dubai e em Doha, <b>escolher 1 opção</b>. Hospedagem em até 10x.</p>
+    <p class="note" style="margin-top:16px">Valores em reais, <b>totais de cada estada para 2 adultos</b>. Em cada destino, <b>escolher 1 opção</b>. Hospedagem em até 10x.</p>
 {blocos}
   </section>
 
@@ -205,13 +210,13 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Investimento</span>
     <h2>Resumo de valores</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">*Valores totais para 2 adultos, com taxas. No Mar Vermelho, em Dubai e em Doha, escolher 1 opção. Nada reservado, apenas cotado.</p>
+    <p class="note" style="margin-top:16px">*Valores totais para 2 adultos, com taxas. Em cada destino, escolher 1 opção. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
       <tr class="head-row"><td>Hospedagem</td><td class="v">2 adultos</td></tr>
 {rows}
       <tr class="total-row"><td>Total da hospedagem</td><td class="v">{brl(MIN)} – {brl(MAX)[3:]}</td></tr>
     </table></div>
-    <p class="note">Como é calculado: Our Habitas AlUla ({brl(FIXO)}), mais 1 hotel no Mar Vermelho, 1 em Dubai e 1 em Doha. Menor soma: Grand Hyatt The Red Sea + Pullman Dubai Downtown + Hyatt Regency Oryx = {brl(MIN)}. Maior soma: InterContinental The Red Sea + Anantara Downtown + Crowne Plaza Doha = {brl(MAX)}.</p>
+    <p class="note">Como é calculado: 1 hotel em cada destino (Mar Vermelho, AlUla, Dubai e Doha). Menor soma: Grand Hyatt The Red Sea + Shaden Resort + Pullman Dubai Downtown + Hyatt Regency Oryx = {brl(MIN)}. Maior soma: InterContinental The Red Sea + Our Habitas AlUla + Anantara Downtown + Crowne Plaza Doha = {brl(MAX)}.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
@@ -235,9 +240,9 @@ html = f"""<!DOCTYPE html>
       <ul>
         <li>Os dois hotéis do Mar Vermelho ficam na Ilha Shura, no destino The Red Sea, a cerca de 20 a 25 km do Aeroporto Internacional do Mar Vermelho (RSI). A ida para AlUla, em 14/12, é por estrada ou voo, e o traslado não está incluído.</li>
         <li>Grand Hyatt e InterContinental The Red Sea são hotéis novos, ainda em fase de abertura: algumas áreas podem não estar em funcionamento nas datas da viagem.</li>
-        <li>Our Habitas AlUla é um resort só para adultos.</li>
+        <li>Our Habitas AlUla é um resort só para adultos. O Shaden Resort é 4 estrelas; os demais hotéis são 5 estrelas.</li>
         <li>Em Dubai, os dois hotéis ficam em Business Bay, a cerca de 800 m um do outro, perto do Burj Khalifa e do Dubai Mall.</li>
-        <li>Our Habitas AlUla, Pullman Dubai Downtown e Anantara Downtown têm cancelamento gratuito, conforme as regras da tarifa.</li>
+        <li>Pullman Dubai Downtown e Anantara Downtown têm cancelamento gratuito, conforme as regras da tarifa.</li>
         <li>Check-in a partir das 15h e check-out até 11h ou 12h, conforme o hotel.</li>
         <li>Este documento não constitui confirmação ou reserva firme dos serviços descritos.</li>
       </ul>
