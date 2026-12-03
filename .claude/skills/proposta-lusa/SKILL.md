@@ -39,7 +39,11 @@ Design System oficial da LusaTravel. O documento de referência completo está e
   Nunca aproxime com outro tom.
 - **Cor de destino** aparece como fundo de cabeçalhos de página interna, badges numéricos
   (noites/etapas) e faixas. Luminosidade baixa (L < 35%) para contraste com texto branco.
-- **Preto quente `#1a1510`** no cabeçalho, nomes de cliente, títulos e rodapé de assinatura.
+- **Verde escuro da marca `#3c4a2a`** no cabeçalho, nomes de cliente, títulos, faixas de destaque e rodapé de assinatura.
+  Não use preto nesses elementos. O texto corrido continua em carvão.
+- **Logo:** substitua `{{LOGO}}` no template pela imagem `assets/logo-horizontal-branca.png` embutida
+  como data URI (`data:image/png;base64,...`), para o PDF não depender de caminho de arquivo.
+  É a versão branca e horizontal (ícone ao lado de LUSATRAVEL), feita para o fundo verde do cabeçalho.
 - **Carvão `#333131`** no texto corrido.
 - **Tipografia:** Poppins é a família primária.
   - Poppins Bold → nomes de cliente (CAPS), títulos.
@@ -77,7 +81,7 @@ com texto branco. Substitua a variável `--dest` no template.
    (150–200 palavras, tom evocativo), cartão de hotel (nome, ★★★★ em ouro, quarto, plano,
    endereço, check-in/out).
 5. **Serviços adicionais** — seguro, aluguel de carro, passeios com duração/condições.
-6. **Tabela de valores** — por adulto, moeda, câmbio datado, total destacado em preto+ouro,
+6. **Tabela de valores** — por adulto, moeda, câmbio datado, total destacado em verde+ouro,
    nota `*Nada reservado, apenas cotado`.
 7. **Condições** — parcelamento por categoria, o que NÃO inclui, taxas locais, desconto PIX.
 
