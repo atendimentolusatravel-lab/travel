@@ -6,6 +6,8 @@ R$ 8.737,17 e InterContinental The Red Sea Resort (Classic Room vista mar, café
 Valores enviados em USD e convertidos pela agência a R$ 5,59 (1.563 e 1.750 USD, total das 2 noites).
 Em AlUla, 14–15/12, escolher 1: Shaden Resort (Superior King, café) 818 USD × 5,59 = R$ 4.572,62 e Our Habitas AlUla
 (Canyon Villa, café) R$ 5.852,00. Shaden não está na Booking: dados e fotos do Tripadvisor (4★, nota 4,1 com 146 avaliações).
+Dubai passa a 15–19/12 (4 noites): valores de 3 noites ÷ 3 × 4, regra da agência (Pullman R$ 5.149,93,
+Anantara R$ 5.420,72).
 Fonte anterior: tabela do fornecedor enviada pela agência em 27/11/2026, versão 2 (fonte/hoteis-reservia-v2.png).
 Versão 2: em Dubai, Pullman Dubai Downtown e Anantara Downtown Dubai no lugar do Pullman Creek e do Hyatt Creek Heights. Valores em BRL, totais do período,
 1 quarto para 2 adultos:
@@ -75,9 +77,9 @@ H = {
     "habitas": dict(fid="6875158", nome="Our Habitas AlUla", loc="Vale de Ashar, AlUla · resort 5★ só para adultos",
                     quarto="1 Canyon Villa, cama king", cafe=True, canc=None, valor=5852.00, noites=1),
     "pullman": dict(fid="1500727", nome="Pullman Dubai Downtown", loc="Business Bay, perto do Burj Khalifa e do Dubai Mall · 5★",
-                    quarto="1 quarto duplo Superior, cama king", cafe=True, canc=True, valor=3862.45, noites=3),
+                    quarto="1 quarto duplo Superior, cama king", cafe=True, canc=True, valor=5149.93, noites=4),
     "anantara": dict(fid="551509", nome="Anantara Downtown Dubai", loc="Business Bay, a cerca de 800 m do Pullman · 5★ · piscina na cobertura",
-                     quarto="1 quarto Premier, cama king", cafe=True, canc=True, valor=4065.54, noites=3),
+                     quarto="1 quarto Premier, cama king", cafe=True, canc=True, valor=5420.72, noites=4),
     "crowne": dict(fid="419923", nome="Crowne Plaza Doha – The Business Park", loc="The Business Park, na Airport Road · 5★",
                    quarto="1 quarto Standard, cama king", cafe=False, canc=None, valor=679.79, noites=1),
     "oryx": dict(fid="255006", nome="Hyatt Regency Oryx Doha", loc="Old Airport Road · 5★",
@@ -86,7 +88,7 @@ H = {
 CIDADES = [
     dict(nome="Mar Vermelho · Arábia Saudita", datas="12 – 14 DEZ · 2 noites", hoteis=["hyatt", "ihg"], escolher=True),
     dict(nome="AlUla · Arábia Saudita", datas="14 – 15 DEZ · 1 noite", hoteis=["shaden", "habitas"], escolher=True),
-    dict(nome="Dubai · Emirados Árabes", datas="15 – 18 DEZ · 3 noites", hoteis=["pullman", "anantara"], escolher=True),
+    dict(nome="Dubai · Emirados Árabes", datas="15 – 19 DEZ · 4 noites", hoteis=["pullman", "anantara"], escolher=True),
     dict(nome="Doha · Catar", datas="19 – 20 DEZ · 1 noite", hoteis=["crowne", "oryx"], escolher=True),
 ]
 assert round(1563 * 5.59, 2) == H["hyatt"]["valor"] and round(1750 * 5.59, 2) == H["ihg"]["valor"]
@@ -95,7 +97,7 @@ FIXO = 0
 GRUPOS = [("hyatt", "ihg"), ("shaden", "habitas"), ("pullman", "anantara"), ("crowne", "oryx")]
 MIN = round(FIXO + sum(min(H[a]["valor"], H[b]["valor"]) for a, b in GRUPOS), 2)
 MAX = round(FIXO + sum(max(H[a]["valor"], H[b]["valor"]) for a, b in GRUPOS), 2)
-assert (MIN, MAX) == (17846.12, 20379.83), (MIN, MAX)
+assert (MIN, MAX) == (19133.60, 21735.01), (MIN, MAX)
 
 
 def galeria(fid):
@@ -143,7 +145,7 @@ def linha(k):
 rows = "\n".join([
     '      <tr class="sec-row"><td colspan="2">Mar Vermelho · 12 a 14/12 · escolher 1</td></tr>', linha("hyatt"), linha("ihg"),
     '      <tr class="sec-row"><td colspan="2">AlUla · 14 a 15/12 · escolher 1</td></tr>', linha("shaden"), linha("habitas"),
-    '      <tr class="sec-row"><td colspan="2">Dubai · 15 a 18/12 · escolher 1</td></tr>', linha("pullman"), linha("anantara"),
+    '      <tr class="sec-row"><td colspan="2">Dubai · 15 a 19/12 · escolher 1</td></tr>', linha("pullman"), linha("anantara"),
     '      <tr class="sec-row"><td colspan="2">Doha · 19 a 20/12 · escolher 1</td></tr>', linha("crowne"), linha("oryx"),
 ])
 
@@ -234,7 +236,6 @@ html = f"""<!DOCTYPE html>
       <ul>
         <li>Aéreo, traslados e passeios</li>
         <li>Café da manhã em Doha (as duas opções são sem café)</li>
-        <li>Hospedagem na noite de 18 para 19/12, entre Dubai e Doha</li>
       </ul>
       <h4>Observações</h4>
       <ul>
