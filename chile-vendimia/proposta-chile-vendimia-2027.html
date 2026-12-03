@@ -6,7 +6,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&family=Arimo:wght@700&display=swap');
 :root{
-  --gold:#da8d00; --dest:#4a1a2c; /* Carménère — cor de destino Chile/vinho, L≈19% */
+  --gold:#da8d00; --dest:#404525; --andino:#73805c; --cream:#f5f0ea; /* Chile = verdes LusaTravel: Verde Savana (fundos com texto branco) + Verde Andino (acentos) */
   --ink:#1a1510; --char:#333131; --mut:#9a8d80; --line:#e4ddd2; --paper:#faf7f2;
   --sans:'Poppins',system-ui,sans-serif; --con:'Montserrat',var(--sans); --lbl:'Arimo',var(--sans);
 }
@@ -29,27 +29,29 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .lead{ font-size:12.5pt; line-height:1.75; color:var(--char); }
 .lead b{ color:var(--ink); }
 
-/* ── CAPA ── */
-.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
+/* ── CAPA (clara · verde + dourado) ── */
+.cover{ background:var(--cream); }
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--dest); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
 .cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
-.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6); }
 .cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
-.cover-art{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,#5d7fa3 0%,#9fb4c4 30%,#e8c79a 47%,#b9864e 56%,#4a1a2c 100%); }
-.cover-art svg{ position:absolute; left:0; bottom:0; width:100%; height:100%; }
-.cover-scrim{ position:absolute; inset:0; z-index:2; background:linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 28%, rgba(20,8,12,.35) 55%, rgba(20,8,12,.9) 82%); }
-.cover-cnt{ position:absolute; left:22mm; right:22mm; bottom:36mm; z-index:3; color:#fff; }
-.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.6); }
-.cover-basis{ font-size:10pt; color:rgba(255,255,255,.65); margin:2mm 0 9mm; }
-.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
-.cover-name{ font-size:38pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-top:1mm; }
-.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:3mm; letter-spacing:.03em; }
-.cover-cur{ font-size:11pt; color:rgba(255,255,255,.8); margin-top:3mm; font-weight:300; }
-.cover-cur b{ font-weight:600; color:#fff; }
-.stats{ display:flex; gap:14mm; margin-top:11mm; }
+.cover-art{ position:absolute; top:28.6mm; left:0; right:0; height:238mm; z-index:1; overflow:hidden; }
+.cover-art svg{ position:absolute; inset:0; width:100%; height:100%; }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; top:282mm; z-index:3; color:var(--ink); }
+.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:var(--andino); font-weight:600; }
+.cover-basis{ font-size:10pt; color:var(--mut); margin:1.5mm 0 7mm; }
+.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); }
+.cover-name{ font-size:38pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-top:1mm; color:var(--dest); }
+.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:2.5mm; letter-spacing:.03em; }
+.cover-cur{ font-size:11pt; color:var(--char); margin-top:2.5mm; font-weight:300; }
+.cover-cur b{ font-weight:600; color:var(--dest); }
+.stats{ display:flex; gap:12mm; margin-top:8mm; padding-top:6mm; border-top:1px solid #e0d8c8; }
 .stat b{ display:block; font-size:28pt; font-weight:800; color:var(--gold); line-height:1; }
-.stat span{ font-size:8.5pt; color:rgba(255,255,255,.65); letter-spacing:.06em; }
-.cover-sig{ position:absolute; left:22mm; right:22mm; bottom:14mm; z-index:3; font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.6); line-height:1.7; }
+.stat span{ font-size:8.5pt; color:var(--andino); letter-spacing:.06em; font-weight:600; }
+.cover-sig{ position:absolute; left:0; right:0; bottom:0; height:20mm; z-index:3; background:var(--dest); border-top:2.6mm solid var(--gold);
+  font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; gap:14px; }
 .cover-sig a{ color:inherit; text-decoration:none; }
+.cover-sig .sep{ color:var(--gold); }
 
 /* ── Curadoria ── */
 .boris{ display:grid; grid-template-columns:1fr 1fr; gap:6mm 10mm; margin-top:9mm; }
@@ -81,7 +83,7 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .chips{ display:flex; flex-wrap:wrap; gap:2mm; margin-top:3mm; }
 .chip{ font-family:var(--lbl); font-size:7.5pt; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--paper); color:var(--char); padding:1.2mm 2.8mm; border-radius:20px; }
 .chip.g{ border-color:var(--gold); color:#8a5a00; background:#fdf5e6; }
-.chip.b{ border-color:var(--dest); color:var(--dest); background:#f8eef2; }
+.chip.b{ border-color:var(--dest); color:var(--dest); background:#eef0e6; }
 
 /* ── Destino + hotel ── */
 .dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
@@ -149,27 +151,36 @@ tr.rec td{ background:#fdf5e6; }
   <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
   <div class="cover-bar"></div>
   <div class="cover-art">
-    <svg viewBox="0 0 1000 1414" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset=".35" stop-color="#cfd6de"/><stop offset="1" stop-color="#6f7f92"/></linearGradient>
-        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a3a"/><stop offset="1" stop-color="#3e3418"/></linearGradient>
-        <linearGradient id="vine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b2a"/><stop offset="1" stop-color="#2a1018"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8e6"/><stop offset=".55" stop-color="#f3eedf"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient>
+        <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#e9ece6"/><stop offset="1" stop-color="#b9c2ad"/></linearGradient>
+        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b48a"/><stop offset="1" stop-color="#8e9a70"/></linearGradient>
+        <linearGradient id="vine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa676"/><stop offset=".5" stop-color="#73805c"/><stop offset="1" stop-color="#55603f"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd58a"/><stop offset=".55" stop-color="#f2b443" stop-opacity=".9"/><stop offset="1" stop-color="#da8d00" stop-opacity="0"/></radialGradient>
       </defs>
-      <path d="M0 560 L90 470 L150 505 L240 390 L300 440 L380 340 L450 420 L520 360 L600 455 L680 380 L760 430 L840 350 L920 420 L1000 380 L1000 700 L0 700Z" fill="url(#mt)"/>
-      <path d="M240 390 L270 425 L255 430 L300 440 L380 340 L405 380 L390 385 L450 420 L520 360 L545 395 L600 455 L680 380 L705 410 L760 430 L840 350 L870 395 L920 420" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
-      <path d="M0 640 C150 600 260 630 380 610 C520 585 640 625 780 600 C880 585 950 600 1000 595 L1000 760 L0 760Z" fill="url(#hill)" opacity=".9"/>
-      <path d="M0 700 C200 670 400 700 600 680 C780 662 900 690 1000 675 L1000 1414 L0 1414Z" fill="url(#vine)"/>
-      <g stroke="#1b2a10" stroke-opacity=".55" stroke-width="5" fill="none">
-        <path d="M500 700 L-300 1414"/><path d="M500 700 L-100 1414"/><path d="M500 700 L100 1414"/><path d="M500 700 L300 1414"/>
-        <path d="M500 700 L500 1414"/><path d="M500 700 L700 1414"/><path d="M500 700 L900 1414"/><path d="M500 700 L1100 1414"/><path d="M500 700 L1300 1414"/>
+      <rect width="1000" height="750" fill="url(#sky)"/>
+      <circle cx="745" cy="235" r="120" fill="url(#sun)"/>
+      <circle cx="745" cy="235" r="46" fill="#f6c25a"/>
+      <path d="M0 330 L90 260 L150 290 L240 190 L300 235 L380 150 L450 215 L520 165 L600 245 L680 180 L760 225 L840 160 L920 215 L1000 185 L1000 420 L0 420Z" fill="url(#mt)"/>
+      <path d="M240 190 L268 222 L300 235 M380 150 L408 188 L450 215 M520 165 L548 200 M680 180 L708 212 L760 225 M840 160 L868 198 L920 215" fill="none" stroke="#c9cfc2" stroke-width="2.5"/>
+      <path d="M0 400 C150 360 260 390 380 370 C520 345 640 385 780 360 C880 345 950 360 1000 355 L1000 470 L0 470Z" fill="url(#hill1)"/>
+      <path d="M0 440 C200 410 400 440 600 420 C780 402 900 430 1000 415 L1000 750 L0 750Z" fill="url(#vine)"/>
+      <g stroke="#4f5a37" stroke-opacity=".45" stroke-width="5" fill="none">
+        <path d="M500 440 L-300 750"/><path d="M500 440 L-80 750"/><path d="M500 440 L140 750"/><path d="M500 440 L360 750"/>
+        <path d="M500 440 L580 750"/><path d="M500 440 L800 750"/><path d="M500 440 L1020 750"/><path d="M500 440 L1240 750"/>
       </g>
-      <g stroke="#8fa04a" stroke-opacity=".35" stroke-width="2" fill="none">
-        <path d="M500 700 L-200 1414"/><path d="M500 700 L0 1414"/><path d="M500 700 L200 1414"/><path d="M500 700 L400 1414"/>
-        <path d="M500 700 L600 1414"/><path d="M500 700 L800 1414"/><path d="M500 700 L1000 1414"/><path d="M500 700 L1200 1414"/>
+      <g stroke="#c7d19a" stroke-opacity=".55" stroke-width="2" fill="none">
+        <path d="M500 440 L-190 750"/><path d="M500 440 L30 750"/><path d="M500 440 L250 750"/><path d="M500 440 L470 750"/>
+        <path d="M500 440 L690 750"/><path d="M500 440 L910 750"/><path d="M500 440 L1130 750"/>
       </g>
+      <g fill="#da8d00" opacity=".9">
+        <circle cx="70" cy="690" r="9"/><circle cx="88" cy="700" r="9"/><circle cx="78" cy="714" r="9"/><circle cx="96" cy="684" r="8"/>
+        <circle cx="930" cy="700" r="9"/><circle cx="912" cy="712" r="9"/><circle cx="922" cy="726" r="8"/>
+      </g>
+      <rect y="742" width="1000" height="8" fill="#da8d00"/>
     </svg>
   </div>
-  <div class="cover-scrim"></div>
   <div class="cover-cnt">
     <div class="cover-kicker">Cotação para sua viagem</div>
     <div class="cover-basis">Baseado em grupo de até 15 pessoas · 21 a 27 de abril de 2027 · 7 dias / 6 noites</div>
@@ -186,9 +197,9 @@ tr.rec td{ background:#fdf5e6; }
     </div>
   </div>
   <div class="cover-sig">
-    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><br>
-    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><br>
-    <span style="opacity:.7">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><span class="sep">·</span>
+    <span style="opacity:.75">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
   </div>
 </section>
 
