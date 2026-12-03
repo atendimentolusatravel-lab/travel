@@ -121,7 +121,7 @@ html,body{ font-family:var(--sans); color:var(--char); }
 table.val{ width:100%; border-collapse:collapse; margin-bottom:10mm; }
 table.val th{ font-family:var(--lbl); font-size:9pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); text-align:left; padding:2.5mm 0; border-bottom:2px solid var(--ink); }
 table.val th.r, table.val td.r{ text-align:right; }
-table.val td{ font-size:12pt; padding:4.6mm 0; border-bottom:1px solid var(--line); vertical-align:top; }
+table.val td{ font-size:12pt; padding:3.4mm 0; border-bottom:1px solid var(--line); vertical-align:top; }
 table.val td .h{ font-weight:600; color:var(--ink); }
 table.val td .s{ font-size:10pt; font-weight:300; color:var(--mut); margin-top:.6mm; }
 table.val td.amt{ font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:6mm; }
@@ -435,12 +435,18 @@ table.val tr.hi td{ background:var(--soft); }
     <div class="eyebrow">Investimento</div>
     <h2 class="h2">Valores de hotelaria</h2>
 
-    <div class="val-h">Barcelona · 2 noites (29/01 e 05/02)</div>
     <div class="val-note">*Valores em reais (R$) para 2 adultos · café da manhã incluído</div>
+    <div class="val-h">Barcelona · chegada · 29/01 a 30/01 (1 noite)</div>
+    <table class="val" style="margin-bottom:7mm">
+      <tr><th>Hotel e quarto</th><th class="r">Total 2 adultos</th><th class="r">Por adulto</th></tr>
+      <tr><td><div class="h">A · Hotel Condes de Barcelona <span style="color:var(--gold)">★★★★</span></div><div class="s">Superior, cama queen</div></td><td class="amt r">R$ 2.727,27</td><td class="pp r">R$ 1.363,64</td></tr>
+      <tr><td><div class="h">B · NH Collection Gran Hotel Calderón <span style="color:var(--gold)">★★★★★</span></div><div class="s">Premium com vista, cama queen</div></td><td class="amt r">R$ 1.937,57</td><td class="pp r">R$ 968,79</td></tr>
+    </table>
+    <div class="val-h">Barcelona · volta · 05/02 a 06/02 (1 noite)</div>
     <table class="val">
-      <tr><th>Hotel e quarto</th><th class="r">29/01</th><th class="r">05/02</th><th class="r">Total 2 adultos</th><th class="r">Por adulto</th></tr>
-      <tr><td><div class="h">A · Hotel Condes de Barcelona <span style="color:var(--gold)">★★★★</span></div><div class="s">Superior, cama queen</div></td><td class="pp r">R$ 2.727,27</td><td class="pp r">R$ 3.529,45</td><td class="amt r">R$ 6.256,72</td><td class="pp r">R$ 3.128,36</td></tr>
-      <tr><td><div class="h">B · NH Collection Gran Hotel Calderón <span style="color:var(--gold)">★★★★★</span></div><div class="s">Premium com vista, cama queen</div></td><td class="pp r">R$ 1.937,57</td><td class="pp r">R$ 2.323,76</td><td class="amt r">R$ 4.261,33</td><td class="pp r">R$ 2.130,67</td></tr>
+      <tr><th>Hotel e quarto</th><th class="r">Total 2 adultos</th><th class="r">Por adulto</th></tr>
+      <tr><td><div class="h">A · Hotel Condes de Barcelona <span style="color:var(--gold)">★★★★</span></div><div class="s">Superior, cama queen</div></td><td class="amt r">R$ 3.529,45</td><td class="pp r">R$ 1.764,73</td></tr>
+      <tr><td><div class="h">B · NH Collection Gran Hotel Calderón <span style="color:var(--gold)">★★★★★</span></div><div class="s">Premium com vista, cama queen</div></td><td class="amt r">R$ 2.323,76</td><td class="pp r">R$ 1.161,88</td></tr>
     </table>
 
     <div class="val-h">Andorra · Grandvalira · 6 noites (30/01 a 05/02)</div>
