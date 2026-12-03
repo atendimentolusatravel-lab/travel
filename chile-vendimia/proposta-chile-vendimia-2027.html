@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grupo Vendimia 2027 | Chile — LusaTravel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&family=Arimo:wght@700&display=swap');
+:root{
+  --gold:#da8d00; --dest:#4a1a2c; /* Carménère — cor de destino Chile/vinho, L≈19% */
+  --ink:#1a1510; --char:#333131; --mut:#9a8d80; --line:#e4ddd2; --paper:#faf7f2;
+  --sans:'Poppins',system-ui,sans-serif; --con:'Montserrat',var(--sans); --lbl:'Arimo',var(--sans);
+}
+@page{ size:A3 portrait; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ font-family:var(--sans); color:var(--char); }
+.page{ width:297mm; height:420mm; position:relative; overflow:hidden; background:#fff;
+  page-break-after:always; display:flex; flex-direction:column; }
+.page:last-child{ page-break-after:auto; }
+.hd{ background:var(--ink); height:26mm; display:flex; align-items:center; justify-content:space-between; padding:0 22mm; flex-shrink:0; }
+.hd .logo{ font-size:15pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.goldbar{ height:2.6mm; background:var(--gold); flex-shrink:0; }
+.ft{ margin-top:auto; background:var(--ink); height:14mm; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
+.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.45); text-decoration:none; }
+.ft .sep{ color:rgba(255,255,255,.2); }
+.body{ padding:14mm 22mm 10mm; flex:1; }
+.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.h2{ font-size:24pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:3mm 0 7mm; line-height:1.15; }
+.lead{ font-size:12.5pt; line-height:1.75; color:var(--char); }
+.lead b{ color:var(--ink); }
+
+/* ── CAPA ── */
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
+.cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
+.cover-art{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,#5d7fa3 0%,#9fb4c4 30%,#e8c79a 47%,#b9864e 56%,#4a1a2c 100%); }
+.cover-art svg{ position:absolute; left:0; bottom:0; width:100%; height:100%; }
+.cover-scrim{ position:absolute; inset:0; z-index:2; background:linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 28%, rgba(20,8,12,.35) 55%, rgba(20,8,12,.9) 82%); }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; bottom:36mm; z-index:3; color:#fff; }
+.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.cover-basis{ font-size:10pt; color:rgba(255,255,255,.65); margin:2mm 0 9mm; }
+.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.cover-name{ font-size:38pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-top:1mm; }
+.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:3mm; letter-spacing:.03em; }
+.cover-cur{ font-size:11pt; color:rgba(255,255,255,.8); margin-top:3mm; font-weight:300; }
+.cover-cur b{ font-weight:600; color:#fff; }
+.stats{ display:flex; gap:14mm; margin-top:11mm; }
+.stat b{ display:block; font-size:28pt; font-weight:800; color:var(--gold); line-height:1; }
+.stat span{ font-size:8.5pt; color:rgba(255,255,255,.65); letter-spacing:.06em; }
+.cover-sig{ position:absolute; left:22mm; right:22mm; bottom:14mm; z-index:3; font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.6); line-height:1.7; }
+.cover-sig a{ color:inherit; text-decoration:none; }
+
+/* ── Curadoria ── */
+.boris{ display:grid; grid-template-columns:1fr 1fr; gap:6mm 10mm; margin-top:9mm; }
+.bx{ border-left:2.5px solid var(--gold); padding:1mm 0 1mm 6mm; }
+.bx h4{ font-size:11.5pt; font-weight:700; color:var(--ink); }
+.bx p{ font-size:10.5pt; line-height:1.6; color:var(--char); margin-top:1mm; }
+.quote{ margin-top:10mm; background:var(--dest); color:#fff; border-radius:6px; padding:9mm 11mm; }
+.quote p{ font-size:14pt; font-weight:300; line-height:1.6; font-style:italic; }
+.quote span{ display:block; margin-top:4mm; font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+
+/* ── Itinerário ── */
+.tl{ display:flex; flex-direction:column; margin-top:4mm; }
+.tl-item{ display:flex; align-items:flex-start; gap:6mm; }
+.tl-badge{ width:12mm; height:12mm; border-radius:50%; background:var(--dest); color:#fff; font-weight:800; font-size:13pt; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tl-line{ width:2px; height:7mm; background:var(--line); margin-left:5.9mm; }
+.tl-city{ font-size:14pt; font-weight:700; color:var(--ink); }
+.tl-meta{ font-size:10pt; color:var(--mut); margin-top:.5mm; }
+
+/* ── Roteiro ── */
+.day{ display:grid; grid-template-columns:30mm 1fr; gap:7mm; padding:6.5mm 0; border-bottom:1px solid var(--line); }
+.day:last-child{ border-bottom:none; }
+.day-n{ background:var(--dest); color:#fff; border-radius:5px; text-align:center; padding:4mm 0 3.5mm; align-self:start; }
+.day-n b{ display:block; font-size:24pt; font-weight:800; line-height:1; color:var(--gold); }
+.day-n span{ font-size:8pt; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.8); }
+.day-h{ font-size:11pt; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--gold); }
+.day-ti{ font-size:15pt; font-weight:700; color:var(--ink); margin:1mm 0 2.5mm; line-height:1.25; }
+.day-t{ font-size:10.8pt; line-height:1.68; color:var(--char); }
+.day-t b{ color:var(--ink); font-weight:600; }
+.chips{ display:flex; flex-wrap:wrap; gap:2mm; margin-top:3mm; }
+.chip{ font-family:var(--lbl); font-size:7.5pt; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--paper); color:var(--char); padding:1.2mm 2.8mm; border-radius:20px; }
+.chip.g{ border-color:var(--gold); color:#8a5a00; background:#fdf5e6; }
+.chip.b{ border-color:var(--dest); color:var(--dest); background:#f8eef2; }
+
+/* ── Destino + hotel ── */
+.dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.dest-hd .city{ font-size:12pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(218,141,0,.9); color:var(--gold); font-weight:800; font-size:12pt; display:flex; align-items:center; justify-content:center; }
+.dest-photo{ height:112mm; position:relative; flex-shrink:0; overflow:hidden; }
+.dest-photo svg{ position:absolute; inset:0; width:100%; height:100%; }
+.dest-photo .cap{ position:absolute; bottom:7mm; left:22mm; font-size:22pt; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#fff; text-shadow:0 1px 10px rgba(0,0,0,.6); }
+.dest-photo .sub{ position:absolute; bottom:18mm; left:22mm; font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.dest-text{ font-size:12pt; font-weight:400; line-height:1.75; color:var(--char); }
+.hotel-card{ margin-top:8mm; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.hotel-card .top{ background:var(--paper); padding:5.5mm 8mm; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.hotel-card .name{ font-size:15pt; font-weight:700; color:var(--ink); }
+.hotel-card .stars{ font-size:14pt; color:var(--gold); letter-spacing:2px; }
+.hotel-card .rows{ padding:5.5mm 8mm; display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm; }
+.hotel-card .k{ font-family:var(--lbl); font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); font-weight:700; }
+.hotel-card .v{ font-size:11pt; font-weight:300; color:var(--char); margin-top:1mm; line-height:1.45; }
+.hl{ margin-top:7mm; display:grid; grid-template-columns:repeat(3,1fr); gap:5mm; }
+.hl div{ background:var(--paper); border-top:2.5px solid var(--gold); padding:4mm 5mm; font-size:9.8pt; line-height:1.55; }
+.hl b{ display:block; color:var(--ink); font-size:10.5pt; margin-bottom:1mm; }
+
+/* ── Tabelas ── */
+table{ width:100%; border-collapse:collapse; font-size:10pt; }
+th{ font-family:var(--lbl); font-size:7.8pt; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--dest); text-align:left; padding:3mm 3.5mm; }
+td{ padding:3mm 3.5mm; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.5; }
+td b{ color:var(--ink); }
+tr.rec td{ background:#fdf5e6; }
+.small{ font-size:8.8pt; color:var(--mut); line-height:1.55; margin-top:3mm; }
+.sec{ margin-top:9mm; }
+.sec h3{ font-size:14pt; font-weight:700; color:var(--ink); margin-bottom:4mm; }
+
+/* ── Vinícolas ── */
+.wy{ display:grid; grid-template-columns:1fr 1fr; gap:6mm; margin-top:2mm; }
+.wc{ border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.wc .t{ background:var(--dest); color:#fff; padding:4mm 6mm; }
+.wc .t b{ font-size:13pt; display:block; }
+.wc .t span{ font-size:8pt; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.wc ul{ list-style:none; padding:4mm 6mm 5mm; }
+.wc li{ font-size:10pt; line-height:1.55; padding:1.2mm 0 1.2mm 5mm; position:relative; }
+.wc li::before{ content:''; position:absolute; left:0; top:3.1mm; width:2mm; height:2mm; border-radius:50%; background:var(--gold); }
+.wc li.in::after{ content:'NO ROTEIRO'; font-family:var(--lbl); font-size:6.5pt; letter-spacing:.1em; color:var(--dest); border:1px solid var(--dest); border-radius:10px; padding:.3mm 1.8mm; margin-left:2mm; }
+.wc li.up::after{ content:'UPGRADE'; font-family:var(--lbl); font-size:6.5pt; letter-spacing:.1em; color:#8a5a00; border:1px solid var(--gold); border-radius:10px; padding:.3mm 1.8mm; margin-left:2mm; }
+
+/* ── Valores ── */
+.val-note{ font-size:9.5pt; color:var(--mut); margin-bottom:4mm; }
+.val-row{ display:flex; justify-content:space-between; padding:4mm 0; border-bottom:1px solid var(--line); gap:10mm; }
+.val-row .lbl{ font-size:12pt; color:var(--char); }
+.val-row .lbl small{ display:block; font-size:9pt; color:var(--mut); margin-top:.5mm; }
+.val-row .amt{ font-size:12.5pt; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--ink); border-radius:5px; padding:6mm 8mm; margin-top:6mm; }
+.val-total .lbl{ font-size:11pt; font-weight:700; letter-spacing:.08em; color:rgba(255,255,255,.75); }
+.val-total .lbl small{ display:block; font-size:8.5pt; font-weight:400; letter-spacing:.04em; color:rgba(255,255,255,.5); margin-top:1mm; }
+.val-total .amt{ font-size:22pt; font-weight:800; color:var(--gold); }
+.val-fx{ font-size:9pt; color:var(--mut); margin-top:5mm; line-height:1.6; }
+.cond{ margin-bottom:6mm; }
+.cond-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5mm; }
+.cond-t{ font-size:10.8pt; line-height:1.75; color:var(--char); }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:10mm; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ 01 · CAPA ═════════ -->
+<section class="page cover">
+  <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
+  <div class="cover-bar"></div>
+  <div class="cover-art">
+    <svg viewBox="0 0 1000 1414" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset=".35" stop-color="#cfd6de"/><stop offset="1" stop-color="#6f7f92"/></linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a3a"/><stop offset="1" stop-color="#3e3418"/></linearGradient>
+        <linearGradient id="vine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b2a"/><stop offset="1" stop-color="#2a1018"/></linearGradient>
+      </defs>
+      <path d="M0 560 L90 470 L150 505 L240 390 L300 440 L380 340 L450 420 L520 360 L600 455 L680 380 L760 430 L840 350 L920 420 L1000 380 L1000 700 L0 700Z" fill="url(#mt)"/>
+      <path d="M240 390 L270 425 L255 430 L300 440 L380 340 L405 380 L390 385 L450 420 L520 360 L545 395 L600 455 L680 380 L705 410 L760 430 L840 350 L870 395 L920 420" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+      <path d="M0 640 C150 600 260 630 380 610 C520 585 640 625 780 600 C880 585 950 600 1000 595 L1000 760 L0 760Z" fill="url(#hill)" opacity=".9"/>
+      <path d="M0 700 C200 670 400 700 600 680 C780 662 900 690 1000 675 L1000 1414 L0 1414Z" fill="url(#vine)"/>
+      <g stroke="#1b2a10" stroke-opacity=".55" stroke-width="5" fill="none">
+        <path d="M500 700 L-300 1414"/><path d="M500 700 L-100 1414"/><path d="M500 700 L100 1414"/><path d="M500 700 L300 1414"/>
+        <path d="M500 700 L500 1414"/><path d="M500 700 L700 1414"/><path d="M500 700 L900 1414"/><path d="M500 700 L1100 1414"/><path d="M500 700 L1300 1414"/>
+      </g>
+      <g stroke="#8fa04a" stroke-opacity=".35" stroke-width="2" fill="none">
+        <path d="M500 700 L-200 1414"/><path d="M500 700 L0 1414"/><path d="M500 700 L200 1414"/><path d="M500 700 L400 1414"/>
+        <path d="M500 700 L600 1414"/><path d="M500 700 L800 1414"/><path d="M500 700 L1000 1414"/><path d="M500 700 L1200 1414"/>
+      </g>
+    </svg>
+  </div>
+  <div class="cover-scrim"></div>
+  <div class="cover-cnt">
+    <div class="cover-kicker">Cotação para sua viagem</div>
+    <div class="cover-basis">Baseado em grupo de até 15 pessoas · 21 a 27 de abril de 2027 · 7 dias / 6 noites</div>
+    <div class="cover-to">Sua viagem para:</div>
+    <div class="cover-name">Grupo Vendimia 2027</div>
+    <div class="cover-dest">Chile · Experiência Enogastronômica</div>
+    <div class="cover-cur">Roteiro e curadoria do <b>Enólogo Boris</b> · Colchagua · Apalta · Millahue · Alto Maipo · Santiago</div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>Destinos</span></div>
+      <div class="stat"><b>6</b><span>Noites</span></div>
+      <div class="stat"><b>3</b><span>Hotéis</span></div>
+      <div class="stat"><b>6</b><span>Vinícolas</span></div>
+      <div class="stat"><b>✓</b><span>Seguro</span></div>
+    </div>
+  </div>
+  <div class="cover-sig">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><br>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><br>
+    <span style="opacity:.7">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+  </div>
+</section>
+
+<!-- ═════════ 02 · CURADORIA + ITINERÁRIO ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Curadoria</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Um roteiro assinado</div>
+    <h2 class="h2">A curadoria do Enólogo Boris</h2>
+    <p class="lead">Esta viagem não foi montada a partir de um catálogo. <b>O roteiro é de autoria do enólogo Boris</b>, que escolheu cada vinícola, negociou as experiências com seus parceiros no Chile e acompanha o grupo do primeiro brinde ao último. A data foi desenhada em torno do momento mais vivo do ano no vinhedo: <b>a vendimia</b> — quando o Carménère, a uva-símbolo do Chile, está sendo colhido em Colchagua e a VIK abre suas portas para a sua festa da colheita.</p>
+    <div class="boris">
+      <div class="bx"><h4>Portas abertas pelas parcerias</h4><p>Visitas privativas e conduzidas por quem faz o vinho — não o tour padrão de balcão. As vinícolas recebem o grupo como convidados de Boris.</p></div>
+      <div class="bx"><h4>Degustações comentadas</h4><p>Em cada parada, Boris traduz o que está na taça: solo, clima, decisões de adega. O grupo volta sabendo escolher, não só provar.</p></div>
+      <div class="bx"><h4>Oficina de blend</h4><p>A experiência-assinatura: cada viajante monta, engarrafa e rotula o próprio corte — e leva a garrafa para casa.</p></div>
+      <div class="bx"><h4>Mesa e compras orientadas</h4><p>Jantares de abertura e despedida harmonizados por ele e dicas certeiras do que comprar e trazer na mala.</p></div>
+    </div>
+
+    <div class="sec" style="margin-top:11mm">
+      <div class="eyebrow">Sua rota</div>
+      <h2 class="h2" style="margin-bottom:5mm">Itinerário</h2>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-badge">1</div><div><div class="tl-city">Vale de Colchagua · Santa Cruz e Apalta</div><div class="tl-meta">21 a 24/04 · 3 noites · Hotel Cava Colchagua</div></div></div>
+        <div class="tl-line"></div>
+        <div class="tl-item"><div class="tl-badge">2</div><div><div class="tl-city">Viña VIK · Millahue — Festa da Vendimia</div><div class="tl-meta">24 a 25/04 · 1 noite · pernoite dentro da vinícola</div></div></div>
+        <div class="tl-line"></div>
+        <div class="tl-item"><div class="tl-badge">3</div><div><div class="tl-city">Santiago · com parada no Alto Maipo</div><div class="tl-meta">25 a 27/04 · 2 noites · NOI Vitacura</div></div></div>
+      </div>
+    </div>
+    <div class="quote">
+      <p>“Vinho se entende melhor onde ele nasce — com a terra nos sapatos e a uva ainda na mão.”</p>
+      <span>Proposta de curadoria · Enólogo Boris</span>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 03 · ROTEIRO DIAS 1–4 ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Roteiro</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Dia a dia</div>
+    <h2 class="h2">Roteiro · Parte 1</h2>
+
+    <div class="day"><div class="day-n"><b>01</b><span>Qua 21/04</span></div><div>
+      <div class="day-h">Dia 01 | Santiago → Vale de Colchagua</div>
+      <div class="day-ti">Chegada e brinde de boas-vindas</div>
+      <div class="day-t">Voo direto de São Paulo. <b>Recepção privativa no aeroporto</b> e embarque no micro-ônibus exclusivo do grupo rumo ao Vale de Colchagua (~2h30), com água, snacks e a primeira conversa de Boris sobre o que vamos provar. Check-in no <b>Hotel Cava Colchagua</b>, cujos quartos foram construídos com barricas centenárias. À noite, <b>jantar de boas-vindas harmonizado</b>: Boris apresenta o mapa da semana — Apalta, Carménère, vendimia — taça a taça. Entrega do kit do viajante.</div>
+      <div class="chips"><span class="chip b">Traslado privativo</span><span class="chip">Hotel Cava Colchagua</span><span class="chip g">Jantar com Boris</span></div>
+    </div></div>
+
+    <div class="day"><div class="day-n"><b>02</b><span>Qui 22/04</span></div><div>
+      <div class="day-h">Dia 02 | Apalta — o “grand cru” do Chile</div>
+      <div class="day-ti">Clos Apalta e almoço entre as vinhas no Fuegos de Apalta</div>
+      <div class="day-t">Manhã na <b>Clos Apalta (Lapostolle)</b>: visita privada à adega por gravidade encravada na encosta, em plena colheita, e degustação comentada por Boris. Em seguida, <b>Viña Montes</b>: passeio pelos vinhedos em encosta e almoço <b>“Wine &amp; Dine” no Fuegos de Apalta</b>, o restaurante de fogo em meio às vinhas. Fim de tarde livre para spa ou piscina. Jantar leve no hotel.</div>
+      <div class="chips"><span class="chip b">Micro-ônibus à disposição</span><span class="chip">Lapostolle</span><span class="chip">Montes</span><span class="chip g">Almoço incluso</span></div>
+    </div></div>
+
+    <div class="day"><div class="day-n"><b>03</b><span>Sex 23/04</span></div><div>
+      <div class="day-h">Dia 03 | Colchagua — mãos na uva</div>
+      <div class="day-ti">Vendimia de verdade e a oficina de blend de Boris</div>
+      <div class="day-t">Na <b>Viña Viu Manent</b>, o grupo vive a colheita: corte dos cachos, pisa da uva e passeio de charrete pelos vinhedos. Almoço no <b>Rayuela Wine &amp; Grill</b>, com cortes na brasa e vista para as colinas de Apalta. À tarde, a experiência-assinatura: <b>oficina de blend com Boris</b> em vinícola parceira — cada viajante monta, engarrafa e rotula o próprio vinho. Noite livre em Santa Cruz.</div>
+      <div class="chips"><span class="chip b">Micro-ônibus à disposição</span><span class="chip">Viu Manent</span><span class="chip g">Oficina de blend</span></div>
+    </div></div>
+
+    <div class="day"><div class="day-n"><b>04</b><span>Sáb 24/04</span></div><div>
+      <div class="day-h">Dia 04 | Viña VIK — Festa da Vendimia</div>
+      <div class="day-ti">A festa da colheita na vinícola nº 1 do mundo — e a noite lá dentro</div>
+      <div class="day-t">Check-out e traslado (~1h) até o vale de Millahue. Chegada à <b>Viña VIK</b>, eleita a melhor vinícola do mundo pelo <i>The World’s 50 Best Vineyards</i>. A partir das 12h30, a <b>Vendimia VIK</b>: uma tarde inteira de vinho, alta gastronomia, arte e música ao vivo entre os vinhedos. Quando a festa termina, ninguém pega estrada: <b>o grupo dorme dentro da vinícola</b>, nas suítes do hotel VIK, com jantar incluso.</div>
+      <div class="chips"><span class="chip b">Traslado com bagagens</span><span class="chip g">Ingresso Vendimia VIK</span><span class="chip g">Pernoite na vinícola</span></div>
+    </div></div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 04 · ROTEIRO DIAS 5–7 ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Roteiro</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Dia a dia</div>
+    <h2 class="h2">Roteiro · Parte 2</h2>
+
+    <div class="day"><div class="day-n"><b>05</b><span>Dom 25/04</span></div><div>
+      <div class="day-h">Dia 05 | VIK → Alto Maipo → Santiago</div>
+      <div class="day-ti">Manhã na VIK, almoço histórico na Santa Rita</div>
+      <div class="day-t">Manhã sem pressa: café da manhã com vista para o vale, <b>visita técnica à adega da VIK</b> e degustação com a equipe enológica. Traslado ao Alto Maipo (~1h30), que fica no caminho de Santiago: <b>Viña Santa Rita</b>, tour premium pelas cavas históricas e <b>almoço no Doña Paula</b>, casa colonial centenária de paredes de adobe. Seguimos para Santiago (~1h) e check-in no <b>NOI Vitacura</b>. Noite livre.</div>
+      <div class="chips"><span class="chip b">Traslado com bagagens</span><span class="chip">VIK</span><span class="chip">Santa Rita</span><span class="chip g">Almoço incluso</span></div>
+    </div></div>
+
+    <div class="day"><div class="day-n"><b>06</b><span>Seg 26/04</span></div><div>
+      <div class="day-h">Dia 06 | Santiago — cultura, mar e despedida</div>
+      <div class="day-ti">City tour, frutos do mar e o último brinde</div>
+      <div class="day-t">Pela manhã, <b>city tour panorâmico guiado</b> pelos principais pontos históricos do centro: Plaza de Armas, Palacio de La Moneda, Cerro Santa Lucía e os bairros Lastarria e Bellavista. <b>Almoço de frutos do mar no tradicional Ocean Pacific’s</b>. Tarde livre para compras — com o guia de Boris para as melhores lojas de vinho e o que vale a pena trazer na mala. À noite, <b>jantar de despedida</b> com um flight de vinhos raros escolhidos por Boris.</div>
+      <div class="chips"><span class="chip b">Veículo à disposição</span><span class="chip">City tour</span><span class="chip g">Jantar de despedida</span></div>
+    </div></div>
+
+    <div class="day"><div class="day-n"><b>07</b><span>Ter 27/04</span></div><div>
+      <div class="day-h">Dia 07 | Retorno</div>
+      <div class="day-ti">De volta para casa, com garrafas e histórias na bagagem</div>
+      <div class="day-t">Café da manhã e check-out. <b>Traslado privativo ao Aeroporto Internacional de Santiago</b> e voo de volta a São Paulo.</div>
+      <div class="chips"><span class="chip b">Traslado privativo</span></div>
+    </div></div>
+
+    <div class="sec">
+      <h3>Todos os dias, sem exceção</h3>
+      <div class="hl">
+        <div><b>Ninguém dirige</b>Micro-ônibus exclusivo de 19–24 lugares com carretinha de bagagem e motorista à disposição. Em viagem de vinho, isso não é luxo — é segurança.</div>
+        <div><b>Guia bilíngue</b>Guia acompanhante em português/espanhol do desembarque ao embarque, cuidando de horários, reservas e imprevistos.</div>
+        <div><b>Boris junto</b>O curador acompanha o grupo em todas as vinícolas, refeições harmonizadas e na oficina de blend.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 05 · COLCHAGUA ═════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Vale de Colchagua · Chile</div><div class="no">1</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b36b"/><stop offset=".55" stop-color="#c9784a"/><stop offset="1" stop-color="#7a3a2a"/></linearGradient></defs>
+      <rect width="1000" height="380" fill="url(#s1)"/><circle cx="760" cy="150" r="46" fill="#ffe1a8" opacity=".85"/>
+      <path d="M0 210 C120 150 220 180 330 140 C430 105 520 170 640 150 C760 130 860 170 1000 140 L1000 380 L0 380Z" fill="#6a3a2a" opacity=".85"/>
+      <path d="M0 260 C200 230 420 250 600 236 C780 222 900 240 1000 232 L1000 380 L0 380Z" fill="#3e2a14"/>
+      <g stroke="#7d8a3a" stroke-opacity=".5" stroke-width="3"><path d="M500 236 L0 420"/><path d="M500 236 L200 420"/><path d="M500 236 L400 420"/><path d="M500 236 L600 420"/><path d="M500 236 L800 420"/><path d="M500 236 L1000 420"/></g>
+    </svg>
+    <div class="sub">3 noites · 21 a 24 de abril</div><div class="cap">Colchagua &amp; Apalta</div>
+  </div>
+  <div class="body">
+    <p class="dest-text">A duas horas e meia ao sul de Santiago, Colchagua é o coração tinto do Chile. Em abril, o vale muda de cor: os vinhedos ganham tons de cobre e dourado, as caixas de colheita se enfileiram entre as linhas e o ar das vinícolas cheira a mosto fresco. É aqui que o <b>Carménère</b> — a uva que a Europa achou ter perdido — encontrou sua casa. No pequeno anfiteatro de colinas de <b>Apalta</b>, encostas voltadas para o sol e protegidas pelo rio Tinguiririca dão origem a alguns dos tintos mais celebrados da América do Sul. A base do grupo é Santa Cruz, cidade de praça arborizada e ritmo de interior, a poucos minutos de Lapostolle, Montes e Viu Manent. Três noites aqui significam vivência sem pressa: tempo para provar, para colher com as próprias mãos e para voltar ao hotel no fim do dia com a sensação de ter estado, de fato, dentro do vinho.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Hotel Cava Colchagua</div><div class="stars">★★★★</div></div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Quarto duplo (construído com barricas centenárias)</div></div>
+        <div><div class="k">Plano</div><div class="v">Café da manhã · spa e piscina no hotel</div></div>
+        <div><div class="k">Endereço</div><div class="v">Santa Cruz, Vale de Colchagua · ~3 km da Plaza de Armas</div></div>
+        <div><div class="k">Check-in / out</div><div class="v">21/04 (15h) → 24/04 (manhã)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 06 · VIK ═════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Millahue · Chile</div><div class="no">2</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f63"/><stop offset=".5" stop-color="#8a6a8a"/><stop offset="1" stop-color="#d79a5a"/></linearGradient></defs>
+      <rect width="1000" height="380" fill="url(#s2)"/>
+      <path d="M0 220 L120 160 L230 200 L360 120 L470 190 L600 130 L730 185 L860 125 L1000 175 L1000 380 L0 380Z" fill="#3a2a3a" opacity=".85"/>
+      <path d="M520 250 L700 196 L760 250Z" fill="#b5642a"/><rect x="560" y="242" width="170" height="30" fill="#e6dccf" opacity=".9"/>
+      <path d="M0 268 C220 240 420 262 620 250 C800 240 900 256 1000 250 L1000 380 L0 380Z" fill="#2a1a20"/>
+      <g stroke="#a08a4a" stroke-opacity=".45" stroke-width="3"><path d="M500 250 L0 420"/><path d="M500 250 L250 420"/><path d="M500 250 L500 420"/><path d="M500 250 L750 420"/><path d="M500 250 L1000 420"/></g>
+    </svg>
+    <div class="sub">1 noite · 24 de abril · Festa da Vendimia</div><div class="cap">Viña VIK</div>
+  </div>
+  <div class="body">
+    <p class="dest-text">Escondida no vale de Millahue — “lugar de ouro”, na língua mapuche —, a <b>VIK</b> é uma vinícola pensada como obra de arte: a adega de arquitetura escultural, o hotel de suítes assinadas por artistas e milhares de hectares de natureza, dos quais só uma pequena parte é vinhedo. Reconhecida como <b>a melhor vinícola do mundo pelo The World’s 50 Best Vineyards</b>, ela abre suas portas uma vez por ano para a <b>Vendimia VIK</b>, a festa da colheita: uma tarde inteira de vinhos da casa, gastronomia, arte e música, para um público restrito. Nosso grupo não só participa da festa como <b>dorme dentro da vinícola</b>. É a resposta à pergunta que todo amante de vinho já se fez: como seria acordar no meio do vinhedo depois da festa da colheita?</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Hotel VIK — Viña VIK</div><div class="stars">★★★★★</div></div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Suíte assinada por artista (22 suítes no hotel)</div></div>
+        <div><div class="k">Plano</div><div class="v">Meia-pensão (café da manhã + jantar)</div></div>
+        <div><div class="k">Endereço</div><div class="v">Millahue, San Vicente de Tagua Tagua · ~1h de Santa Cruz</div></div>
+        <div><div class="k">Check-in / out</div><div class="v">24/04 (chegada ~11h30) → 25/04 (10h30)</div></div>
+      </div>
+    </div>
+    <div class="hl">
+      <div><b>Por que dormir na VIK</b>Na edição 2026 o hotel ficou 100% dedicado à festa. Dormir lá elimina 2h de estrada à noite depois de 7h de evento.</div>
+      <div><b>Cabe o grupo</b>Com 22 suítes, a VIK acomoda os 15 viajantes em 8 quartos — o que não é possível nas poucas casitas da Lapostolle.</div>
+      <div><b>Data a confirmar</b>A edição 2027 foi anunciada para abril. A data exata e o bloqueio de suítes dependem da confirmação da VIK.</div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 07 · SANTIAGO ═════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Santiago · Chile</div><div class="no">3</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6a9a"/><stop offset=".6" stop-color="#a9c0d6"/><stop offset="1" stop-color="#d9c9b0"/></linearGradient></defs>
+      <rect width="1000" height="380" fill="url(#s3)"/>
+      <path d="M0 200 L110 130 L210 170 L330 90 L450 160 L560 100 L690 165 L800 110 L1000 170 L1000 300 L0 300Z" fill="#eef2f6"/>
+      <path d="M0 220 L110 160 L210 195 L330 130 L450 185 L560 140 L690 190 L800 150 L1000 195 L1000 300 L0 300Z" fill="#7f90a6"/>
+      <g fill="#2a2a38"><rect x="120" y="240" width="40" height="80"/><rect x="170" y="225" width="30" height="95"/><rect x="210" y="250" width="50" height="70"/><path d="M600 120 L615 110 L630 120 L630 320 L600 320Z"/><rect x="640" y="215" width="40" height="105"/><rect x="690" y="235" width="55" height="85"/><rect x="760" y="250" width="40" height="70"/><rect x="300" y="245" width="60" height="75"/><rect x="380" y="232" width="34" height="88"/><rect x="430" y="255" width="70" height="65"/><rect x="820" y="240" width="60" height="80"/></g>
+      <rect y="300" width="1000" height="80" fill="#1e1e2a"/>
+    </svg>
+    <div class="sub">2 noites · 25 a 27 de abril</div><div class="cap">Santiago</div>
+  </div>
+  <div class="body">
+    <p class="dest-text">Santiago fecha a viagem com contraste: depois de dias no campo, a capital chilena oferece cultura, mesa e compras, sempre com a Cordilheira dos Andes de pano de fundo. A chegada é pelo <b>Alto Maipo</b>, berço dos grandes Cabernets chilenos, com almoço na histórica Santa Rita. Na cidade, o centro histórico conta a formação do país entre a Plaza de Armas e o Palacio de La Moneda; Lastarria e Bellavista guardam cafés, galerias e bares de vinho; Vitacura reúne lojas e restaurantes. A base do grupo é o <b>NOI Vitacura</b>, no eixo mais elegante da cidade, com piscina e terraço no rooftop — perto de tudo o que interessa para a última tarde de compras e para o jantar de despedida com Boris.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">NOI Vitacura</div><div class="stars">★★★★★</div></div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Quarto duplo superior</div></div>
+        <div><div class="k">Plano</div><div class="v">Café da manhã</div></div>
+        <div><div class="k">Endereço</div><div class="v">Av. Nueva Costanera, 3736 · Vitacura · Santiago</div></div>
+        <div><div class="k">Check-in / out</div><div class="v">25/04 (~17h) → 27/04 (manhã)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 08 · VINÍCOLAS ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Vinícolas</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">O que cada casa oferece</div>
+    <h2 class="h2">As vinícolas da curadoria</h2>
+    <p class="lead" style="font-size:11.5pt">Cada parada foi escolhida por um motivo diferente — e cada uma oferece mais do que cabe em um dia. Abaixo, o que está no roteiro e o que pode ser acrescentado como upgrade.</p>
+    <div class="wy" style="margin-top:7mm">
+      <div class="wc"><div class="t"><span>Apalta · Colchagua</span><b>Clos Apalta (Lapostolle)</b></div><ul>
+        <li class="in">Visita privada à adega por gravidade + degustação</li>
+        <li class="up">Visita estendida de 3h com almoço harmonizado</li>
+        <li class="up">Almoço no restaurante da Residence</li>
+        <li class="up">Pernoite nas casitas Relais &amp; Châteaux — viável para 2 a 4 casais</li></ul></div>
+      <div class="wc"><div class="t"><span>Apalta · Colchagua</span><b>Viña Montes</b></div><ul>
+        <li class="in">Passeio pelos vinhedos em encosta</li>
+        <li class="in">Almoço “Wine &amp; Dine” no Fuegos de Apalta</li>
+        <li class="up">Menu premium “The Dream” com tour Evolution</li>
+        <li>Guest house da vinícola — sob consulta</li></ul></div>
+      <div class="wc"><div class="t"><span>Colchagua</span><b>Viña Viu Manent</b></div><ul>
+        <li class="in">Experiência de vendimia (colheita e pisa)</li>
+        <li class="in">Passeio de charrete pelos vinhedos</li>
+        <li class="in">Almoço no Rayuela Wine &amp; Grill</li>
+        <li>Café de la Viña e loja da vinícola</li></ul></div>
+      <div class="wc"><div class="t"><span>Millahue · Cachapoal</span><b>Viña VIK</b></div><ul>
+        <li class="in">Festa Vendimia VIK (ingresso)</li>
+        <li class="in">Pernoite no hotel VIK com jantar</li>
+        <li class="in">Visita técnica à adega e degustação</li>
+        <li class="up">Spa, cavalgada e trilhas na propriedade</li></ul></div>
+      <div class="wc"><div class="t"><span>Alto Maipo</span><b>Viña Santa Rita</b></div><ul>
+        <li class="in">Tour premium pelas cavas históricas</li>
+        <li class="in">Almoço no Doña Paula, casa colonial</li>
+        <li>Museu Andino na propriedade</li></ul></div>
+      <div class="wc"><div class="t"><span>Colchagua</span><b>Vinícola parceira de Boris</b></div><ul>
+        <li class="in">Oficina de blend: cada viajante cria, engarrafa e rotula o seu vinho</li>
+        <li>Casa a ser definida por Boris conforme a colheita do ano</li></ul></div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 09 · LOGÍSTICA + AÉREO ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Logística</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Como o grupo se move</div>
+    <h2 class="h2">Logística para até 15 pessoas</h2>
+    <table>
+      <tr><th style="width:12%">Dia</th><th>Trajeto</th><th style="width:15%">Distância</th><th style="width:15%">Tempo</th></tr>
+      <tr><td><b>D1</b> 21/04</td><td>Aeroporto SCL → Hotel Cava Colchagua (Santa Cruz)</td><td>~190 km</td><td>2h30–3h</td></tr>
+      <tr><td><b>D2</b> 22/04</td><td>Hotel ⇄ Clos Apalta ⇄ Montes ⇄ Hotel</td><td>~40 km</td><td>10–15 min entre paradas</td></tr>
+      <tr><td><b>D3</b> 23/04</td><td>Hotel ⇄ Viu Manent ⇄ vinícola da oficina ⇄ Hotel</td><td>~40 km</td><td>10–20 min entre paradas</td></tr>
+      <tr><td><b>D4</b> 24/04</td><td>Santa Cruz → Viña VIK (Millahue), com bagagens</td><td>~60 km</td><td>~1h</td></tr>
+      <tr><td><b>D5</b> 25/04</td><td>VIK → Santa Rita (Alto Jahuel) → NOI Vitacura</td><td>~110 + 50 km</td><td>1h30 + 1h</td></tr>
+      <tr><td><b>D6</b> 26/04</td><td>Santiago: city tour, almoço e jantar</td><td>~50 km</td><td>Dia e noite</td></tr>
+      <tr><td><b>D7</b> 27/04</td><td>NOI Vitacura → Aeroporto SCL</td><td>~25 km</td><td>35–50 min</td></tr>
+    </table>
+    <p class="small">Veículo: micro-ônibus de 19 a 24 lugares (Mercedes Sprinter 19 / Toyota Coaster ou similar) com carretinha de bagagem, motorista e guia acompanhante bilíngue durante toda a viagem. Sobra espaço para Boris, guia e as caixas de vinho compradas.</p>
+
+    <div class="sec">
+      <div class="eyebrow">Aéreo sugerido</div>
+      <h3 style="margin-top:2mm">São Paulo (GRU) ⇄ Santiago (SCL) · voos diretos (~4h20)</h3>
+      <table>
+        <tr><th style="width:28%">Opção</th><th style="width:30%">Horários sugeridos</th><th style="width:20%">Bagagem</th><th>Por que</th></tr>
+        <tr class="rec"><td><b>LATAM — tarifa de grupo</b><br>(10+ pessoas, bloqueio)</td><td>Ida 21/04 manhã · volta 27/04 tarde</td><td>1 mala 23 kg</td><td><b>Recomendada.</b> Preço congelado e nomes informados até ~30–45 dias antes.</td></tr>
+        <tr><td><b>LATAM — econômica com bagagem</b></td><td>Ida 21/04 manhã · volta 27/04 tarde</td><td>1 mala 23 kg</td><td>Voos diretos diários, melhor flexibilidade para remarcação.</td></tr>
+        <tr><td><b>Sky Airline — tarifa Plus</b></td><td>Ida 21/04 manhã · volta 27/04 tarde</td><td>Mala inclusa no Plus</td><td>Mais econômica; menos frequência e flexibilidade.</td></tr>
+        <tr><td><b>LATAM — Premium Business</b></td><td>Ida 21/04 manhã · volta 27/04 tarde</td><td>2 malas 23 kg + sala VIP</td><td>Upgrade para casais — e mais espaço para as garrafas.</td></tr>
+      </table>
+      <p class="small">Horários definitivos na emissão. A volta à tarde garante a última manhã sem correria. Garrafas de vinho viajam na mala despachada, bem embaladas; verifique a cota de bebidas na franquia da Receita Federal.</p>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 10 · VALORES ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Valores</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Investimento</div>
+    <h2 class="h2">Valores por pessoa</h2>
+    <div class="val-note">*Valores em R$ por pessoa, em apartamento duplo, para grupo de 15 pagantes</div>
+    <div class="val-row"><span class="lbl">Pacote terrestre com curadoria<small>6 noites de hotel · ingresso Vendimia VIK · 6 vinícolas · 4 almoços e 4 jantares · oficina de blend · micro-ônibus e guia · curadoria de Boris · seguro viagem · gorjetas</small></span><span class="amt">R$ 23.750</span></div>
+    <div class="val-row"><span class="lbl">Aéreo internacional GRU ⇄ SCL<small>LATAM, voo direto, 1 mala de 23 kg (estimativa)</small></span><span class="amt">R$ 3.420</span></div>
+    <div class="val-total"><span class="lbl">TOTAL / PESSOA<small>apartamento duplo · grupo de 15</small></span><span class="amt">R$ 27.170</span></div>
+
+    <div class="sec">
+      <h3>O valor depende do tamanho do grupo</h3>
+      <table>
+        <tr><th>Grupo</th><th>Total por pessoa (duplo)</th><th>Equivalente em USD</th><th>10x sem juros</th></tr>
+        <tr><td><b>10 pessoas</b> (mínimo para a saída)</td><td>R$ 30.316</td><td>US$ 6.063</td><td>R$ 3.032</td></tr>
+        <tr><td><b>12 pessoas</b></td><td>R$ 28.743</td><td>US$ 5.749</td><td>R$ 2.874</td></tr>
+        <tr class="rec"><td><b>15 pessoas</b></td><td><b>R$ 27.170</b></td><td>US$ 5.434</td><td>R$ 2.717</td></tr>
+      </table>
+      <p class="small">Suplemento para apartamento single: R$ 7.064. Upgrades opcionais (pernoite em Clos Apalta, executiva LATAM, visita a Almaviva) cotados à parte.</p>
+    </div>
+    <div class="val-fx">Cotação de referência 07/10/2026 · US$ 1 = R$ 5,00 · US$ 1 = CLP 1.014 (19/11/2026)<br>Valores atualizados no câmbio do dia do fechamento · inclui IOF sobre os serviços terrestres<br><b>*Nada reservado, apenas cotado</b></div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ═════════ 11 · CONDIÇÕES ═════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Condições</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Importante</div>
+    <h2 class="h2">Condições e Observações</h2>
+    <div class="two">
+      <div>
+        <div class="cond"><div class="cond-h">Inclui</div><div class="cond-t">· 6 noites: 3 no Hotel Cava Colchagua, 1 no hotel VIK (meia-pensão) e 2 no NOI Vitacura, com café da manhã<br>· Ingresso para a Festa Vendimia VIK<br>· Visitas e degustações em Clos Apalta, Montes, Viu Manent, VIK e Santa Rita<br>· Almoços: Fuegos de Apalta, Rayuela, Doña Paula e Ocean Pacific’s<br>· Jantares: boas-vindas, hotel em Colchagua, VIK e despedida<br>· Oficina de blend com garrafa personalizada<br>· Micro-ônibus exclusivo, motorista e guia bilíngue em todos os trajetos<br>· Curadoria e acompanhamento do Enólogo Boris<br>· Kit do viajante · seguro viagem · gorjetas de serviço</div></div>
+        <div class="cond"><div class="cond-h">Não inclui</div><div class="cond-t">· Bebidas fora dos menus harmonizados<br>· Refeições não mencionadas (noites livres de 23/04 e 25/04)<br>· Compras de vinho e despacho de caixas<br>· Upgrades opcionais<br>· Despesas pessoais</div></div>
+      </div>
+      <div>
+        <div class="cond"><div class="cond-h">Parcelamento</div><div class="cond-t">Pacote terrestre: sinal na confirmação e saldo em até 10x sem acréscimos · Aéreo: até 6x sem acréscimos · PIX: desconto a consultar</div></div>
+        <div class="cond"><div class="cond-h">Prazos que importam</div><div class="cond-t">A Vendimia VIK tem público limitado e o hotel VIK tem apenas 22 suítes. A confirmação do grupo depende de <b>bloqueio antecipado de ingressos e suítes</b>. Recomendamos a adesão com sinal até <b>janeiro de 2027</b>.</div></div>
+        <div class="cond"><div class="cond-h">Grupo</div><div class="cond-t">Saída confirmada com mínimo de 10 pagantes e limite de 15. Os valores variam conforme o número final de participantes.</div></div>
+        <div class="cond"><div class="cond-h">Documentação</div><div class="cond-t">Brasileiros entram no Chile com RG emitido há menos de 10 anos ou passaporte válido. Menores de idade seguem regras próprias.</div></div>
+        <div class="cond"><div class="cond-h">Lembre-se</div><div class="cond-t">A data da Vendimia VIK 2027, a programação e os valores dos fornecedores estão sujeitos a confirmação. Em caso de alteração da data da festa, o roteiro é ajustado mantendo a mesma estrutura.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+</body>
+</html>
