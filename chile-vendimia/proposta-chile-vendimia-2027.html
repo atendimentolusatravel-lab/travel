@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Grupo Vendimia 2027 | Chile — LusaTravel</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&family=Arimo:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Montserrat:wght@400;500;600&family=Arimo:wght@700&display=swap');
 :root{
   --gold:#da8d00; --dest:#404525; --andino:#73805c; --cream:#f5f0ea; /* Chile = verdes LusaTravel: Verde Savana (fundos com texto branco) + Verde Andino (acentos) */
   --ink:#1a1510; --char:#333131; --mut:#9a8d80; --line:#e4ddd2; --paper:#faf7f2;
@@ -16,40 +16,54 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .page{ width:297mm; height:420mm; position:relative; overflow:hidden; background:#fff;
   page-break-after:always; display:flex; flex-direction:column; }
 .page:last-child{ page-break-after:auto; }
-.hd{ background:var(--ink); height:26mm; display:flex; align-items:center; justify-content:space-between; padding:0 22mm; flex-shrink:0; }
-.hd .logo{ font-size:15pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
-.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.hd{ background:var(--dest); height:26mm; display:flex; align-items:center; justify-content:space-between; padding:0 22mm; flex-shrink:0; }
+.hd .logo img{ height:7.5mm; display:block; }
+.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.65); }
 .goldbar{ height:2.6mm; background:var(--gold); flex-shrink:0; }
-.ft{ margin-top:auto; background:var(--ink); height:14mm; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
-.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.45); text-decoration:none; }
-.ft .sep{ color:rgba(255,255,255,.2); }
+.ft{ margin-top:auto; background:var(--dest); border-top:1.6mm solid var(--gold); height:15.6mm; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
+.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.8); text-decoration:none; }
+.ft .sep{ color:var(--gold); }
 .body{ padding:14mm 22mm 10mm; flex:1; }
 .eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
 .h2{ font-size:24pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:3mm 0 7mm; line-height:1.15; }
 .lead{ font-size:12.5pt; line-height:1.75; color:var(--char); }
 .lead b{ color:var(--ink); }
 
-/* ── CAPA (clara · verde + dourado) ── */
+/* ── CAPA (clara · verde + dourado · fotos no estilo do rascunho) ── */
 .cover{ background:var(--cream); }
-.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--dest); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
-.cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
-.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6); }
-.cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
-.cover-art{ position:absolute; top:28.6mm; left:0; right:0; height:238mm; z-index:1; overflow:hidden; }
-.cover-art svg{ position:absolute; inset:0; width:100%; height:100%; }
-.cover-cnt{ position:absolute; left:22mm; right:22mm; top:282mm; z-index:3; color:var(--ink); }
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:30mm; background:var(--dest); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:4; }
+.cover-hd img{ height:17mm; display:block; }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+.cover-bar{ position:absolute; top:30mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:4; }
+.hero{ position:absolute; top:32.6mm; left:0; right:0; height:150mm; z-index:1;
+  background:url('assets/capa-hero.jpg') 22% 60%/cover no-repeat; }
+.hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:40mm; background:linear-gradient(to bottom, transparent, rgba(245,240,234,.0) 40%, rgba(245,240,234,.95)); }
+.hero-t{ position:absolute; z-index:3; top:44mm; left:118mm; right:14mm; text-align:center; }
+.hero-t .c{ font-size:66pt; font-weight:700; letter-spacing:.14em; color:var(--dest); line-height:1; text-shadow:0 1px 14px rgba(255,255,255,.7); }
+.hero-t .ln{ height:.8mm; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:4mm 6mm 3.5mm; }
+.hero-t .s{ font-size:21pt; font-weight:400; font-style:italic; color:var(--ink); text-shadow:0 1px 10px rgba(255,255,255,.8); }
+.hero-t .v{ display:inline-block; margin-top:4mm; background:var(--dest); color:#fff; border-radius:30px; padding:2mm 7mm; font-size:10pt; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+.hero-t .v b{ color:var(--gold); }
+.thumbs{ position:absolute; z-index:3; top:166mm; left:22mm; right:22mm; display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; }
+.th{ background:#fff; padding:2mm 2mm 0; border:.6mm solid var(--gold); border-radius:3px; box-shadow:0 3mm 8mm rgba(64,69,37,.22); }
+.th:nth-child(1){ transform:rotate(-1.6deg); } .th:nth-child(3){ transform:rotate(1.6deg); }
+.th .im{ height:60mm; background-size:cover; background-position:center; }
+.th .cap{ font-family:var(--lbl); font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--dest); text-align:center; padding:2.2mm 0 2.4mm; }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; top:262mm; z-index:3; color:var(--ink); }
+.cover-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:10mm; }
 .cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:var(--andino); font-weight:600; }
-.cover-basis{ font-size:10pt; color:var(--mut); margin:1.5mm 0 7mm; }
+.cover-basis{ font-size:10pt; color:var(--mut); margin:1.5mm 0 6mm; }
 .cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); }
-.cover-name{ font-size:38pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-top:1mm; color:var(--dest); }
-.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:2.5mm; letter-spacing:.03em; }
+.cover-name{ font-size:36pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-top:1mm; color:var(--dest); }
+.cover-dest{ font-size:17pt; font-weight:600; color:var(--gold); margin-top:2.5mm; letter-spacing:.03em; }
 .cover-cur{ font-size:11pt; color:var(--char); margin-top:2.5mm; font-weight:300; }
 .cover-cur b{ font-weight:600; color:var(--dest); }
+.cover-mark{ width:52mm; flex-shrink:0; margin-top:4mm; opacity:.95; }
 .stats{ display:flex; gap:12mm; margin-top:8mm; padding-top:6mm; border-top:1px solid #e0d8c8; }
 .stat b{ display:block; font-size:28pt; font-weight:800; color:var(--gold); line-height:1; }
 .stat span{ font-size:8.5pt; color:var(--andino); letter-spacing:.06em; font-weight:600; }
 .cover-sig{ position:absolute; left:0; right:0; bottom:0; height:20mm; z-index:3; background:var(--dest); border-top:2.6mm solid var(--gold);
-  font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; gap:14px; }
+  font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.8); display:flex; align-items:center; justify-content:center; gap:14px; }
 .cover-sig a{ color:inherit; text-decoration:none; }
 .cover-sig .sep{ color:var(--gold); }
 
@@ -133,7 +147,7 @@ tr.rec td{ background:#fdf5e6; }
 .val-row .lbl{ font-size:12pt; color:var(--char); }
 .val-row .lbl small{ display:block; font-size:9pt; color:var(--mut); margin-top:.5mm; }
 .val-row .amt{ font-size:12.5pt; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--ink); border-radius:5px; padding:6mm 8mm; margin-top:6mm; }
+.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--dest); border-radius:5px; padding:6mm 8mm; margin-top:6mm; }
 .val-total .lbl{ font-size:11pt; font-weight:700; letter-spacing:.08em; color:rgba(255,255,255,.75); }
 .val-total .lbl small{ display:block; font-size:8.5pt; font-weight:400; letter-spacing:.04em; color:rgba(255,255,255,.5); margin-top:1mm; }
 .val-total .amt{ font-size:22pt; font-weight:800; color:var(--gold); }
@@ -148,46 +162,31 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 01 · CAPA ═════════ -->
 <section class="page cover">
-  <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
+  <div class="cover-hd"><img src="assets/logo-branco-2linhas.png" alt="LusaTravel"><div class="tag">Glossário</div></div>
   <div class="cover-bar"></div>
-  <div class="cover-art">
-    <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8e6"/><stop offset=".55" stop-color="#f3eedf"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient>
-        <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#e9ece6"/><stop offset="1" stop-color="#b9c2ad"/></linearGradient>
-        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b48a"/><stop offset="1" stop-color="#8e9a70"/></linearGradient>
-        <linearGradient id="vine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa676"/><stop offset=".5" stop-color="#73805c"/><stop offset="1" stop-color="#55603f"/></linearGradient>
-        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd58a"/><stop offset=".55" stop-color="#f2b443" stop-opacity=".9"/><stop offset="1" stop-color="#da8d00" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1000" height="750" fill="url(#sky)"/>
-      <circle cx="745" cy="235" r="120" fill="url(#sun)"/>
-      <circle cx="745" cy="235" r="46" fill="#f6c25a"/>
-      <path d="M0 330 L90 260 L150 290 L240 190 L300 235 L380 150 L450 215 L520 165 L600 245 L680 180 L760 225 L840 160 L920 215 L1000 185 L1000 420 L0 420Z" fill="url(#mt)"/>
-      <path d="M240 190 L268 222 L300 235 M380 150 L408 188 L450 215 M520 165 L548 200 M680 180 L708 212 L760 225 M840 160 L868 198 L920 215" fill="none" stroke="#c9cfc2" stroke-width="2.5"/>
-      <path d="M0 400 C150 360 260 390 380 370 C520 345 640 385 780 360 C880 345 950 360 1000 355 L1000 470 L0 470Z" fill="url(#hill1)"/>
-      <path d="M0 440 C200 410 400 440 600 420 C780 402 900 430 1000 415 L1000 750 L0 750Z" fill="url(#vine)"/>
-      <g stroke="#4f5a37" stroke-opacity=".45" stroke-width="5" fill="none">
-        <path d="M500 440 L-300 750"/><path d="M500 440 L-80 750"/><path d="M500 440 L140 750"/><path d="M500 440 L360 750"/>
-        <path d="M500 440 L580 750"/><path d="M500 440 L800 750"/><path d="M500 440 L1020 750"/><path d="M500 440 L1240 750"/>
-      </g>
-      <g stroke="#c7d19a" stroke-opacity=".55" stroke-width="2" fill="none">
-        <path d="M500 440 L-190 750"/><path d="M500 440 L30 750"/><path d="M500 440 L250 750"/><path d="M500 440 L470 750"/>
-        <path d="M500 440 L690 750"/><path d="M500 440 L910 750"/><path d="M500 440 L1130 750"/>
-      </g>
-      <g fill="#da8d00" opacity=".9">
-        <circle cx="70" cy="690" r="9"/><circle cx="88" cy="700" r="9"/><circle cx="78" cy="714" r="9"/><circle cx="96" cy="684" r="8"/>
-        <circle cx="930" cy="700" r="9"/><circle cx="912" cy="712" r="9"/><circle cx="922" cy="726" r="8"/>
-      </g>
-      <rect y="742" width="1000" height="8" fill="#da8d00"/>
-    </svg>
+  <div class="hero"></div>
+  <div class="hero-t">
+    <div class="c">CHILE</div>
+    <div class="ln"></div>
+    <div class="s">Experiência Enogastronômica</div>
+    <div class="v">Vendimia <b>2027</b> · 7 dias</div>
+  </div>
+  <div class="thumbs">
+    <div class="th"><div class="im" style="background-image:url('assets/capa-vinhedo.jpg')"></div><div class="cap">Vinícolas de Colchagua</div></div>
+    <div class="th"><div class="im" style="background-image:url('assets/capa-mesa.jpg')"></div><div class="cap">Alta gastronomia entre as vinhas</div></div>
+    <div class="th"><div class="im" style="background-image:url('assets/capa-santiago.jpg')"></div><div class="cap">Santiago e os Andes</div></div>
   </div>
   <div class="cover-cnt">
-    <div class="cover-kicker">Cotação para sua viagem</div>
-    <div class="cover-basis">Baseado em grupo de até 15 pessoas · 21 a 27 de abril de 2027 · 7 dias / 6 noites</div>
-    <div class="cover-to">Sua viagem para:</div>
-    <div class="cover-name">Grupo Vendimia 2027</div>
-    <div class="cover-dest">Chile · Experiência Enogastronômica</div>
-    <div class="cover-cur">Roteiro e curadoria do <b>Enólogo Boris</b> · Colchagua · Apalta · Millahue · Alto Maipo · Santiago</div>
+    <div class="cover-row">
+      <div>
+        <div class="cover-kicker">Cotação para sua viagem</div>
+        <div class="cover-basis">Baseado em grupo de até 15 pessoas · 21 a 27 de abril de 2027 · 7 dias / 6 noites</div>
+        <div class="cover-to">Sua viagem para:</div>
+        <div class="cover-name">Grupo Vendimia 2027</div>
+        <div class="cover-dest">Chile · Experiência Enogastronômica</div>
+        <div class="cover-cur">Roteiro e curadoria do <b>Enólogo Boris</b> · Colchagua · Apalta · Millahue · Alto Maipo · Santiago</div>
+      </div>
+    </div>
     <div class="stats">
       <div class="stat"><b>3</b><span>Destinos</span></div>
       <div class="stat"><b>6</b><span>Noites</span></div>
@@ -199,13 +198,13 @@ tr.rec td{ background:#fdf5e6; }
   <div class="cover-sig">
     <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span>
     <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><span class="sep">·</span>
-    <span style="opacity:.75">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+    <span style="opacity:.8">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
   </div>
 </section>
 
 <!-- ═════════ 02 · CURADORIA + ITINERÁRIO ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Curadoria</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Curadoria</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Um roteiro assinado</div>
@@ -239,7 +238,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 03 · ROTEIRO DIAS 1–4 ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Roteiro</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Roteiro</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Dia a dia</div>
@@ -278,7 +277,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 04 · ROTEIRO DIAS 5–7 ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Roteiro</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Roteiro</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Dia a dia</div>
@@ -410,7 +409,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 08 · VINÍCOLAS ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Vinícolas</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Vinícolas</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">O que cada casa oferece</div>
@@ -451,7 +450,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 09 · LOGÍSTICA + AÉREO ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Logística</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Logística</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Como o grupo se move</div>
@@ -486,7 +485,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 10 · VALORES ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Valores</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Valores</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Investimento</div>
@@ -513,7 +512,7 @@ tr.rec td{ background:#fdf5e6; }
 
 <!-- ═════════ 11 · CONDIÇÕES ═════════ -->
 <section class="page">
-  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Condições</div></div>
+  <div class="hd"><div class="logo"><img src="assets/logo-branco-1linha.png" alt="LusaTravel"></div><div class="tag">Condições</div></div>
   <div class="goldbar"></div>
   <div class="body">
     <div class="eyebrow">Importante</div>
