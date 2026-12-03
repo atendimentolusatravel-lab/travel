@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>RODRIGO BARROZO | BARCELONA E ANDORRA — LusaTravel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&family=Arimo:wght@700&display=swap');
+
+:root{
+  --gold:#da8d00;        /* FIXO */
+  --dest:#1c3448;        /* Azul Pirineu — Andorra / montanha no inverno */
+  --ink:#1a1510;
+  --char:#333131;
+  --mut:#9a8d80;
+  --line:#e4ddd2;
+  --soft:#faf7f2;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --con:'Montserrat',var(--sans);
+  --lbl:'Arimo',var(--sans);
+}
+@page{ size:A3 portrait; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ font-family:var(--sans); color:var(--char); }
+
+.page{ width:297mm; height:420mm; position:relative; overflow:hidden; background:#fff;
+  page-break-after:always; display:flex; flex-direction:column; }
+.page:last-child{ page-break-after:auto; }
+
+.hd{ background:var(--ink); height:26mm; display:flex; align-items:center; justify-content:space-between; padding:0 22mm; flex-shrink:0; }
+.hd .logo{ font-size:15pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.goldbar{ height:2.6mm; background:var(--gold); flex-shrink:0; }
+
+.ft{ margin-top:auto; background:var(--ink); height:14mm; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
+.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.45); text-decoration:none; }
+.ft .sep{ color:rgba(255,255,255,.2); }
+
+.body{ padding:14mm 22mm; flex:1; }
+.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.h2{ font-size:22pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:3mm 0 7mm; }
+.lead{ font-size:12pt; line-height:1.7; color:var(--char); margin-bottom:8mm; }
+
+/* ══ CAPA ══ */
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--ink);
+  display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
+.cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
+.cover-photo{ position:absolute; inset:0; }
+.cover-photo svg{ width:100%; height:100%; display:block; }
+.cover-scrim{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.30) 0%, transparent 28%, rgba(0,0,0,.80) 80%); z-index:2; }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; bottom:36mm; z-index:3; color:#fff; }
+.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.cover-basis{ font-size:10pt; color:rgba(255,255,255,.65); margin:2mm 0 9mm; }
+.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.cover-name{ font-size:32pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.1; margin-top:1mm; }
+.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:2mm; letter-spacing:.04em; }
+.stats{ display:flex; gap:14mm; margin-top:11mm; }
+.stat b{ display:block; font-size:26pt; font-weight:800; color:var(--gold); line-height:1; }
+.stat span{ font-size:8.5pt; color:rgba(255,255,255,.65); letter-spacing:.06em; }
+.cover-sig{ position:absolute; left:22mm; right:22mm; bottom:16mm; z-index:3; font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.6); line-height:1.7; }
+.cover-sig a{ color:inherit; text-decoration:none; }
+
+/* ══ ITINERÁRIO ══ */
+.tl{ display:flex; flex-direction:column; }
+.tl-item{ display:flex; align-items:flex-start; gap:6mm; }
+.tl-badge{ width:11mm; height:11mm; border-radius:50%; background:var(--dest); color:#fff; font-weight:800; font-size:13pt;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tl-line{ width:2px; height:14mm; background:var(--line); margin-left:5.4mm; }
+.tl-city{ font-size:17pt; font-weight:700; color:var(--ink); }
+.tl-meta{ font-size:12pt; color:var(--mut); margin-top:1mm; }
+.tl-date{ color:var(--gold); font-weight:600; }
+.tl-note{ font-size:12pt; color:var(--char); margin-top:1.5mm; font-weight:300; }
+
+.box{ margin-top:14mm; border:1px solid var(--line); border-radius:6px; background:var(--soft); padding:9mm 10mm; }
+.box-h{ font-family:var(--lbl); font-size:10pt; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin-bottom:3mm; }
+.box-t{ font-size:12.5pt; line-height:1.75; color:var(--char); font-weight:300; }
+.box-t b{ font-weight:600; color:var(--ink); }
+
+/* ══ DESTINO ══ */
+.dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.dest-hd .city{ font-size:12pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.88); }
+.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(218,141,0,.9); color:var(--gold); font-weight:800; font-size:12pt;
+  display:flex; align-items:center; justify-content:center; }
+.dest-photo{ height:104mm; position:relative; flex-shrink:0; overflow:hidden; }
+.dest-photo svg{ width:100%; height:100%; display:block; }
+.dest-photo .cap{ position:absolute; bottom:6mm; left:22mm; font-size:13pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.dest-text{ font-size:12.5pt; font-weight:400; line-height:1.72; color:var(--char); }
+
+/* ══ CARTÃO DE HOTEL ══ */
+.hotel-card{ border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; }
+.hotel-card .top{ background:var(--soft); padding:7mm 9mm; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:5mm; }
+.hotel-card .opt{ width:11mm; height:11mm; border-radius:50%; background:var(--dest); color:#fff; font-weight:800; font-size:12pt;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.hotel-card .opt.gold{ background:var(--gold); }
+.hotel-card .ttl{ flex:1; }
+.hotel-card .name{ font-size:17pt; font-weight:700; color:var(--ink); line-height:1.25; }
+.hotel-card .stars{ font-size:13pt; color:var(--gold); letter-spacing:2px; margin-top:.5mm; }
+.hotel-card .stars small{ font-family:var(--lbl); font-size:8pt; letter-spacing:.12em; color:var(--mut); margin-left:3mm; }
+.hotel-card .score{ text-align:right; flex-shrink:0; }
+.hotel-card .score b{ display:inline-block; background:var(--ink); color:var(--gold); font-weight:800; font-size:13pt; padding:1.5mm 3mm; border-radius:4px; }
+.hotel-card .score span{ display:block; font-size:8pt; color:var(--mut); margin-top:1mm; }
+.hotel-card .rows{ padding:7mm 9mm 8mm; display:grid; grid-template-columns:1fr 1fr; gap:6mm 10mm; }
+.hotel-card .full{ grid-column:1 / -1; }
+.hotel-card .k{ font-family:var(--lbl); font-size:9pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); }
+.hotel-card .v{ font-size:12.5pt; font-weight:300; color:var(--char); margin-top:1mm; line-height:1.5; }
+.hotel-card .v b{ font-weight:600; color:var(--ink); }
+.ribbon{ display:inline-block; font-family:var(--lbl); font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--gold); padding:1mm 2.6mm; border-radius:3px; margin-bottom:1.5mm; }
+.stack{ display:flex; flex-direction:column; gap:12mm; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:7mm; margin-top:9mm; }
+.two .hotel-card .rows{ grid-template-columns:1fr; gap:4.5mm; }
+
+/* ══ MAPA ESQUEMÁTICO ══ */
+.map{ margin-top:12mm; border:1px solid var(--line); border-radius:6px; padding:6mm 8mm 5mm; }
+.map svg{ width:100%; height:auto; display:block; }
+.map-note{ font-size:9.5pt; color:var(--mut); margin-top:2mm; }
+
+/* ══ VALORES ══ */
+.val-h{ font-family:var(--lbl); font-size:10.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin:2mm 0 1mm; }
+.val-note{ font-size:9pt; color:var(--mut); margin-bottom:3mm; }
+table.val{ width:100%; border-collapse:collapse; margin-bottom:10mm; }
+table.val th{ font-family:var(--lbl); font-size:9pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); text-align:left; padding:2.5mm 0; border-bottom:2px solid var(--ink); }
+table.val th.r, table.val td.r{ text-align:right; }
+table.val td{ font-size:12pt; padding:4.6mm 0; border-bottom:1px solid var(--line); vertical-align:top; }
+table.val td .h{ font-weight:600; color:var(--ink); }
+table.val td .s{ font-size:10pt; font-weight:300; color:var(--mut); margin-top:.6mm; }
+table.val td.amt{ font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:6mm; }
+table.val td.pp{ font-weight:400; color:var(--char); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:6mm; }
+table.val tr.hi td{ background:var(--soft); }
+.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--ink); border-radius:5px; padding:6mm 8mm; margin-top:2mm; }
+.val-total .lbl{ font-size:10.5pt; font-weight:700; letter-spacing:.08em; color:rgba(255,255,255,.75); }
+.val-total .lbl small{ display:block; font-weight:300; letter-spacing:0; font-size:9pt; color:rgba(255,255,255,.5); margin-top:.6mm; }
+.val-total .amt{ font-size:15pt; font-weight:800; color:var(--gold); text-align:right; }
+.val-total .amt small{ display:block; font-size:9pt; font-weight:400; color:rgba(255,255,255,.55); }
+.val-fx{ font-size:10pt; color:var(--mut); margin-top:5mm; line-height:1.7; }
+
+/* ══ CONDIÇÕES ══ */
+.cond{ margin-bottom:10mm; }
+.cond-h{ font-size:12.5pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm; }
+.cond-t{ font-size:12.5pt; line-height:1.8; color:var(--char); }
+.cond-t b{ font-weight:600; color:var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ 01 · CAPA ══════════ -->
+<section class="page">
+  <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
+  <div class="cover-bar"></div>
+  <div class="cover-photo">
+    <svg viewBox="0 0 297 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f2233"/><stop offset=".45" stop-color="#2c4d68"/><stop offset=".72" stop-color="#8a8f9c"/><stop offset="1" stop-color="#d9b98a"/>
+        </linearGradient>
+        <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7288"/><stop offset="1" stop-color="#2b3f52"/></linearGradient>
+        <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5268"/><stop offset="1" stop-color="#1b2c3b"/></linearGradient>
+        <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22374a"/><stop offset="1" stop-color="#0e1822"/></linearGradient>
+      </defs>
+      <rect width="297" height="420" fill="url(#sky)"/>
+      <circle cx="212" cy="150" r="15" fill="#f3dcae" opacity=".55"/>
+      <path d="M0 232 L40 196 L70 214 L112 160 L150 204 L186 170 L230 212 L262 184 L297 206 L297 420 L0 420Z" fill="url(#r1)"/>
+      <path d="M112 160 L100 176 L108 174 L116 182 L124 172 L132 178 Z M186 170 L176 182 L184 181 L190 188 L196 180 Z M40 196 L32 205 L40 204 L46 208 Z" fill="#eef2f6" opacity=".9"/>
+      <path d="M0 268 L30 240 L64 258 L98 222 L140 262 L178 230 L214 266 L252 238 L297 262 L297 420 L0 420Z" fill="url(#r2)"/>
+      <path d="M98 222 L88 236 L96 235 L102 242 L108 234 Z M178 230 L170 240 L178 239 L184 245 Z M252 238 L244 247 L252 246 L258 251 Z" fill="#e3e9ef" opacity=".85"/>
+      <path d="M0 318 L44 286 L84 306 L128 276 L170 310 L214 284 L258 312 L297 296 L297 420 L0 420Z" fill="url(#r3)"/>
+    </svg>
+  </div>
+  <div class="cover-scrim"></div>
+  <div class="cover-cnt">
+    <div class="cover-kicker">Cotação para sua viagem</div>
+    <div class="cover-basis">Baseado em 2 adultos · 29 de janeiro a 6 de fevereiro de 2027</div>
+    <div class="cover-to">Sua viagem para:</div>
+    <div class="cover-name">Rodrigo Barrozo<br>e Vivian Zeni</div>
+    <div class="cover-dest">Barcelona &amp; Andorra · Grandvalira</div>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Destinos</span></div>
+      <div class="stat"><b>8</b><span>Noites</span></div>
+      <div class="stat"><b>2</b><span>Hotéis</span></div>
+      <div class="stat"><b>—</b><span>Seguro</span></div>
+    </div>
+  </div>
+  <div class="cover-sig">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><br>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><br>
+    <span style="opacity:.7">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+  </div>
+</section>
+
+<!-- ══════════ 02 · ITINERÁRIO ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Itinerário</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Sua rota</div>
+    <h2 class="h2">Itinerário</h2>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-badge">1</div><div>
+        <div class="tl-city">Barcelona</div>
+        <div class="tl-meta"><span class="tl-date">29/01 → 30/01</span> · 1 noite</div>
+        <div class="tl-note">Chegada de Lisboa no voo TP1034. Noite no Passeig de Gràcia.</div>
+      </div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">2</div><div>
+        <div class="tl-city">Andorra · Grandvalira (El Tarter / Soldeu)</div>
+        <div class="tl-meta"><span class="tl-date">30/01 → 05/02</span> · 6 noites</div>
+        <div class="tl-note">Transfer privativo de Barcelona, saída às 9h. Hotel perto dos teleféricos da Grandvalira.</div>
+      </div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">3</div><div>
+        <div class="tl-city">Barcelona</div>
+        <div class="tl-meta"><span class="tl-date">05/02 → 06/02</span> · 1 noite</div>
+        <div class="tl-note">Transfer privativo de Andorra, saída às 9h. Em 06/02, voo TP1031 para Lisboa às 10h55.</div>
+      </div></div>
+    </div>
+
+    <div class="box">
+      <div class="box-h">Deslocamento Barcelona ⇄ Andorra</div>
+      <div class="box-t">
+        <b>Transfer privativo com motorista</b>, porta a porta, entre o hotel em Barcelona e o hotel em Andorra.<br>
+        Ida em <b>30/01 às 9h</b> · Volta em <b>05/02 às 9h</b> · Cerca de 200 km, de 2h45 a 3h de estrada.<br>
+        Veículo para 2 passageiros e 4 malas médias. Valor apresentado à parte, após a confirmação do veículo.
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h">Na neve</div>
+      <div class="box-t">
+        Andorra fica fora da União Europeia: leve o <b>passaporte</b> nos dois trechos de estrada.<br>
+        O passe de esqui (forfait Grandvalira), o aluguel de equipamento e as aulas podem ser incluídos sob consulta.
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 03 · BARCELONA ══════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Barcelona · Espanha</div><div class="no">1</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo">
+    <svg viewBox="0 0 297 104" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f1a"/><stop offset=".55" stop-color="#a5552c"/><stop offset="1" stop-color="#e8b062"/></linearGradient></defs>
+      <rect width="297" height="104" fill="url(#bsky)"/>
+      <circle cx="226" cy="70" r="11" fill="#f6d9a0" opacity=".7"/>
+      <path d="M0 86 L18 86 L18 74 L26 74 L26 80 L40 80 L40 68 L46 68 L46 78 L62 78 L62 72 L76 72 L76 82 L96 82 L96 64 L100 52 L104 64 L104 82 L112 82 L112 58 L116 44 L120 58 L120 82 L128 82 L128 54 L132 38 L136 54 L136 82 L144 82 L144 60 L148 48 L152 60 L152 82 L170 82 L170 74 L188 74 L188 80 L206 80 L206 70 L220 70 L220 84 L240 84 L240 76 L262 76 L262 82 L297 82 L297 104 L0 104Z" fill="#1f120e" opacity=".92"/>
+    </svg>
+    <div class="cap">Barcelona</div>
+  </div>
+  <div class="body">
+    <p class="dest-text">Barcelona abre e fecha a viagem no ritmo certo. Na chegada, uma noite no Eixample, o bairro modernista onde o Passeig de Gràcia reúne a Casa Batlló, a Pedrera e as grandes grifes a poucos passos do hotel. Dá tempo para um jantar de tapas, uma taça de cava e uma caminhada pelas fachadas de Gaudí iluminadas antes de subir para os Pirineus. Na volta da neve, a cidade recebe o casal para a última noite: um passeio pela Rambla de Catalunya, um jantar sem pressa e, na manhã seguinte, o aeroporto a cerca de 30 minutos para o voo a Lisboa. Os dois hotéis ficam no coração do Eixample, perto da Plaça de Catalunya.</p>
+    <div class="two">
+      <div class="hotel-card">
+        <div class="top"><div class="opt">A</div><div class="ttl"><div class="name">Hotel Condes de Barcelona</div><div class="stars">★★★★</div></div></div>
+        <div class="rows">
+          <div><div class="k">Quarto</div><div class="v">Superior · cama queen</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Endereço</div><div class="v">Passeig de Gràcia, 73 · Eixample</div></div>
+          <div><div class="k">Destaques</div><div class="v">Prédio do século XIX, terraço e bar na cobertura, academia e sauna</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">29/01 → 30/01 e 05/02 → 06/02<br>Check-in a partir das 15h · check-out até 12h</div></div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="top"><div class="opt">B</div><div class="ttl"><div class="name">NH Collection Barcelona Gran Hotel Calderón</div><div class="stars">★★★★★</div></div></div>
+        <div class="rows">
+          <div><div class="k">Quarto</div><div class="v">Premium com vista · cama queen</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Endereço</div><div class="v">Rambla de Catalunya, 26 · Eixample</div></div>
+          <div><div class="k">Destaques</div><div class="v">Piscina na cobertura com vista da cidade, academia 24h, a uma quadra da Casa Batlló</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">29/01 → 30/01 e 05/02 → 06/02<br>Check-in a partir das 15h · check-out até 12h</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 04 · ANDORRA — DESTINO + HOTEL INDICADO ══════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Andorra · Grandvalira</div><div class="no">2</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo">
+    <svg viewBox="0 0 297 104" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3c2"/><stop offset="1" stop-color="#dfe9f1"/></linearGradient>
+        <linearGradient id="am1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset="1" stop-color="#b9c9d6"/></linearGradient>
+        <linearGradient id="am2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b647a"/><stop offset="1" stop-color="#1c3448"/></linearGradient>
+      </defs>
+      <rect width="297" height="104" fill="url(#asky)"/>
+      <path d="M0 62 L38 30 L64 46 L102 14 L142 48 L176 26 L218 52 L252 28 L297 50 L297 104 L0 104Z" fill="url(#am1)"/>
+      <path d="M0 86 L30 66 L60 80 L96 58 L130 82 L170 62 L206 84 L246 64 L297 82 L297 104 L0 104Z" fill="url(#am2)"/>
+      <path d="M96 58 L102 74 M170 62 L178 80" stroke="#f2f6f9" stroke-width="1.2" opacity=".55"/>
+    </svg>
+    <div class="cap">El Tarter · Soldeu</div>
+  </div>
+  <div class="body">
+    <p class="dest-text">Grandvalira é a maior estação de esqui dos Pirineus, com mais de 200 km de pistas que ligam El Tarter, Soldeu, Grau Roig e Pas de la Casa. Ficar entre El Tarter e Soldeu é a melhor escolha para quem quer esquiar todos os dias: os teleféricos saem praticamente da porta do hotel, sem carro e sem fila de estacionamento. Ao fim do dia, o ritual é o après-ski, com spa, lareira e a cozinha catalã de montanha. Para os dias sem esqui, Andorra la Vella e o Caldea ficam a cerca de 25 minutos. As opções a seguir foram escolhidas pela proximidade do hotel que você indicou e pelo acesso fácil aos teleféricos.</p>
+
+    <div class="hotel-card" style="margin-top:8mm">
+      <div class="top">
+        <div class="opt gold">★</div>
+        <div class="ttl"><span class="ribbon">Hotel indicado</span><div class="name">Hotel Vall d'Isard Suites</div><div class="stars">★★★★<small>El Tarter</small></div></div>
+        <div class="score"><b>9,7</b><span>31 avaliações</span></div>
+      </div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Suíte com vista para a montanha · 34 m²</div></div>
+        <div><div class="k">Plano</div><div class="v">Café da manhã incluído (à la carte)</div></div>
+        <div><div class="k">Endereço</div><div class="v">Carretera de Sant Pere, 4 · El Tarter</div></div>
+        <div><div class="k">Check-in / out</div><div class="v">30/01, a partir das 16h30 → 05/02, até 12h</div></div>
+        <div class="full"><div class="k">Destaques</div><div class="v">Hotel novo, só de suítes com sala de estar · sauna e banho turco · restaurante e serviço de quarto · base de El Tarter da Grandvalira a poucos minutos</div></div>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="box-h">Onde ficam as opções</div>
+      <svg viewBox="0 0 250 54" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif">
+        <line x1="8" y1="26" x2="242" y2="26" stroke="#e4ddd2" stroke-width="1.4"/>
+        <!-- escala: x = 38 + km*118 -->
+        <g fill="#1c3448"><rect x="-3.5" y="-3.5" width="7" height="7" transform="translate(4 26)"/></g>
+        <g font-size="3.6" fill="#9a8d80" text-anchor="middle">
+          <text x="4" y="16">Teleférico</text><text x="4" y="20.2">El Tarter</text>
+          <text x="174" y="16">Telecabina</text><text x="174" y="20.2">Soldeu</text>
+        </g>
+        <rect x="170.5" y="22.5" width="7" height="7" fill="#1c3448"/>
+        <circle cx="38" cy="26" r="4.2" fill="#da8d00"/><text x="38" y="37" font-size="3.7" fill="#1a1510" text-anchor="middle" font-weight="700">Vall d'Isard</text><text x="38" y="41.6" font-size="3.4" fill="#9a8d80" text-anchor="middle">hotel indicado</text>
+        <circle cx="96" cy="26" r="4.2" fill="#1c3448"/><text x="96" y="27.3" font-size="3.6" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="96" y="37" font-size="3.7" fill="#1a1510" text-anchor="middle" font-weight="700">Serras</text><text x="96" y="41.6" font-size="3.4" fill="#9a8d80" text-anchor="middle">≈ 490 m</text>
+        <circle cx="137" cy="26" r="4.2" fill="#1c3448"/><text x="137" y="27.3" font-size="3.6" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="137" y="37" font-size="3.7" fill="#1a1510" text-anchor="middle" font-weight="700">Lodge Park</text><text x="137" y="41.6" font-size="3.4" fill="#9a8d80" text-anchor="middle">≈ 840 m</text>
+                <circle cx="190" cy="26" r="4.2" fill="#1c3448"/><text x="190" y="27.3" font-size="3.6" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="194" y="37" font-size="3.7" fill="#1a1510" text-anchor="middle" font-weight="700">Piolets</text><text x="194" y="41.6" font-size="3.4" fill="#9a8d80" text-anchor="middle">≈ 1,1 km</text>
+        <circle cx="228" cy="26" r="4.2" fill="#1c3448"/><text x="228" y="27.3" font-size="3.6" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="228" y="37" font-size="3.7" fill="#1a1510" text-anchor="middle" font-weight="700">Hermitage</text><text x="228" y="41.6" font-size="3.4" fill="#9a8d80" text-anchor="middle">≈ 1,4 km</text>
+        <text x="8" y="51" font-size="3.3" fill="#9a8d80">← El Tarter</text><text x="242" y="51" font-size="3.3" fill="#9a8d80" text-anchor="end">Soldeu →</text>
+      </svg>
+      <div class="map-note">Esquema fora de escala. Distâncias aproximadas, em linha reta, a partir do Hotel Vall d'Isard Suites.</div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 05 · ANDORRA — OPÇÕES 1 E 2 ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Andorra · Opções</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Perto dos teleféricos</div>
+    <h2 class="h2">Opções de hotel em Grandvalira</h2>
+    <div class="stack">
+      <div class="hotel-card">
+        <div class="top">
+          <div class="opt">1</div>
+          <div class="ttl"><div class="name">Serras Andorra</div><div class="stars">★★★★★<small>Soldeu · Gran Lujo</small></div></div>
+          <div class="score"><b>9,2</b><span>378 avaliações</span></div>
+        </div>
+        <div class="rows">
+          <div><div class="k">Distância do Vall d'Isard</div><div class="v">≈ 490 m · <b>a opção mais próxima</b></div></div>
+          <div><div class="k">Acesso às pistas</div><div class="v">Acesso direto à pista e transporte gratuito para a Grandvalira no inverno</div></div>
+          <div><div class="k">Quarto</div><div class="v">Duplo Deluxe com varanda · 40 m² · vista da montanha</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Cancelamento</div><div class="v">Grátis até 27/01/2027</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">30/01, a partir das 15h → 05/02, até 12h</div></div>
+          <div class="full"><div class="k">Destaques</div><div class="v">O 5★ Gran Lujo mais novo de Andorra, com só 57 quartos e suítes · <b>spa e academia incluídos na diária</b> · cozinha catalã contemporânea · loja de esqui com aluguel e venda de forfait no hotel</div></div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="top">
+          <div class="opt">2</div>
+          <div class="ttl"><div class="name">Sport Hotel Hermitage &amp; Spa</div><div class="stars">★★★★★<small>Soldeu · Leading Hotels of the World</small></div></div>
+          <div class="score"><b>9,5</b><span>542 avaliações</span></div>
+        </div>
+        <div class="rows">
+          <div><div class="k">Distância do Vall d'Isard</div><div class="v">≈ 1,4 km</div></div>
+          <div><div class="k">Acesso às pistas</div><div class="v">A poucos metros da telecabina de Soldeu · acesso direto à pista</div></div>
+          <div><div class="k">Quarto</div><div class="v">Suíte Júnior Deluxe · 42 m² · varanda e vista da montanha</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Cancelamento</div><div class="v">Grátis até 22/01/2027</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">30/01, a partir das 15h → 05/02, até 11h</div></div>
+          <div class="full"><div class="k">Destaques</div><div class="v"><b>O hotel mais bem avaliado de Andorra</b> · Sport Wellness Mountain Spa com 2h diárias incluídas, banheiras externas com vista das pistas · restaurante Ibaya (2 estrelas Michelin) e Koy Hermitage · roupa de cama de algodão egípcio</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 06 · ANDORRA — OPÇÕES 3 E 4 ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Andorra · Opções</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Perto dos teleféricos</div>
+    <h2 class="h2">Opções de hotel em Grandvalira</h2>
+    <div class="stack">
+      <div class="hotel-card">
+        <div class="top">
+          <div class="opt">3</div>
+          <div class="ttl"><div class="name">Lodge Park Hotel &amp; Spa</div><div class="stars">★★★★★<small>Soldeu</small></div></div>
+          <div class="score"><b>9,0</b><span>659 avaliações</span></div>
+        </div>
+        <div class="rows">
+          <div><div class="k">Distância do Vall d'Isard</div><div class="v">≈ 840 m</div></div>
+          <div><div class="k">Acesso às pistas</div><div class="v">Acesso direto à pista · cerca de 300 m dos teleféricos de Soldeu</div></div>
+          <div><div class="k">Quarto</div><div class="v">Deluxe com varanda · 26 m² · vista da montanha</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído (meia pensão sob consulta)</div></div>
+          <div><div class="k">Cancelamento</div><div class="v">Grátis até 15/01/2027</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">30/01, a partir das 15h → 05/02, até 11h</div></div>
+          <div class="full"><div class="k">Destaques</div><div class="v">Restaurantes Don Giovanni (italiano) e KAO Soldeu (alta gastronomia chinesa) · lounge bar · loja e aluguel de esqui no hotel · piscina e spa com custo adicional</div></div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="top">
+          <div class="opt">4</div>
+          <div class="ttl"><div class="name">Hotel Piolets Soldeu Centre</div><div class="stars">★★★★<small>Soldeu · by Nexta</small></div></div>
+          <div class="score"><b>8,6</b><span>1.078 avaliações</span></div>
+        </div>
+        <div class="rows">
+          <div><div class="k">Distância do Vall d'Isard</div><div class="v">≈ 1,1 km</div></div>
+          <div><div class="k">Acesso às pistas</div><div class="v">Ao lado da pista de Soldeu · acesso direto</div></div>
+          <div><div class="k">Quarto</div><div class="v">Duplo · 20 m²</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Cancelamento</div><div class="v">Tarifa não reembolsável</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">30/01, a partir das 15h → 05/02, até 11h</div></div>
+          <div class="full"><div class="k">Destaques</div><div class="v">No centro de Soldeu, com bares e restaurantes a pé · restaurante italiano Fontanella · lounge com lareira · piscina coberta, hidromassagem e banho turco com custo adicional · <b>a opção de menor valor</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 07 · VALORES ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Valores</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Investimento</div>
+    <h2 class="h2">Valores de hotelaria</h2>
+
+    <div class="val-h">Barcelona · 2 noites (29/01 e 05/02)</div>
+    <div class="val-note">*Valores em reais (R$) para 2 adultos · café da manhã incluído</div>
+    <table class="val">
+      <tr><th>Hotel e quarto</th><th class="r">29/01</th><th class="r">05/02</th><th class="r">Total 2 adultos</th><th class="r">Por adulto</th></tr>
+      <tr><td><div class="h">A · Hotel Condes de Barcelona <span style="color:var(--gold)">★★★★</span></div><div class="s">Superior, cama queen</div></td><td class="pp r">R$ 2.727,27</td><td class="pp r">R$ 3.529,45</td><td class="amt r">R$ 6.256,72</td><td class="pp r">R$ 3.128,36</td></tr>
+      <tr><td><div class="h">B · NH Collection Gran Hotel Calderón <span style="color:var(--gold)">★★★★★</span></div><div class="s">Premium com vista, cama queen</div></td><td class="pp r">R$ 1.937,57</td><td class="pp r">R$ 2.323,76</td><td class="amt r">R$ 4.261,33</td><td class="pp r">R$ 2.130,67</td></tr>
+    </table>
+
+    <div class="val-h">Andorra · Grandvalira · 6 noites (30/01 a 05/02)</div>
+    <div class="val-note">*Valores em euros (€) para 2 adultos · café da manhã incluído</div>
+    <table class="val">
+      <tr><th>Hotel e quarto</th><th>Cancelamento</th><th class="r">Total 2 adultos</th><th class="r">Por adulto</th></tr>
+      <tr class="hi"><td><div class="h">★ Hotel Vall d'Isard Suites <span style="color:var(--gold)">★★★★</span></div><div class="s">Suíte com vista para a montanha · 34 m²</div></td><td><div class="s" style="margin:0">Não reembolsável</div></td><td class="amt r">€ 2.707,08</td><td class="pp r">€ 1.353,54</td></tr>
+      <tr><td><div class="h">1 · Serras Andorra <span style="color:var(--gold)">★★★★★</span></div><div class="s">Duplo Deluxe com varanda · 40 m²</div></td><td><div class="s" style="margin:0">Grátis até 27/01</div></td><td class="amt r">€ 4.132,68</td><td class="pp r">€ 2.066,34</td></tr>
+      <tr><td><div class="h">2 · Sport Hotel Hermitage &amp; Spa <span style="color:var(--gold)">★★★★★</span></div><div class="s">Suíte Júnior Deluxe · 42 m²</div></td><td><div class="s" style="margin:0">Grátis até 22/01</div></td><td class="amt r">€ 4.957,68</td><td class="pp r">€ 2.478,84</td></tr>
+      <tr><td><div class="h">3 · Lodge Park Hotel &amp; Spa <span style="color:var(--gold)">★★★★★</span></div><div class="s">Deluxe com varanda · 26 m²</div></td><td><div class="s" style="margin:0">Grátis até 15/01</div></td><td class="amt r">€ 3.614,28</td><td class="pp r">€ 1.807,14</td></tr>
+      <tr><td><div class="h">4 · Hotel Piolets Soldeu Centre <span style="color:var(--gold)">★★★★</span></div><div class="s">Duplo · 20 m²</div></td><td><div class="s" style="margin:0">Não reembolsável</div></td><td class="amt r">€ 2.259,70</td><td class="pp r">€ 1.129,85</td></tr>
+    </table>
+
+    <div class="val-total">
+      <span class="lbl">TRANSFER PRIVATIVO BARCELONA ⇄ ANDORRA<small>Ida 30/01 às 9h · volta 05/02 às 9h · 2 passageiros e 4 malas médias</small></span>
+      <span class="amt">Sob consulta<small>valor enviado à parte</small></span>
+    </div>
+
+    <div class="val-fx">
+      Hotelaria em Barcelona: cotação de 01/12/2026, em reais.<br>
+      Hotelaria em Andorra: cotação de 03/12/2026, em euros. Conversão para reais pelo câmbio do dia da emissão.<br>
+      Tarifas sujeitas a disponibilidade até a confirmação da reserva.<br>
+      *Nada reservado, apenas cotado
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 08 · CONDIÇÕES ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Condições</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Importante</div>
+    <h2 class="h2">Condições e Observações</h2>
+    <div class="cond"><div class="cond-h">Parcelamento</div><div class="cond-t">Hotelaria: até 10x sem acréscimos · PIX: desconto de 5 a 13%</div></div>
+    <div class="cond"><div class="cond-h">Cancelamento e pagamento em Andorra</div><div class="cond-t">
+      · <b>Vall d'Isard Suites</b> e <b>Piolets</b>: tarifas não reembolsáveis. Depois de confirmadas, não há devolução.<br>
+      · <b>Serras Andorra</b>: exige pagamento de 100% na reserva para estadias entre 29/01 e 28/02. O valor é devolvido se o cancelamento for feito até 27/01.<br>
+      · <b>Hermitage</b>: cancelamento grátis até 22/01. <b>Lodge Park</b>: cancelamento grátis até 15/01.
+    </div></div>
+    <div class="cond"><div class="cond-h">Cobranças no hotel</div><div class="cond-t">
+      · <b>Taxa turística de Andorra</b>, cobrada no check-out (no Hermitage, € 3,14 por pessoa por noite).<br>
+      · <b>Vall d'Isard Suites</b>: caução de € 500 no cartão de crédito no check-in, devolvida até 7 dias após a saída.<br>
+      · <b>Lodge Park</b> e <b>Piolets</b>: piscina e spa cobrados à parte.<br>
+      · <b>Cartão American Express não é aceito em Andorra.</b> Leve Visa ou Mastercard.
+    </div></div>
+    <div class="cond"><div class="cond-h">Não inclui</div><div class="cond-t">· Transfer Barcelona ⇄ Andorra (cotado à parte)<br>· Passe de esqui (forfait), aluguel de equipamento e aulas<br>· Seguro de viagem<br>· Refeições não mencionadas e despesas pessoais</div></div>
+    <div class="cond"><div class="cond-h">Lembre-se</div><div class="cond-t">Andorra não faz parte da União Europeia. Leve o passaporte nos trajetos de estrada; na volta para a Espanha há controle de alfândega, com limite para compras. O check-in nos hotéis de Andorra é a partir das 15h (16h30 no Vall d'Isard); como a chegada é por volta das 12h, as malas ficam guardadas na recepção até o quarto ficar pronto.</div></div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+</body>
+</html>
