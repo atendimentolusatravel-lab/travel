@@ -124,8 +124,74 @@ def build(pasta: str) -> Path:
         else f"{n_itens} serviços com valor fechado"
     )
     total_lbl = "Total confirmado" if n_pend else "Total"
-    pax_lista = ", ".join(d["passageiros"][:-1]) + " e " + d["passageiros"][-1]
     obs = "".join(f"<li>{o}</li>" for o in d.get("observacoes", []))
+
+    # ── blocos do modelo "despesas" (padrão) ──
+    eyebrow = "Demonstrativo de despesas"
+    sec_titulo = "Serviços contratados"
+    meta_html = ""
+    if d.get("passageiros"):
+        pax_lista = ", ".join(d["passageiros"][:-1]) + " e " + d["passageiros"][-1]
+        meta_html = (
+            f'<div><p class="k">Titular</p><p class="v">{esc(d["titular"])}</p></div>'
+            f'<div><p class="k">Passageiros</p><p class="v">{len(d["passageiros"])}</p><p class="d">{esc(pax_lista)}</p></div>'
+            f'<div><p class="k">Serviços</p><p class="v">{n_itens}</p><p class="d">{f"{n_pend} a confirmar" if n_pend else "todos com valor fechado"}</p></div>'
+            f'<div><p class="k">Emissão</p><p class="v">{esc(d["emissao"])}</p><p class="d">Revisão {d["revisao"]}</p></div>'
+        )
+    pend_html = pend_txt.replace(f"{n_pend} a confirmar", f"<b>{n_pend} a confirmar</b>") if n_pend else pend_txt
+    res_html = (
+        f'<div class="res"><div class="tot"><p class="k">{total_lbl}</p>'
+        f'<p class="t"><small>R$</small>{brl(total)[3:]}</p><p class="p">{pend_html}</p></div>'
+        f'<div class="comp"><p class="k">Composição do total</p>'
+        f'<div class="bar" role="img" aria-label="Participação de cada grupo no total">{"".join(segs)}</div>'
+        f'<ul class="leg">{"".join(leg)}</ul></div></div>'
+    )
+    total_row = (
+        f'<tr class="total"><td></td><td class="lbl">{total_lbl}<small>{pend_txt}</small></td>'
+        f'<td class="val">{brl(total)}</td></tr>'
+    )
+
+    # ── modelo "movimentacao": grupos com tipo entrada/saida, resultado = saldo ──
+    if d.get("modelo") == "movimentacao":
+        eyebrow = "Demonstrativo de movimentação"
+        sec_titulo = "Entradas e saídas"
+        ent = sum((s for (nome, s, _), g in zip(grupos, d["grupos"]) if g["tipo"] == "entrada"), Decimal("0"))
+        sai = sum((s for (nome, s, _), g in zip(grupos, d["grupos"]) if g["tipo"] == "saida"), Decimal("0"))
+        saldo = ent - sai
+        n_ent = sum(len(g["itens"]) for g in d["grupos"] if g["tipo"] == "entrada")
+        n_sai = sum(len(g["itens"]) for g in d["grupos"] if g["tipo"] == "saida")
+        meta_html = "".join(
+            f'<div><p class="k">{esc(k)}</p><p class="v">{esc(v)}</p>{f"<p class=d>{esc(x)}</p>" if x else ""}</div>'
+            for k, v, x in d.get("meta", [])
+        )
+        res_html = (
+            f'<div class="res3">'
+            f'<div class="box"><p class="k">Recebido</p><p class="t">{brl(ent)}</p><p class="d">{n_ent} entrada(s)</p></div>'
+            f'<div class="box"><p class="k">Pago</p><p class="t neg">− {brl(sai)}</p><p class="d">{n_sai} saída(s)</p></div>'
+            f'<div class="tot"><p class="k">Saldo</p><p class="t"><small>R$</small>{brl(saldo)[3:]}</p>'
+            f'<p class="p">{esc(d.get("saldo_nota", "Recebido menos pago"))}</p></div></div>'
+        )
+        linhas = []
+        n = 0
+        for (nome, sub, itens), g in zip(grupos, d["grupos"]):
+            neg = g["tipo"] == "saida"
+            linhas.append(f'<tr class="grp"><td colspan="3">{esc(nome)}</td></tr>')
+            for _, it, v in itens:
+                n += 1
+                det = f'<span class="det">{esc(it["detalhe"])}</span>' if it.get("detalhe") else ""
+                linhas.append(
+                    f'<tr class="it"><td class="n">{n:02d}</td><td class="svc"><b>{esc(it["servico"])}</b>{det}</td>'
+                    f'<td class="val{" neg" if neg else ""}">{"− " if neg else ""}{brl(v)}</td></tr>'
+                )
+            linhas.append(
+                f'<tr class="stot"><td></td><td>{"Total pago" if neg else "Total recebido"}</td>'
+                f'<td class="val{" neg" if neg else ""}">{"− " if neg else ""}{brl(sub)}</td></tr>'
+            )
+        total_row = (
+            f'<tr class="total"><td></td><td class="lbl">Saldo<small>{brl(ent)} recebidos − {brl(sai)} pagos</small></td>'
+            f'<td class="val">{brl(saldo)}</td></tr>'
+        )
+        print(f"  entradas {brl(ent)} · saídas {brl(sai)} · saldo {brl(saldo)}")
 
     page = f"""<!doctype html>
 <html lang="pt-BR">
@@ -194,6 +260,14 @@ h1{{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,7vw,3.4rem
 .leg .lv{{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}}
 .leg .lp{{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}}
 
+/* resumo do modelo movimentação */
+.res3{{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px;margin-top:22px}}
+.box{{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}}
+.box .t{{font-size:1.35rem;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}}
+.box .d{{font-size:.76rem;color:var(--muted)}}
+.t.neg,td.val.neg{{color:#8a3b12}}
+@media (max-width:720px){{.res3{{grid-template-columns:1fr}}}}
+
 /* tabela */
 .sec{{padding-top:34px}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--gold)}}
@@ -261,40 +335,23 @@ tr.total td.val{{color:#fff;font-size:1.15rem;vertical-align:middle}}
   <div class="bars"></div>
 
   <section class="in hero">
-    <p class="eyebrow">Demonstrativo de despesas</p>
+    <p class="eyebrow">{eyebrow}</p>
     <h1>{esc(d["cliente"])}</h1>
     <p class="sub"><b>{esc(d["viagem"])}</b> · {esc(d["periodo"])}</p>
   </section>
 
   <section class="in">
-    <div class="meta">
-      <div><p class="k">Titular</p><p class="v">{esc(d["titular"])}</p></div>
-      <div><p class="k">Passageiros</p><p class="v">{len(d["passageiros"])}</p><p class="d">{esc(pax_lista)}</p></div>
-      <div><p class="k">Serviços</p><p class="v">{n_itens}</p><p class="d">{f"{n_pend} a confirmar" if n_pend else "todos com valor fechado"}</p></div>
-      <div><p class="k">Emissão</p><p class="v">{esc(d["emissao"])}</p><p class="d">Revisão {d["revisao"]}</p></div>
-    </div>
-
-    <div class="res">
-      <div class="tot">
-        <p class="k">{total_lbl}</p>
-        <p class="t"><small>R$</small>{brl(total)[3:]}</p>
-        <p class="p">{pend_txt.replace(f"{n_pend} a confirmar", f"<b>{n_pend} a confirmar</b>") if n_pend else pend_txt}</p>
-      </div>
-      <div class="comp">
-        <p class="k">Composição do total</p>
-        <div class="bar" role="img" aria-label="Participação de cada grupo no total">{''.join(segs)}</div>
-        <ul class="leg">{''.join(leg)}</ul>
-      </div>
-    </div>
+    <div class="meta">{meta_html}</div>
+    {res_html}
   </section>
 
   <section class="in sec">
-    <div class="sh"><h2>Serviços contratados</h2><small>Valores em reais (R$)</small></div>
+    <div class="sh"><h2>{sec_titulo}</h2><small>Valores em reais (R$)</small></div>
     <table>
-      <thead><tr><th>Nº</th><th>Serviço</th><th>Valor</th></tr></thead>
+      <thead><tr><th>Nº</th><th>{"Descrição" if d.get("modelo") == "movimentacao" else "Serviço"}</th><th>Valor</th></tr></thead>
       <tbody>
         {''.join(linhas)}
-        <tr class="total"><td></td><td class="lbl">{total_lbl}<small>{pend_txt}</small></td><td class="val">{brl(total)}</td></tr>
+        {total_row}
       </tbody>
     </table>
   </section>
@@ -318,7 +375,10 @@ tr.total td.val{{color:#fff;font-size:1.15rem;vertical-align:middle}}
 """
     out = ROOT / pasta / "index.html"
     out.write_text(page, encoding="utf-8")
-    print(f"{out.relative_to(ROOT)} · total {brl(total)} · {n_itens} serviços · {n_pend} a confirmar")
+    if d.get("modelo") == "movimentacao":
+        print(f"{out.relative_to(ROOT)} · {n_itens} lançamentos")
+    else:
+        print(f"{out.relative_to(ROOT)} · total {brl(total)} · {n_itens} serviços · {n_pend} a confirmar")
     for nome, sub, _ in grupos:
         print(f"  {nome}: {brl(sub)}")
     return out

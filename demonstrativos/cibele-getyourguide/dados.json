@@ -1,0 +1,41 @@
+{
+  "modelo": "movimentacao",
+  "codigo": "DEM-2026-CIB-01",
+  "revisao": 1,
+  "emissao": "03/12/2026",
+  "titulo_pagina": "Demonstrativo · Cibele · GetYourGuide",
+  "cliente": "Cibele",
+  "viagem": "Devoluções de reservas GetYourGuide",
+  "periodo": "Dezembro de 2026",
+  "meta": [
+    ["Cliente", "Cibele", "Devoluções GetYourGuide"],
+    ["Recebimento", "03/12/2026", "4 Pix"],
+    ["Conta", "Itaú Empresarial", ""],
+    ["Emissão", "03/12/2026", "Uso interno"]
+  ],
+  "saldo_nota": "Valor que sobrou na conta após os pagamentos",
+  "grupos": [
+    {
+      "nome": "Recebimentos · devoluções GetYourGuide",
+      "tipo": "entrada",
+      "itens": [
+        { "servico": "Pix recebido", "detalhe": "03/12/2026 · Itaú Empresarial", "valor": 791.92 },
+        { "servico": "Pix recebido", "detalhe": "03/12/2026 · Itaú Empresarial", "valor": 502.38 },
+        { "servico": "Pix recebido", "detalhe": "03/12/2026 · Itaú Empresarial", "valor": 592.94 },
+        { "servico": "Pix recebido", "detalhe": "03/12/2026 · Itaú Empresarial", "valor": 647.82 }
+      ]
+    },
+    {
+      "nome": "Pagamentos feitos com esses valores",
+      "tipo": "saida",
+      "itens": [
+        { "servico": "Emissão de passagem aérea", "detalhe": "Vitória → Curitiba → São Paulo", "valor": 1275.00 },
+        { "servico": "Roteirização · cliente Sabrina", "detalhe": "Pagamento a Vitória", "valor": 600.00 }
+      ]
+    }
+  ],
+  "observacoes": [
+    "Os 4 Pix das devoluções GetYourGuide foram recebidos em 03/12/2026 na conta Itaú Empresarial.",
+    "<b>Uso interno:</b> o item 06 (roteirização da cliente Sabrina) não é despesa da Cibele. Se este demonstrativo for enviado à Cibele, esse item precisa sair."
+  ]
+}

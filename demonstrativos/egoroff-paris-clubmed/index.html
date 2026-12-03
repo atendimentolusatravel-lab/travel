@@ -65,6 +65,14 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,7vw,3.4rem)
 .leg .lv{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .leg .lp{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 
+/* resumo do modelo movimentação */
+.res3{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px;margin-top:22px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.box .t{font-size:1.35rem;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.box .d{font-size:.76rem;color:var(--muted)}
+.t.neg,td.val.neg{color:#8a3b12}
+@media (max-width:720px){.res3{grid-template-columns:1fr}}
+
 /* tabela */
 .sec{padding-top:34px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--gold)}
@@ -138,25 +146,8 @@ tr.total td.val{color:#fff;font-size:1.15rem;vertical-align:middle}
   </section>
 
   <section class="in">
-    <div class="meta">
-      <div><p class="k">Titular</p><p class="v">Sr. André Egoroff</p></div>
-      <div><p class="k">Passageiros</p><p class="v">6</p><p class="d">André, Carolina, Helena, Lara, João e Pedro</p></div>
-      <div><p class="k">Serviços</p><p class="v">12</p><p class="d">todos com valor fechado</p></div>
-      <div><p class="k">Emissão</p><p class="v">18/11/2026</p><p class="d">Revisão 4</p></div>
-    </div>
-
-    <div class="res">
-      <div class="tot">
-        <p class="k">Total</p>
-        <p class="t"><small>R$</small>308.701,59</p>
-        <p class="p">12 serviços com valor fechado</p>
-      </div>
-      <div class="comp">
-        <p class="k">Composição do total</p>
-        <div class="bar" role="img" aria-label="Participação de cada grupo no total"><span style="width:50.54%;background:#404626" title="Club Med · 50,5%"></span><span style="width:15.48%;background:#8a9656" title="Paris · 15,5%"></span><span style="width:29.92%;background:#da8d00" title="Aéreo · 29,9%"></span><span style="width:2.60%;background:#c8bf9f" title="Vinícolas · Borgonha e Champagne · 2,6%"></span><span style="width:1.46%;background:#5c3d1e" title="Carro · 1,5%"></span></div>
-        <ul class="leg"><li><i style="background:#404626"></i><span class="ln">Club Med</span><span class="lv">R$ 156.032,00</span><span class="lp">50,5%</span></li><li><i style="background:#8a9656"></i><span class="ln">Paris</span><span class="lv">R$ 47.782,00</span><span class="lp">15,5%</span></li><li><i style="background:#da8d00"></i><span class="ln">Aéreo</span><span class="lv">R$ 92.370,66</span><span class="lp">29,9%</span></li><li><i style="background:#c8bf9f"></i><span class="ln">Vinícolas · Borgonha e Champagne</span><span class="lv">R$ 8.013,55</span><span class="lp">2,6%</span></li><li><i style="background:#5c3d1e"></i><span class="ln">Carro</span><span class="lv">R$ 4.503,38</span><span class="lp">1,5%</span></li></ul>
-      </div>
-    </div>
+    <div class="meta"><div><p class="k">Titular</p><p class="v">Sr. André Egoroff</p></div><div><p class="k">Passageiros</p><p class="v">6</p><p class="d">André, Carolina, Helena, Lara, João e Pedro</p></div><div><p class="k">Serviços</p><p class="v">12</p><p class="d">todos com valor fechado</p></div><div><p class="k">Emissão</p><p class="v">18/11/2026</p><p class="d">Revisão 4</p></div></div>
+    <div class="res"><div class="tot"><p class="k">Total</p><p class="t"><small>R$</small>308.701,59</p><p class="p">12 serviços com valor fechado</p></div><div class="comp"><p class="k">Composição do total</p><div class="bar" role="img" aria-label="Participação de cada grupo no total"><span style="width:50.54%;background:#404626" title="Club Med · 50,5%"></span><span style="width:15.48%;background:#8a9656" title="Paris · 15,5%"></span><span style="width:29.92%;background:#da8d00" title="Aéreo · 29,9%"></span><span style="width:2.60%;background:#c8bf9f" title="Vinícolas · Borgonha e Champagne · 2,6%"></span><span style="width:1.46%;background:#5c3d1e" title="Carro · 1,5%"></span></div><ul class="leg"><li><i style="background:#404626"></i><span class="ln">Club Med</span><span class="lv">R$ 156.032,00</span><span class="lp">50,5%</span></li><li><i style="background:#8a9656"></i><span class="ln">Paris</span><span class="lv">R$ 47.782,00</span><span class="lp">15,5%</span></li><li><i style="background:#da8d00"></i><span class="ln">Aéreo</span><span class="lv">R$ 92.370,66</span><span class="lp">29,9%</span></li><li><i style="background:#c8bf9f"></i><span class="ln">Vinícolas · Borgonha e Champagne</span><span class="lv">R$ 8.013,55</span><span class="lp">2,6%</span></li><li><i style="background:#5c3d1e"></i><span class="ln">Carro</span><span class="lv">R$ 4.503,38</span><span class="lp">1,5%</span></li></ul></div></div>
   </section>
 
   <section class="in sec">

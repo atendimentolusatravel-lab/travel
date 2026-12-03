@@ -62,3 +62,15 @@ cadernos da agência. Responsivo (celular sem rolagem lateral) e imprimível em 
 Acrescentar ao `dados.json` de cada item: data da venda, forma de pagamento (bandeira,
 Pix, parcelas) e status (pago / a vencer em DD/MM). Com isso o resumo passa a mostrar
 **Total contratado · Total pago · Saldo a pagar**.
+
+## Modelo 2 · Movimentação (entradas, saídas e saldo)
+
+Para devoluções, reembolsos e acertos de conta, quando o que importa é **quanto entrou, quanto saiu
+e quanto sobrou**. Exemplo: `cibele-getyourguide/`.
+
+- No `dados.json`: `"modelo": "movimentacao"`, cada grupo com `"tipo": "entrada"` ou `"tipo": "saida"`,
+  e `"meta"` com os 4 quadros do topo (`[rótulo, valor, detalhe]`).
+- O resumo mostra **Recebido · Pago · Saldo**; saídas aparecem em vermelho com sinal de menos.
+- O saldo é calculado pelo `build.py` (recebido − pago). Nunca digite o saldo.
+- Se um pagamento for de **outro cliente**, ele só pode aparecer no documento de uso interno.
+  Antes de enviar ao cliente, retire o item e refaça o saldo.
