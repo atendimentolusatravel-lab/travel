@@ -112,5 +112,54 @@
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/508997753.jpg?k=7f91da6836372cb1019c37e08dd9f6403d2025a00757dede0df4226f3eee2a53&o=",
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/807422459.jpg?k=512db9351343fae001c26c45dc137a6fcf292cda94be9fad44f5cf4bd4c40724&o="
   ]
+ },
+ "17387915": {
+  "nome": "Grand Hyatt The Red Sea",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "vista",
+   "jardim",
+   "quarto"
+  ],
+  "fontes": [
+   "tripadvisor (oficial)",
+   "booking",
+   "booking",
+   "tripadvisor (hóspede)",
+   "booking",
+   "booking"
+  ],
+  "faltou": [
+   "cafe"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/34/0f/fa/exterior.jpg?w=1024&h=-1&s=1",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/938501017.jpg?k=2fb429705430130e7eda5faeb613fbd53e802b53345fa39f3a87b82b6186cdf2&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/938500982.jpg?k=253d347d405da661e7dd1af73a2f0aae4e6eee10c7652eae8e5dbc4181c3794b&o=",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/77/da/06/caption.jpg?w=1024&h=-1&s=1",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/930984977.jpg?k=9ed2f9a6b65dcc3a27ce6bf984f2205951eab33cbe9fa374ceef39e246eaccd6&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/938500983.jpg?k=4db5b5f34b59b9421f5d57e321438ccf14504dfb9213ea032c941455d15ba992&o="
+  ]
+ },
+ "14142503": {
+  "nome": "InterContinental The Red Sea Resort",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "cafe",
+   "piscina",
+   "vista"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/893322553.jpg?k=8171b0315fc952277843649210264d94fbe762d59a76e2f86e0c18548c5309d3&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/893322251.jpg?k=c5e23c75c9018fe3a1bd8053e523c9b88df11090657a491d40379dd5528cb6c9&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/893322283.jpg?k=275c95135b9bd17f7546743990bdfe3adbd0abea3608bb904d1a1a421439d5b8&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/727474067.jpg?k=0a9159c91e0fd82892f27e6a7b7a5a7eebf20f6685d3cc380fddba2b83e1ebe9&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/893322588.jpg?k=db420e720d60a3913fd727a83a2a4b94f9f9fabaf03816abb0523b03b82f6222&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/922924445.jpg?k=f455c78ebcd975eab62bbc128e5364e71b6da892ec359c00ad034891a108f236&o="
+  ]
  }
 }
