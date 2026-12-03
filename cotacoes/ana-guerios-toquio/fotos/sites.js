@@ -3,26 +3,9 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const SITES = {
-  '4758395': ['https://www.booking.com/hotel/jp/the-blossom-hibiya.pt-br.html'],
-  '259987': ['https://www.booking.com/hotel/jp/mitsui-garden-ginza-premier-chuo.pt-br.html'],
-  '10645358': ['https://www.booking.com/hotel/jp/the-royal-park-ginza-6-chome.pt-br.html'],
-  '14575179': ['https://www.booking.com/hotel/jp/caption-by-hyatt-kabutocho-tokyo.pt-br.html'],
-  '262701': ['https://www.booking.com/hotel/jp/green-leaf-niseko-village.pt-br.html'],
-  'hilton-niseko': ['https://www.booking.com/hotel/jp/hilton-niseko-village.pt-br.html'],
-  '4886260': ['https://www.booking.com/hotel/jp/mercure-niseko-resort.pt-br.html'],
-  '1848345': ['https://www.booking.com/hotel/jp/always-niseko.pt-br.html'],
-  '6599221': ['https://www.booking.com/hotel/jp/chatrium-niseko.pt-br.html'],
-  '412326': ['https://www.booking.com/hotel/jp/fuji-lake.pt-br.html'],
-  '8868082': ['https://www.booking.com/hotel/jp/xiang-gen-qiang-luo-jia-rajiu.pt-br.html'],
-  '1867624': ['https://www.booking.com/hotel/jp/hakone-kowakien-tenyu.pt-br.html'],
-  '10594224': ['https://www.booking.com/hotel/jp/six-senses-kyoto.pt-br.html'],
-  '6566406': ['https://www.booking.com/hotel/jp/fauchon-kyoto.pt-br.html'],
-  '12063180': ['https://www.booking.com/hotel/jp/four-seasons-osaka.pt-br.html'],
-  '235420': ['https://www.booking.com/hotel/jp/the-ritz-carlton-osaka.pt-br.html'],
-  '11873507': ['https://www.booking.com/hotel/jp/osaka-autograph-collection.pt-br.html'],
-  '484406': ['https://www.booking.com/hotel/jp/intercontinental-osaka.pt-br.html'],
-  '1283342': ['https://www.booking.com/hotel/jp/laforet-club-hakuba-happo.pt-br.html'],
-  '12156833': ['https://www.booking.com/hotel/jp/la-vigne-hakuba-by-onko-chishin.pt-br.html'],
+  '8425245': ['https://www.booking.com/hotel/jp/za-roiyarupakukiyanbasu-yin-zuo-korido-dong-jing.pt-br.html'],
+  '2197558': ['https://www.booking.com/hotel/jp/hotel-the-celestine-ginza.pt-br.html'],
+  '822809': ['https://www.booking.com/hotel/jp/courtyard-by-marriott-tokyo-station.pt-br.html'],
 };
 (async () => {
   const browser = await chromium.launch();
