@@ -1,0 +1,28 @@
+CSS = (ROOT / "style.part.html").read_text().replace(
+    "</style>",
+    ".credit{font-size:.7rem;opacity:.6;margin-top:8px}\n"
+    ".brandtext{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:.3em;color:var(--green)}\n"
+    ".footer .brandtext{color:#fff;margin-bottom:14px}\n"
+    ".hgrid>.hotel{min-width:0}\n"
+    ".hotel{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);padding:20px 22px}\n"
+    ".hotel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}\n"
+    ".hotel-name{font-size:1.06rem;font-weight:600;display:flex;align-items:center;gap:12px}\n"
+    ".hotel-name .bldg{width:34px;height:34px;flex:none;border:1.6px solid var(--ink);border-radius:50%;display:grid;place-items:center}\n"
+    ".hotel-name .bldg svg{width:17px;height:17px}\n"
+    ".hotel-price{text-align:right;flex:none}\n"
+    ".hotel-price .v{font-size:1.3rem;font-weight:700;color:var(--green);white-space:nowrap}\n"
+    ".hotel-price .u{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}\n"
+    ".hotel-room{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}\n"
+    ".hotel-room b{color:var(--green-dark);font-weight:600}\n"
+    ".loc2{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}\n"
+    ".tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}\n"
+    ".tg{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:12px;padding:3px 9px;border:1px solid var(--line)}\n"
+    ".tg.ok{color:var(--green-soft);background:var(--cream)}.tg.no{color:#8a2d12;background:#fbe3dc;border-color:#f0c4b6}\n"
+    ".aviso{margin-top:10px;padding:9px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00;font-size:.82rem;line-height:1.5}\n"
+    ".hgrid.one{grid-template-columns:1fr}\n"
+    ".both{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:12px;padding:3px 10px;margin-bottom:8px}\n"
+    ".city-block.alt{background:#f6f3ea;border:1px dashed #cfc6ad;border-radius:14px;padding:18px 18px 20px;margin-top:22px}\n"
+    ".altnote{margin:-6px 0 14px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00}\n"
+    ".bom{margin-top:6px;font-size:.84rem;color:var(--ink);line-height:1.55}\n"
+    "@media(max-width:720px){.hotel-top{flex-direction:column}.hotel-price{text-align:left}}\n</style>")
+
