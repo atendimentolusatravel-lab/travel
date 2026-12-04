@@ -52,5 +52,43 @@
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/745169470.jpg?k=e8c189c81c77655c34a152763401ff2899d4dca0a82a5f3dd319082c7c57f393&o=",
    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/456073626.jpg?k=35d688511bae5c8d2ed83921a2692dec9388b98859e16b4f7bd2371b61cb6a87&o="
   ]
+ },
+ "5159591": {
+  "nome": "Hotel Indigo Hakone Gora by IHG",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "cafe",
+   "piscina",
+   "salao"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/569370519.jpg?k=a47cb21992e7ba60112115f70f20f11406c64b1d203121c2506ab56981fea37b&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/525024810.jpg?k=6510715d1985a9f31a1b47c615038605a133b98a5f0736bab0c669375699355f&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/629444169.jpg?k=73a89f8eccc63a0d1fd23d745015f3f10a65139becc48b3094ad684e62310969&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/809129633.jpg?k=7ad201760115f9382275ff0c51f7b608c245ce5497983e05f2689a17620255a1&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/523929204.jpg?k=05911144ac6461408b8c707b5d5e2bc3b0696a094610e6597948415398a4444b&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/524701793.jpg?k=f2465901131f40791922890f1ec767d85714b7a38d1ab6396c512d6c47aa8d3a&o="
+  ]
+ },
+ "ta304282": {
+  "nome": "Gora Kadan",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro (ofurô privativo do quarto)",
+   "cafe",
+   "suite (Kadan Suite)",
+   "vista"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/9b/8b/2a/entrance.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/9b/9f/fe/futon-bed.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/9b/9a/19/private-bath-in-the-guest.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/5c/b6/54/breakfast-in-our-room.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/9b/96/08/suite-room.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/9b/9a/43/view.jpg?w=1200&h=-1&s=1"
+  ]
  }
 }

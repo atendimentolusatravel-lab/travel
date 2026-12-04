@@ -18,6 +18,7 @@ CSS = (ROOT / "style.part.html").read_text().replace(
     ".tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}\n"
     ".tg{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:12px;padding:3px 9px;border:1px solid var(--line)}\n"
     ".tg.ok{color:var(--green-soft);background:var(--cream)}.tg.no{color:#8a2d12;background:#fbe3dc;border-color:#f0c4b6}\n"
+    ".qopt{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.qopt b{white-space:nowrap;color:var(--green)}.qopt+.bom{margin-top:8px}\n"
     ".aviso{margin-top:10px;padding:9px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00;font-size:.82rem;line-height:1.5}\n"
     ".hgrid.one{grid-template-columns:1fr}\n"
     ".both{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:12px;padding:3px 10px;margin-bottom:8px}\n"
