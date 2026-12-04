@@ -126,6 +126,13 @@ tr.sub td.num{ color:var(--green); }
 .final tr.result td.lbl small{ color:rgba(255,255,255,.65); font-weight:300; }
 td.pen{ color:#8a3a1a; }
 
+
+/* v2 — página 3/4 */
+.air-rows{ margin-top:1.5mm; display:grid; grid-template-columns:1fr auto; gap:.6mm 8mm; font-size:8.2pt; color:var(--char); }
+.air-rows span:nth-child(even){ text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+td .hn{ display:inline; font-size:7.3pt; color:var(--mute); font-weight:300; }
+td .hn::before{ content:' · '; color:var(--mute); }
+
 /* Rodapé */
 .ft{ background:var(--green); padding:3mm 14mm; position:relative; display:flex; justify-content:space-between; align-items:center; gap:6mm; }
 .ft::before{ content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--gold); }
@@ -142,7 +149,7 @@ td.pen{ color:#8a3a1a; }
     <div class="hd-r">
       <div class="hd-kick">Demonstrativo simplificado</div>
       <div class="hd-title">Pagamentos e Créditos</div>
-      <div class="hd-meta">Viagem Dubai · Japão 2026<br>Emitido em 22/10/2026</div>
+      <div class="hd-meta">Viagem Dubai · Japão 2026<br>Emitido em 04/12/2026</div>
       <div class="hd-page">Página 1 de 4</div>
     </div>
   </header>
@@ -247,7 +254,7 @@ td.pen{ color:#8a3a1a; }
     <div class="hd-r">
       <div class="hd-kick">Demonstrativo simplificado</div>
       <div class="hd-title">Correção de Valores</div>
-      <div class="hd-meta">Viagem Dubai · Japão 2026<br>Emitido em 22/10/2026</div>
+      <div class="hd-meta">Viagem Dubai · Japão 2026<br>Emitido em 04/12/2026</div>
       <div class="hd-page">Página 2 de 4</div>
     </div>
   </header>
@@ -355,7 +362,7 @@ td.pen{ color:#8a3a1a; }
     <div class="hd-r">
       <div class="hd-kick">Demonstrativo simplificado</div>
       <div class="hd-title">Nova Despesa · Embarque 2027</div>
-      <div class="hd-meta">Viagem Istambul · Japão 2027<br>Emitido em 22/10/2026</div>
+      <div class="hd-meta">Viagem Istambul · Japão 2027<br>Emitido em 04/12/2026</div>
       <div class="hd-page">Página 3 de 4</div>
     </div>
   </header>
@@ -367,77 +374,75 @@ td.pen{ color:#8a3a1a; }
         <div class="cli-n">Sr. Rodrigo Barrozo</div>
       </div>
       <div class="cli-r">
-        Período da viagem: <b>11/05/2027 a 02/06/2027</b><br>
-        Rota: <b>GRU – Istambul – Tóquio – GRU</b>
+        Passageiros: <b>Rodrigo Barrozo e Vivian Faical Zeni</b><br>
+        Período: <b>10/05/2027 a 03/06/2027</b> · Rota: <b>GRU – Istambul – Tóquio – GRU</b>
       </div>
     </div>
 
     <div class="air">
-      <div>
+      <div style="flex:1">
         <div class="air-k">Passagem aérea internacional · paga diretamente pelo cliente</div>
-        <div class="air-t">Aéreo GRU – Istambul – Tóquio – GRU</div>
-        <div class="air-d">Paga com o cartão de crédito do cliente <b>diretamente à companhia aérea</b>. Por isso, é apresentada em separado e não compõe os demais valores desta página.</div>
+        <div class="air-t">Turkish Airlines GRU – IST – NRT / HND – IST – GRU · emitida em 26/08/2026</div>
+        <div class="air-rows">
+          <span>Bilhete Vivian Faical Zeni</span><span>R$ 43.195,88</span>
+          <span>Bilhete Rodrigo Barrozo</span><span>R$ 42.886,94</span>
+        </div>
+        <div class="air-d">Paga com o cartão do cliente <b>diretamente à companhia aérea</b>; não compõe os demais valores desta página.</div>
       </div>
-      <div class="air-v">R$ 81.856,42<small>Pago à cia. aérea</small></div>
+      <div class="air-v">R$ 86.082,82<small>Pago à cia. aérea</small></div>
     </div>
 
     <div class="kpis">
       <div class="kpi">
-        <div class="kpi-k">Aéreo interno e transfer</div>
-        <div class="kpi-v">R$ 3.804,48</div>
-        <div class="kpi-s">Osaka – Okinawa – Osaka e transfer IN em Tóquio.</div>
+        <div class="kpi-k">Hospedagem</div>
+        <div class="kpi-v">R$ 48.501,30</div>
+        <div class="kpi-s">Nove hotéis confirmados, incluindo Monte Fuji.</div>
       </div>
       <div class="kpi">
-        <div class="kpi-k">Hospedagem</div>
-        <div class="kpi-v">R$ 46.279,27</div>
-        <div class="kpi-s">Oito hotéis. Hakone / Monte Fuji em aberto.</div>
+        <div class="kpi-k">Aéreos e guia</div>
+        <div class="kpi-v">R$ 12.887,81</div>
+        <div class="kpi-s">LATAM, ANA (estimativa) e guias privativos.</div>
       </div>
       <div class="kpi dark">
-        <div class="kpi-k">Total dos demais serviços</div>
-        <div class="kpi-v">R$ 59.358,75</div>
-        <div class="kpi-s">Inclui guia privativo. Não inclui a passagem aérea nem o hotel de Hakone.</div>
+        <div class="kpi-k">Total via LusaTravel</div>
+        <div class="kpi-v">R$ 61.389,11</div>
+        <div class="kpi-s">Não inclui a passagem aérea internacional nem o transfer de chegada.</div>
       </div>
     </div>
 
-    <h2>Demais serviços · valores atuais</h2>
+    <h2>Despesas via LusaTravel · valores atuais</h2>
     <table>
       <thead>
         <tr>
-          <th style="width:52%">Descrição</th>
-          <th style="width:24%">Período</th>
+          <th style="width:56%">Descrição</th>
+          <th style="width:20%">Período</th>
           <th class="num" style="width:24%">Valor atual</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="grp"><td colspan="3">Aéreo interno e transfer</td></tr>
-        <tr><td>Aéreo interno Osaka – Okinawa – Osaka</td><td class="per"></td><td class="num">R$ 2.308,04</td></tr>
-        <tr><td>Transfer IN Tóquio</td><td class="per"></td><td class="num">R$ 1.496,44</td></tr>
-
         <tr class="grp"><td colspan="3">Hospedagem</td></tr>
-        <tr><td>Hotel Istambul</td><td class="per">11/05 a 14/05</td><td class="num">R$ 7.382,91</td></tr>
-        <tr><td>Hotel Tóquio</td><td class="per">15/05 a 19/05</td><td class="num">R$ 13.651,22</td></tr>
-        <tr class="open-row"><td>Hotel Hakone / Monte Fuji</td><td class="per">19/05 a 21/05</td><td class="open">valor em aberto</td></tr>
-        <tr><td>Hotel Kyoto</td><td class="per">21/05 a 24/05</td><td class="num">R$ 9.335,97</td></tr>
-        <tr><td>Hotel Osaka</td><td class="per">24/05 a 26/05</td><td class="num">R$ 2.904,35</td></tr>
-        <tr><td>Hotel Okinawa</td><td class="per">26/05 a 29/05</td><td class="num">R$ 6.628,50</td></tr>
-        <tr><td>Hotel Uno – Naoshima</td><td class="per">29/05 a 31/05</td><td class="num">R$ 4.222,12</td></tr>
-        <tr><td>Hotel Hiroshima</td><td class="per">31/05 a 01/06</td><td class="num">R$ 1.236,33</td></tr>
-        <tr><td>Hotel Tóquio (saída)</td><td class="per">01/06 a 02/06</td><td class="num">R$ 917,87</td></tr>
+        <tr><td>Istambul <span class="hn">Soho House Istanbul · 3 noites</span></td><td class="per">11/05 a 14/05</td><td class="num">R$ 7.386,56</td></tr>
+        <tr><td>Tóquio <span class="hn">Mitsui Garden Hotel Ginza Premier · 4 noites</span></td><td class="per">15/05 a 19/05</td><td class="num">R$ 13.651,22</td></tr>
+        <tr><td>Fujiyoshida (Monte Fuji) <span class="hn">MYSTAYS Fuji Onsen Resort · 2 noites</span></td><td class="per">19/05 a 21/05</td><td class="num">R$ 2.953,20</td></tr>
+        <tr><td>Kyoto <span class="hn">The Gate Hotel Kyoto Takasegawa by Hulic · 3 noites</span></td><td class="per">21/05 a 24/05</td><td class="num">R$ 9.335,97</td></tr>
+        <tr><td>Osaka <span class="hn">Courtyard by Marriott Osaka Honmachi · 2 noites</span></td><td class="per">24/05 a 26/05</td><td class="num">R$ 2.904,35</td></tr>
+        <tr><td>Okinawa (Naha) <span class="hn">Hyatt Regency Naha · 3 noites</span></td><td class="per">26/05 a 29/05</td><td class="num">R$ 5.893,68</td></tr>
+        <tr><td>Naoshima (Uno) <span class="hn">Uno Hotel Tamano · 2 noites</span></td><td class="per">29/05 a 31/05</td><td class="num">R$ 4.222,12</td></tr>
+        <tr><td>Hiroshima <span class="hn">Hilton Hiroshima · 1 noite</span></td><td class="per">31/05 a 01/06</td><td class="num">R$ 1.236,33</td></tr>
+        <tr><td>Tóquio (Haneda) <span class="hn">Mercure Tokyo Haneda Airport · 1 noite</span></td><td class="per">01/06 a 02/06</td><td class="num">R$ 917,87</td></tr>
 
-        <tr class="grp"><td colspan="3">Serviços</td></tr>
-        <tr><td>Guia privativo – 5 dias <span style="color:var(--mute);font-weight:300">(US$ 1.750,00)</span></td><td class="per"></td><td class="num">R$ 9.275,00</td></tr>
+        <tr class="grp"><td colspan="3">Aéreos, transfer e serviços</td></tr>
+        <tr><td>Aéreo nacional LATAM <span class="hn">CWB – GRU – CWB · 2 passageiros</span></td><td class="per">10/05 e 03/06</td><td class="num">R$ 1.811,02</td></tr>
+        <tr><td>Aéreo doméstico ANA <span class="hn">Osaka (ITM) – Okinawa (OKA) – Osaka · estimativa</span></td><td class="per">26/05 e 29/05</td><td class="num">R$ 1.801,79</td></tr>
+        <tr><td>Guias privativos <span class="hn">5 dias guiados (2 Tóquio, 2 Kyoto, 1 Osaka) · US$ 1.750,00</span></td><td class="per">16 a 25/05</td><td class="num">R$ 9.275,00</td></tr>
+        <tr class="open-row"><td>Transfer de chegada <span class="hn">Narita (NRT) → hotel em Tóquio</span></td><td class="per">15/05</td><td class="open">a confirmar</td></tr>
       </tbody>
       <tfoot>
-        <tr><td colspan="2">Total dos demais serviços<span class="tot-note">Não inclui a passagem aérea internacional. Hotel Hakone / Monte Fuji em aberto, a ser acrescido quando definido.</span></td><td class="num">R$ 59.358,75</td></tr>
+        <tr><td colspan="2">Total das despesas via LusaTravel<span class="tot-note">Não inclui a passagem aérea internacional. Transfer de chegada a ser acrescido quando confirmado.</span></td><td class="num">R$ 61.389,11</td></tr>
       </tfoot>
     </table>
 
-    <div class="box" style="margin-top:3mm">
-      <div class="box-k">Item em aberto</div>
-      <p><b>Hotel Hakone / Monte Fuji</b>, de 19/05 a 21/05/2027. O valor será informado assim que a hospedagem for definida e passará a compor o total dos demais serviços.</p>
-    </div>
-
-    <p class="obs">Valores em reais (BRL), conforme cotação atual de cada serviço, sujeitos a alteração até a confirmação. Guia privativo cotado em dólar (US$ 1.750,00) e convertido para R$ 9.275,00.</p>
+    <p class="obs">Valores em reais (BRL). Aéreo ANA pelo valor estimado (JPY 56.660 × 0,0318), a ajustar pelo extrato do cartão. Guias pelo valor total do serviço; o sinal de R$ 1.814,00 já pago é abatido na página 4.</p>
   </div>
 
   <footer class="ft">
@@ -455,7 +460,7 @@ td.pen{ color:#8a3a1a; }
     <div class="hd-r">
       <div class="hd-kick">Demonstrativo simplificado</div>
       <div class="hd-title">Resumo de Pagamento</div>
-      <div class="hd-meta">Nova despesa · Embarque Japão 2027<br>Emitido em 22/10/2026</div>
+      <div class="hd-meta">Nova despesa · Embarque Japão 2027<br>Emitido em 04/12/2026</div>
       <div class="hd-page">Página 4 de 4</div>
     </div>
   </header>
@@ -474,44 +479,47 @@ td.pen{ color:#8a3a1a; }
 
     <div class="kpis">
       <div class="kpi">
-        <div class="kpi-k">Nova despesa</div>
-        <div class="kpi-v">R$ 59.358,75</div>
-        <div class="kpi-s">Demais serviços da página 3. Hotel Hakone / Monte Fuji em aberto.</div>
+        <div class="kpi-k">Despesas via LusaTravel</div>
+        <div class="kpi-v">R$ 61.389,11</div>
+        <div class="kpi-s">Hospedagem, aéreos e guia (página 3). Transfer de chegada em aberto.</div>
       </div>
       <div class="kpi gold">
-        <div class="kpi-k">Créditos a descontar</div>
-        <div class="kpi-v">R$ 57.848,86</div>
-        <div class="kpi-s">Crédito da página 2 somado ao crédito do hotel em Las Leñas.</div>
+        <div class="kpi-k">Créditos e abatimentos</div>
+        <div class="kpi-v">R$ 59.662,86</div>
+        <div class="kpi-s">Crédito 2026, hotel em Las Leñas e sinal do guia já pago.</div>
       </div>
       <div class="kpi dark">
         <div class="kpi-k">Saldo a pagar</div>
-        <div class="kpi-v">R$ 1.509,89</div>
-        <div class="kpi-s">Diferença entre a nova despesa e os créditos disponíveis.</div>
+        <div class="kpi-v">R$ 1.726,25</div>
+        <div class="kpi-s">Diferença entre as despesas e os créditos e abatimentos.</div>
       </div>
     </div>
 
-    <h2>Créditos disponíveis</h2>
+    <h2>Créditos e abatimentos</h2>
     <table>
       <thead>
         <tr>
-          <th style="width:52%">Origem do crédito</th>
+          <th style="width:52%">Origem</th>
           <th class="num" style="width:24%">Valor pago</th>
           <th class="num" style="width:24%">Crédito</th>
         </tr>
       </thead>
       <tbody>
         <tr class="grp"><td colspan="3">Viagem 2026 · crédito atualizado (página 2)</td></tr>
-        <tr><td>Hospedagem (Naoshima, Hiroshima, Kyoto, Tóquio saída e Okinawa)</td><td class="num">—</td><td class="num cred">R$ 18.283,78</td></tr>
+        <tr><td>Hospedagem <span class="hn">Naoshima, Hiroshima, Kyoto, Tóquio (saída) e Okinawa</span></td><td class="num">—</td><td class="num cred">R$ 18.283,78</td></tr>
         <tr><td>Guia privativo – 5 dias</td><td class="num">—</td><td class="num cred">R$ 9.169,80</td></tr>
-        <tr class="sub"><td colspan="2">Subtotal · crédito da página 2</td><td class="num">R$ 27.453,58</td></tr>
+        <tr class="sub"><td colspan="2">Subtotal · crédito da viagem 2026</td><td class="num">R$ 27.453,58</td></tr>
 
         <tr class="grp"><td colspan="3">Hotel em Las Leñas · cancelamento</td></tr>
         <tr><td>Pagamento realizado para o hotel em Las Leñas</td><td class="num">R$ 37.994,10</td><td class="num"></td></tr>
         <tr><td>Penalidade de cancelamento <span style="color:var(--mute);font-weight:300">(20% sobre o valor pago)</span></td><td class="num pen">− R$ 7.598,82</td><td class="num"></td></tr>
         <tr class="sub"><td colspan="2">Subtotal · crédito final do hotel em Las Leñas</td><td class="num">R$ 30.395,28</td></tr>
+
+        <tr class="grp"><td colspan="3">Guias privativos · sinal já pago</td></tr>
+        <tr><td>Sinal de 20% do serviço de guia <span class="hn">Pago pelo cliente; abatido do valor total de R$ 9.275,00</span></td><td class="num">R$ 1.814,00</td><td class="num cred">R$ 1.814,00</td></tr>
       </tbody>
       <tfoot>
-        <tr><td colspan="2">Total de créditos disponíveis</td><td class="num">R$ 57.848,86</td></tr>
+        <tr><td colspan="2">Total de créditos e abatimentos</td><td class="num">R$ 59.662,86</td></tr>
       </tfoot>
     </table>
 
@@ -519,15 +527,16 @@ td.pen{ color:#8a3a1a; }
     <div class="final">
       <table>
         <tbody>
-          <tr><td class="sign"></td><td class="lbl">Nova despesa · demais serviços do embarque 2027<small>Aéreo interno, transfer, hospedagem e guia (página 3). Não inclui a passagem aérea internacional.</small></td><td class="num">R$ 59.358,75</td></tr>
+          <tr><td class="sign"></td><td class="lbl">Despesas via LusaTravel · embarque 2027<small>Hospedagem, aéreos LATAM e ANA e guias (página 3). Não inclui a passagem aérea internacional.</small></td><td class="num">R$ 61.389,11</td></tr>
           <tr><td class="sign">−</td><td class="lbl minus">Crédito da viagem 2026<small>Conforme página 2.</small></td><td class="num minus">R$ 27.453,58</td></tr>
           <tr><td class="sign">−</td><td class="lbl minus">Crédito do hotel em Las Leñas<small>R$ 37.994,10 pagos, menos 20% de penalidade de cancelamento.</small></td><td class="num minus">R$ 30.395,28</td></tr>
-          <tr class="result"><td class="sign">=</td><td class="lbl">Saldo a pagar pelo cliente<small>Hotel Hakone / Monte Fuji em aberto, a ser acrescido quando definido.</small></td><td class="num">R$ 1.509,89</td></tr>
+          <tr><td class="sign">−</td><td class="lbl minus">Sinal dos guias privativos já pago<small>20% do serviço.</small></td><td class="num minus">R$ 1.814,00</td></tr>
+          <tr class="result"><td class="sign">=</td><td class="lbl">Saldo a pagar pelo cliente<small>Transfer de chegada a ser acrescido quando confirmado.</small></td><td class="num">R$ 1.726,25</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="obs">Valores em reais (BRL). A passagem aérea internacional (R$ 81.856,42) foi paga com o cartão do cliente diretamente à companhia aérea e não integra este resumo. O valor do hotel de Hakone / Monte Fuji será somado ao saldo a pagar assim que definido.</p>
+    <p class="obs">Valores em reais (BRL). A passagem aérea internacional (R$ 86.082,82) foi paga com o cartão do cliente diretamente à companhia aérea e não integra este resumo. Custo total da viagem, somando a passagem e as despesas via LusaTravel: R$ 147.471,93.</p>
   </div>
 
   <footer class="ft">
