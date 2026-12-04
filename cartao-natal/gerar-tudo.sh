@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -f impressao/*.pdf impressao/*.png
-for t in claro escuro; do
+for t in escuro; do
   TEMA=$t python3 gerar.py
   TEMA=$t node render.js
 done
@@ -14,7 +14,7 @@ for f in *RGB*.pdf; do
      -sColorConversionStrategy=CMYK -dProcessColorModel=/DeviceCMYK \
      -sOutputFile="${f/RGB/CMYK}" "$f"
 done
-for t in claro escuro; do
+for t in escuro; do
   convert previa-frente-$t-600dpi.png previa-verso-$t-600dpi.png -bordercolor '#dddddd' -border 2 \
     -bordercolor white -border 40 +append -background white -gravity center -extent 2600x2050 previa-frente-e-verso-$t.png
 done

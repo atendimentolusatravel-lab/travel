@@ -7,7 +7,7 @@ const fs = require('fs');
 const DIR = __dirname;
 const OUT = path.join(DIR, 'impressao');
 fs.mkdirSync(OUT, { recursive: true });
-const tema = process.env.TEMA || 'claro';
+const tema = process.env.TEMA || 'escuro';
 const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'), 'utf8').trim() === 'real' ? '' : '-LOGO-PROVISORIA');
 
 (async () => {
