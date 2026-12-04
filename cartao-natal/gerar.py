@@ -29,7 +29,7 @@ PW, PH = W + 2 * B, H + 2 * B   # 56 x 86
 CX = PW / 2
 
 # ---------------- paleta (marca) ----------------
-OLIVA = "#424727"       # cor da logo
+OLIVA = "#414725"       # cor da logo (amostrada do arquivo original)
 OLIVA_ESC = "#1d200d"
 OLIVA_MED = "#2e3217"
 OURO = "#da8d00"
@@ -284,8 +284,8 @@ def logo_html(cor, altura_mm):
     for nome in ("logo.svg", "logo.png"):
         caminho = os.path.join(HERE, nome)
         if os.path.exists(caminho):
-            return (f'<div class="logo-real" style="height:{altura_mm}mm;background:{cor};'
-                    f'-webkit-mask:url({nome}) center/contain no-repeat;mask:url({nome}) center/contain no-repeat"></div>'), True
+            # arquivo original da marca, nas cores originais (fundo transparente)
+            return f'<img class="logo-real" src="{nome}" style="height:{altura_mm}mm" alt="Lusatravel">', True
     # versão provisória: símbolo redesenhado + nome em fonte similar
     h_s = altura_mm * 0.36
     larg = 26
@@ -311,7 +311,7 @@ MENSAGEM = (
 
 
 def verso_html():
-    logo, real = logo_html(OLIVA, 8.6)
+    logo, real = logo_html(OLIVA, 9.0)
     orn = (f'<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="3mm" viewBox="0 0 20 3">'
            f'<line x1="0" y1="1.5" x2="8.2" y2="1.5" stroke="{OURO}" stroke-width=".18"/>'
            f'<line x1="11.8" y1="1.5" x2="20" y2="1.5" stroke="{OURO}" stroke-width=".18"/>'
@@ -352,7 +352,7 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .barra {{ position:absolute; left:0; right:0; top:0; height:.7mm; background:{OURO}; }}
 .logo {{ position:absolute; top:62.6mm; left:0; right:0; display:flex; justify-content:center; }}
 .logo svg, .logo-real {{ display:block; }}
-.logo-real {{ width:24mm; }}
+.logo-real {{ width:auto; }}
 .contato {{ position:absolute; top:10.6mm; left:0; right:0; text-align:center; font-size:1.72mm;
            line-height:2.45mm; letter-spacing:.06mm; color:#e9e3cf; font-weight:400; }}
 /* guias (só na prova) */
