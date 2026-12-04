@@ -302,9 +302,9 @@ def logo_html(cor, altura_mm):
 
 # ---------------- VERSO ----------------
 MENSAGEM = (
-    "2026 foi um ano muito especial e marcante na história da Lusatravel "
-    "graças a vocês que confiaram no nosso trabalho e nos escolheram para "
-    "compartilhar momentos memoráveis, e por isso somos gratas."
+    "2026 foi um ano muito especial e marcante na história da Lusatravel, "
+    "e vocês fazem parte disso! Por terem confiado no nosso trabalho e nos "
+    "escolhido para compartilhar momentos memoráveis, somos gratas."
     "<br><br>"
     "Que 2027 traga novos destinos e muitas novas histórias para contar!"
 )
