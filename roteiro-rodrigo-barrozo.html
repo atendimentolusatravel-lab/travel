@@ -105,6 +105,7 @@ body{
 
 /* ─── TABELA DE VOUCHERS ─────────────────────────────────── */
 .vt-wrap{ margin-top:24px; overflow-x:auto; }
+.h3{ font-family:var(--hd); font-size:18px; font-weight:600; color:var(--ink); margin:34px 0 0; }
 .vt{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px; }
 .vt th{ font-family:var(--lbl); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); text-align:left; padding:8px 10px; border-bottom:2px solid var(--gold); white-space:nowrap; }
 .vt td{ padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--char); }
@@ -112,6 +113,10 @@ body{
 .vt td.c{ font-family:var(--lbl); font-variant-numeric:tabular-nums; letter-spacing:.04em; white-space:nowrap; }
 .vt tr.pend td{ background:var(--warn-bg); }
 .vt tr.miss td{ color:var(--mut); }
+.vt-air{ table-layout:fixed; width:100%; }
+.vt-air th,.vt-air td.c{ white-space:normal; }
+.vt-air td{ overflow-wrap:anywhere; }
+.vt-air .sm{ display:block; margin-top:6px; }
 .vt tr.miss td b{ color:var(--char); }
 .vt .sm{ display:block; font-size:11px; color:var(--mut); margin-top:2px; }
 
@@ -202,7 +207,8 @@ body{
   .sec{ padding-block:22px; }
   .tl{ grid-template-columns:repeat(3,1fr); gap:10px; }
   .tl-item,.fl,.fl-conn,.day,.note,.map{ break-inside:avoid; page-break-inside:avoid; }
-  .eyebrow,.h2,.lead,.map-title,.fl-head{ break-after:avoid; page-break-after:avoid; }
+  .eyebrow,.h2,.h3,.lead,.map-title,.fl-head{ break-after:avoid; page-break-after:avoid; }
+  .vt-air{ break-inside:avoid; }
   .maps{ display:block; }
   .maps > div{ break-inside:avoid; page-break-inside:avoid; }
   .maps > div + div{ margin-top:22px; }
@@ -235,7 +241,7 @@ body{
     <div class="hd-logo">LusaTravel</div>
     <h1 class="hd-name">Rodrigo Barrozo · Istambul e Japão</h1>
     <div class="hd-dest">10 de maio a 3 de junho de 2027</div>
-    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>2</b> adultos: Rodrigo Barrozo e Vivian Faical Zeni</span><span>Vouchers recebidos <b>9 de 9</b></span><span><b>8</b> destinos</span><span><b>6</b> voos: LATAM nacional + Turkish Airlines executiva</span><span>Saída e chegada em <b>Curitiba</b></span><span>Todas as hospedagens <b>pré-pagas</b></span></div>
+    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>2</b> adultos: Rodrigo Barrozo e Vivian Faical Zeni</span><span>Vouchers de hotel <b>9 de 9</b></span><span>Bilhetes Turkish <b>1 de 2</b> recebidos</span><span><b>8</b> destinos</span><span><b>6</b> voos: LATAM nacional + Turkish Airlines executiva</span><span>Saída e chegada em <b>Curitiba</b></span><span>Todas as hospedagens <b>pré-pagas</b></span></div>
     <div class="hd-rule"></div>
   </div>
 </header>
@@ -282,6 +288,18 @@ body{
       </tbody>
     </table>
     </div>
+    <h3 class="h3">Bilhetes aéreos</h3>
+    <div class="vt-wrap">
+    <table class="vt vt-air">
+      <colgroup><col style="width:22%"><col style="width:15%"><col style="width:23%"><col style="width:21%"><col style="width:19%"></colgroup>
+      <thead><tr><th>Passageiro · companhia</th><th>Trechos</th><th>Cabine · bagagem</th><th>Localizador · bilhete</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td><b>Vivian Faical Zeni</b><span class="sm">Turkish Airlines · reserva Sabre · tarifa KVBLR14 / KVBFR14</span></td><td class="c">TK 216 · TK 50<br>TK 8364 · TK 215</td><td>Executiva (Business Prime na ida, Business Fly na volta)<span class="sm">2 peças despachadas · assentos 2A, 2A, —, 2K</span></td><td class="c">CRUARM<span class="sm">bilhete 235-5232589849<br>conjugado 235-5232589850</span></td><td><span class="ok">Emitido</span><span class="sm">26 ago 2026</span></td></tr>
+        <tr class="miss"><td><b>Rodrigo Barrozo</b><span class="sm">Turkish Airlines</span></td><td class="c">TK 216 · TK 50<br>TK 8364 · TK 215</td><td>Executiva<span class="sm">2 peças despachadas</span></td><td class="c">R6CUSX<span class="sm">bilhete a receber</span></td><td><span class="nv">Sem bilhete</span><span class="sm">reserva separada da de Vivian</span></td></tr>
+        <tr><td><b>LATAM</b><span class="sm">trechos nacionais</span></td><td class="c">LA 3283 · LA 3284</td><td>Econômica, família Full<span class="sm">1 peça de 23 kg · assento 11D</span></td><td class="c">LA9572238HUVG<span class="sm">cia UWOZFT · bilhetes 957-2306082758 / 59</span></td><td><span class="ok">Emitido</span></td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
 </section>
 
@@ -292,7 +310,7 @@ body{
     <h2 class="h2">Seis voos, na ordem da viagem</h2>
     <div class="fl-head">
       <span>LATAM nacional · localizador <b>LA9572238HUVG</b> (cia <b>UWOZFT</b>) · econômica · <b>1 peça de 23 kg</b></span>
-      <span>Turkish Airlines internacional · localizador <b>R6CUSX</b> · executiva · <b>2 peças despachadas</b></span>
+      <span>Turkish Airlines internacional · executiva · <b>2 peças despachadas</b> · Vivian: localizador <b>CRUARM</b>, bilhete <b>235-5232589849</b> · Rodrigo: localizador <b>R6CUSX</b>, bilhete a receber</span>
       <span>Horários <b>sempre no fuso local</b></span>
     </div>
     <div class="flights">
@@ -303,34 +321,34 @@ body{
         <div class="fl-ap dst"><div class="fl-code">GRU</div><div class="fl-city">São Paulo · Guarulhos</div><div class="fl-when">Seg 10 mai 2027 · <b>12:50</b></div><div class="fl-term">Terminal 2</div></div>
         <div class="fl-foot"><span>Classe <b>G</b></span><span>Base tarifária <b>GJFX0N7</b></span><span>Cabine <b>Econômica</b> · família Full</span><span>Assento <b>11D</b></span><span>Bilhete <b>957-2306082758</b></span></div>
       </article>
-      <div class="fl-conn"><span class="k">Conexão</span><span>Guarulhos · <b>3h45</b> entre a chegada da LATAM e a saída da Turkish.</span><span>Bilhetes separados: retirar a bagagem no Terminal 2 e fazer novo check-in no <b>Terminal 3</b>.</span></div>
+      <div class="fl-conn"><span class="k">Conexão</span><span>Guarulhos · <b>3h35</b> entre a chegada da LATAM e a saída da Turkish.</span><span>Bilhetes separados: retirar a bagagem no Terminal 2 e fazer novo check-in no <b>Terminal 3</b>.</span></div>
 
       <article class="fl">
-        <div class="fl-ap"><div class="fl-code">GRU</div><div class="fl-city">São Paulo · Guarulhos</div><div class="fl-when">Seg 10 mai 2027 · <b>16:35</b></div><div class="fl-term">Terminal 3</div></div>
-        <div class="fl-mid"><div class="fl-no">TK 216</div><div class="fl-line"></div><div class="fl-dur">12h40 · direto</div><div class="fl-ac">Airbus A350-900</div></div>
+        <div class="fl-ap"><div class="fl-code">GRU</div><div class="fl-city">São Paulo · Guarulhos</div><div class="fl-when">Seg 10 mai 2027 · <b>16:25</b></div><div class="fl-term">Terminal 3</div></div>
+        <div class="fl-mid"><div class="fl-no">TK 216</div><div class="fl-line"></div><div class="fl-dur">12h50 · direto</div><div class="fl-ac">Airbus A350-900</div></div>
         <div class="fl-ap dst"><div class="fl-code">IST</div><div class="fl-city">Istambul</div><div class="fl-when">Ter 11 mai 2027 · <b>11:15</b><span class="fl-plus">+1</span></div><div class="fl-term">&nbsp;</div></div>
-        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBLR14</b></span><span>Cabine <b>Executiva</b></span></div>
+        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBLR14</b></span><span>Cabine <b>Executiva</b> · Business Prime</span><span>Assento Vivian <b>2A</b></span></div>
       </article>
 
       <article class="fl">
         <div class="fl-ap"><div class="fl-code">IST</div><div class="fl-city">Istambul</div><div class="fl-when">Sex 14 mai 2027 · <b>15:50</b></div><div class="fl-term">&nbsp;</div></div>
         <div class="fl-mid"><div class="fl-no">TK 50</div><div class="fl-line"></div><div class="fl-dur">11h05 · direto</div><div class="fl-ac">Boeing 787-9</div></div>
         <div class="fl-ap dst"><div class="fl-code">NRT</div><div class="fl-city">Tóquio · Narita</div><div class="fl-when">Sáb 15 mai 2027 · <b>08:55</b><span class="fl-plus">+1</span></div><div class="fl-term">Terminal 1</div></div>
-        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBLR14</b></span><span>Cabine <b>Executiva</b></span></div>
+        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBLR14</b></span><span>Cabine <b>Executiva</b> · Business Prime</span><span>Assento Vivian <b>2A</b></span></div>
       </article>
 
       <article class="fl">
         <div class="fl-ap"><div class="fl-code">HND</div><div class="fl-city">Tóquio · Haneda</div><div class="fl-when">Qua 2 jun 2027 · <b>08:25</b></div><div class="fl-term">&nbsp;</div></div>
         <div class="fl-mid"><div class="fl-no">TK 8364</div><div class="fl-line"></div><div class="fl-dur">13h10 · direto</div><div class="fl-ac">Boeing 787-8</div></div>
         <div class="fl-ap dst"><div class="fl-code">IST</div><div class="fl-city">Istambul</div><div class="fl-when">Qua 2 jun 2027 · <b>15:35</b></div><div class="fl-term">&nbsp;</div></div>
-        <div class="fl-foot"><span>Classe <b>J</b></span><span>Base tarifária <b>KVBFR14</b></span><span>Cabine <b>Executiva</b></span><span>Número de codeshare: conferir companhia operadora no bilhete</span></div>
+        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBFR14</b></span><span>Cabine <b>Executiva</b> · Business Fly</span><span>Voo da Turkish <b>operado pela ANA (NH)</b></span><span>Assento Vivian <b>não marcado</b></span></div>
       </article>
 
       <article class="fl">
         <div class="fl-ap"><div class="fl-code">IST</div><div class="fl-city">Istambul</div><div class="fl-when">Qua 2 jun 2027 · <b>20:25</b></div><div class="fl-term">&nbsp;</div></div>
         <div class="fl-mid"><div class="fl-no">TK 215</div><div class="fl-line"></div><div class="fl-dur">13h05 · direto</div><div class="fl-ac">Airbus A350-900</div></div>
         <div class="fl-ap dst"><div class="fl-code">GRU</div><div class="fl-city">São Paulo · Guarulhos</div><div class="fl-when">Qui 3 jun 2027 · <b>03:30</b><span class="fl-plus">+1</span></div><div class="fl-term">Terminal 3</div></div>
-        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBFR14</b></span><span>Cabine <b>Executiva</b></span><span>Conexão em Istambul de 4h50</span></div>
+        <div class="fl-foot"><span>Classe <b>K</b></span><span>Base tarifária <b>KVBFR14</b></span><span>Cabine <b>Executiva</b> · Business Fly</span><span>Assento Vivian <b>2K</b></span><span>Conexão em Istambul de 4h50</span></div>
       </article>
 
       <div class="fl-conn"><span class="k">Conexão</span><span>Guarulhos · <b>3h45</b> entre a chegada da Turkish e a saída da LATAM.</span><span>Imigração, retirada de bagagem no Terminal 3 e novo check-in no <b>Terminal 2</b>.</span></div>
@@ -352,7 +370,7 @@ body{
     <h2 class="h2">A viagem em sequência</h2>
     <p class="lead">Voos e trocas de cidade em ordem. As faixas escuras são dias de deslocamento.</p>
     <div class="days">
-      <div class="day travel"><div class="day-h">Seg 10 mai<span class="cty">Embarque</span></div><div class="day-t"><b>LA 3283</b> · Curitiba 11:35 → Guarulhos 12:50. Conexão de 3h45 com troca de terminal. <b>TK 216</b> · Guarulhos (Terminal 3) 16:35 → Istambul. Noite a bordo.</div></div>
+      <div class="day travel"><div class="day-h">Seg 10 mai<span class="cty">Embarque</span></div><div class="day-t"><b>LA 3283</b> · Curitiba 11:35 → Guarulhos 12:50. Conexão de 3h35 com troca de terminal. <b>TK 216</b> · Guarulhos (Terminal 3) 16:25 → Istambul. Noite a bordo.</div></div>
       <div class="day"><div class="day-h">Ter 11 mai<span class="cty">Istambul</span></div><div class="day-t">Chegada às 11:15. Check-in no <b>Soho House Istanbul</b>. Três noites na cidade.</div></div>
       <div class="day travel"><div class="day-h">Sex 14 mai<span class="cty">Istambul → Tóquio</span></div><div class="day-t">Check-out. <b>TK 50</b> · Istambul 15:50 → Tóquio Narita. Noite a bordo.</div></div>
       <div class="day"><div class="day-h">Sáb 15 mai<span class="cty">Tóquio</span></div><div class="day-t">Chegada em Narita às 08:55 (Terminal 1). Check-in no <b>Mitsui Garden Hotel Ginza Premier</b> a partir das 15:00; antes disso, só guarda de malas. Quatro noites.</div></div>
@@ -419,8 +437,10 @@ body{
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Camas twin</b> (separadas) no <b>Hyatt Regency Naha</b> e no <b>Uno Hotel</b>. Os demais hotéis têm cama king ou double. No MYSTAYS Fuji o tipo de cama não é garantido. Conferir se o casal aceita ou se vale pedir troca.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Taxas pagas no hotel</b>, fora do pré-pagamento: city tax em Kyoto e Osaka (JPY 100 a 10.000 por pessoa e noite), taxa de hospedagem em Hiroshima e em Tóquio, resort fee no Mitsui Garden, JPY 600 mais JPY 150 por pessoa e noite no Fuji. Todos pedem cartão ou depósito no check-in e cópia do passaporte, por exigência legal no Japão.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Check-in a partir das <b>15:00</b> em todos os hotéis, exceto Kyoto (14:00). Check-out às 11:00 no Fuji, Kyoto, Uno e Mercure Haneda, e às 12:00 nos demais. A chegada em Narita no dia 15 é às 08:55, então a manhã fica sem quarto; vale pedir early check-in ou deixar as malas no hotel.</div></div>
-      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Os vouchers estão em nome de <b>Rodrigo Barrozo e Vivian Zeni</b>; dois deles trazem "Vivian Faical Zeni" e um "Ms" em vez de "Mrs". Os hotéis japoneses registram pelo passaporte, então o nome completo deve bater. Falta confirmar os dois passageiros na reserva Turkish (R6CUSX).</div></div>
-      <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Valores.</b> Nenhum voucher informa a tarifa, só que a reserva é pré-paga pela operadora. Para incluir diárias e totais no roteiro, é preciso a fatura ou o extrato das reservas.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Os vouchers estão em nome de <b>Rodrigo Barrozo e Vivian Zeni</b>; dois deles trazem "Vivian Faical Zeni" e um "Ms" em vez de "Mrs". Os hotéis japoneses registram pelo passaporte, então o nome completo deve bater.</div></div>
+      <div class="note info"><div class="note-k">Aéreo</div><div class="note-t"><b>Turkish em duas reservas.</b> O bilhete de Vivian (CRUARM, 235-5232589849) está emitido em executiva nos quatro voos, com assentos 2A, 2A e 2K; no TK 8364, operado pela ANA, o assento ainda não foi marcado. Rodrigo está na reserva R6CUSX e o bilhete dele ainda não chegou. Em reservas separadas, check-in, assentos e qualquer alteração precisam ser feitos duas vezes; vale pedir à companhia para vincular as duas.</div></div>
+      <div class="note info"><div class="note-k">Horário</div><div class="note-t">O bilhete emitido mostra o <b>TK 216 saindo de Guarulhos às 16:25</b>, dez minutos antes do horário da reserva inicial (16:35). O roteiro foi ajustado; a conexão com a LATAM passa a 3h35. Conferir o horário no app da Turkish perto da viagem.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Valores.</b> Este roteiro não traz valores. Diárias, aéreo e totais estão no demonstrativo de despesas, atualizado com o bilhete Turkish de Vivian em 4 de dezembro de 2026.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Bilhetes separados</b> na LATAM e na Turkish. Em Guarulhos, nos dois sentidos, a bagagem precisa ser retirada e despachada de novo, com troca entre os Terminais 2 e 3. Um atraso em um bilhete não protege o outro.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Deslocamentos internos no Japão</b> não constam dos anexos: trem para o Fuji, ônibus Fuji → Mishima, voos Osaka → Naha e Naha → Okayama, Shinkansen e balsa para Naoshima. Precisam ser emitidos à parte.</div></div>
     </div>
