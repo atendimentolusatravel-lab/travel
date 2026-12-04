@@ -223,14 +223,9 @@ def frente_svg():
     el.append(f'<path d="M{CX},{f(AY-9.8)} L{f(CX+0.2)},{AY} L{CX},{f(AY+9.8)} L{f(CX-0.2)},{AY}Z" fill="#fff6df"/>')
     el.append(aviao_svg(CX, AY, 0.118))
 
-    # textos
-    el.append(f'<text x="{CX}" y="70.2" text-anchor="middle" font-family="Playfair Display" '
-              f'font-style="italic" font-weight="500" font-size="7.6" fill="url(#gTexto)">Feliz Natal</text>')
-    el.append(sparkle(CX - 19.4, 67.9, .7, OURO_CLARO))
-    el.append(sparkle(CX + 19.4, 67.9, .7, OURO_CLARO))
-    el.append(f'<text x="{CX}" y="75.2" text-anchor="middle" font-family="Poppins" font-weight="500" '
-              f'font-size="1.75" letter-spacing=".42" fill="{OURO_PALIDO}" opacity=".9">'
-              f'E ÓTIMAS VIAGENS EM 2027</text>')
+    # texto (cor chapada, sem brilho)
+    el.append(f'<text x="{CX}" y="70.5" text-anchor="middle" font-family="Poppins" font-weight="300" '
+              f'font-size="3.1" letter-spacing=".95" fill="#e3b866">FELIZ NATAL</text>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" '
             f'viewBox="0 0 {PW} {PH}">{defs}{"".join(el)}</svg>')
@@ -267,7 +262,7 @@ MENSAGEM = (
 
 
 def verso_html():
-    logo, real = logo_html(CREME, 7.4)
+    logo, real = logo_html(OLIVA, 8.6)
     orn = (f'<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="3mm" viewBox="0 0 20 3">'
            f'<line x1="0" y1="1.5" x2="8.2" y2="1.5" stroke="{OURO}" stroke-width=".18"/>'
            f'<line x1="11.8" y1="1.5" x2="20" y2="1.5" stroke="{OURO}" stroke-width=".18"/>'
@@ -278,11 +273,7 @@ def verso_html():
   <div class="para"><span>Para</span><i></i></div>
   <div class="msg">{MENSAGEM}</div>
   <div class="ass">Com carinho,<br><b>Equipe Lusatravel</b></div>
-  <div class="faixa">
-    <div class="barra"></div>
-    <div class="logo">{logo}</div>
-    <div class="contato">+55 41 99189-6076<br>atendimentolusatravel@gmail.com</div>
-  </div>
+  <div class="logo">{logo}</div>
 </div>""", real
 
 
@@ -295,7 +286,7 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .pag {{ width:{PW}mm; height:{PH}mm; position:relative; overflow:hidden; page-break-after:always; break-after:page; }}
 .pag:last-child {{ page-break-after:auto; break-after:auto; }}
 .pag > svg {{ display:block; }}
-.verso {{ position:absolute; inset:0; background:{CREME}; color:{TEXTO}; font-family:Poppins; }}
+.verso {{ position:absolute; inset:0; background:#ffffff; color:{TEXTO}; font-family:Poppins; }}
 .orn {{ position:absolute; top:8.6mm; left:0; right:0; display:flex; justify-content:center; }}
 .orn svg {{ display:block; }}
 .para {{ position:absolute; top:14.2mm; left:8mm; right:8mm; display:flex; align-items:flex-end; gap:1.4mm;
@@ -308,9 +299,9 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .ass b {{ font-weight:500; font-size:3.0mm; color:{OLIVA}; }}
 .faixa {{ position:absolute; left:0; right:0; top:63.2mm; bottom:0; background:{OLIVA}; }}
 .barra {{ position:absolute; left:0; right:0; top:0; height:.7mm; background:{OURO}; }}
-.logo {{ position:absolute; top:2.5mm; left:0; right:0; display:flex; justify-content:center; }}
+.logo {{ position:absolute; top:66mm; left:0; right:0; display:flex; justify-content:center; }}
 .logo svg, .logo-real {{ display:block; }}
-.logo-real {{ width:22mm; }}
+.logo-real {{ width:24mm; }}
 .contato {{ position:absolute; top:10.6mm; left:0; right:0; text-align:center; font-size:1.72mm;
            line-height:2.45mm; letter-spacing:.06mm; color:#e9e3cf; font-weight:400; }}
 /* guias (só na prova) */
