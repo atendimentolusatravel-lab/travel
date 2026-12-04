@@ -96,7 +96,7 @@ MOTORES = [(17, -2.5), (-17, -2.5), (31, 5.5), (-31, 5.5)]
 
 def aviao_svg(cx, cy, escala):
     g = [f'<g transform="translate({f(cx)},{f(cy)}) scale({escala})">']
-    g.append(f'<path d="{AVIAO}" fill="#f3ead6"/>')
+    g.append(f'<path d="{AVIAO}" fill="#f6eedc" stroke="#6b5420" stroke-width="1.3" stroke-linejoin="round"/>')
     for (mx, my) in MOTORES:
         g.append(f'<ellipse cx="{f(mx)}" cy="{f(my-0.5)}" rx="2.1" ry="4.6" fill="#ded2b6"/>')
     # janela da cabine
@@ -107,89 +107,179 @@ def aviao_svg(cx, cy, escala):
 
 
 # ---------------- FRENTE ----------------
+def folha(x, y, ang, L, w, cor):
+    """folha/pétala em forma de lente, base em (x,y), apontando para 'ang' (graus, 0 = para baixo)."""
+    return (f'<path transform="translate({f(x)},{f(y)}) rotate({f(ang)})" '
+            f'd="M0,0 Q{f(w)},{f(L*0.5)} 0,{f(L)} Q{f(-w)},{f(L*0.5)} 0,0Z" fill="{cor}"/>')
+
+
+TEMAS = {
+    # fundo claro (marfim)
+    "claro": dict(
+        fundo=("#fbf7ee", "#f3ecdc", "#e9dfc9"),
+        verdes=["#26301a", "#313d1f", "#3c4a25", "#4a5a2b", "#5b6b34", "#6f7f42", "#859454", "#9aa767"],
+        pontas=["#7f8f4c", "#98a564", "#b0b878", "#c4c58a"],
+        confete=("#c9a24e", "#b8892f", "#8c2a35"),
+        titulo="#424727", tronco="#5a4630",
+    ),
+    # fundo escuro (oliva profundo)
+    "escuro": dict(
+        fundo=("#323718", "#262a12", "#11130a"),
+        verdes=["#1f2812", "#2a3518", "#36441f", "#435427", "#526532", "#64783d", "#7a8e4c", "#90a35d"],
+        pontas=["#8ea35a", "#a6b76d", "#bccb84", "#d2d99b"],
+        confete=("#e3b866", "#c9a24e", "#f1e3c2"),
+        titulo="#e3b866", tronco="#3b2e1d",
+    ),
+}
+TEMA = os.environ.get("TEMA", "claro")  # claro ou escuro
+
+
 def frente_svg():
-    rnd = random.Random(2026)
+    T = TEMAS[TEMA]
+    rnd = random.Random(1225)
     el = []
+    f0, f1, f2 = T["fundo"]
     defs = f"""
 <defs>
-  <radialGradient id="gFundo" gradientUnits="userSpaceOnUse" cx="{CX}" cy="40" r="62">
-    <stop offset="0" stop-color="#363b1b"/>
-    <stop offset=".52" stop-color="#2f3318"/>
-    <stop offset="1" stop-color="#0f1108"/>
+  <radialGradient id="gFundo" gradientUnits="userSpaceOnUse" cx="{CX}" cy="40" r="60">
+    <stop offset="0" stop-color="{f0}"/><stop offset=".55" stop-color="{f1}"/><stop offset="1" stop-color="{f2}"/>
   </radialGradient>
-  <radialGradient id="gBrilho" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#fff6dc"/>
-    <stop offset=".12" stop-color="#f6d68f"/>
-    <stop offset=".32" stop-color="#a3903f"/>
-    <stop offset=".6" stop-color="#4f4f24"/>
-    <stop offset="1" stop-color="#323619"/>
+  <radialGradient id="gOuro" cx="35%" cy="32%" r="70%">
+    <stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#e6bd62"/>
+    <stop offset=".8" stop-color="#b8852a"/><stop offset="1" stop-color="#8f6518"/>
   </radialGradient>
-  <radialGradient id="gChao" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#7d7232"/>
-    <stop offset="1" stop-color="#313518"/>
+  <radialGradient id="gVinho" cx="35%" cy="32%" r="70%">
+    <stop offset="0" stop-color="#d8707a"/><stop offset=".35" stop-color="#9c2c3a"/>
+    <stop offset=".85" stop-color="#6b1824"/><stop offset="1" stop-color="#52111b"/>
   </radialGradient>
-  <linearGradient id="gAviao" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#e9dfc8"/>
-    <stop offset=".5" stop-color="#fffaf0"/>
-    <stop offset="1" stop-color="#e9dfc8"/>
-  </linearGradient>
-  <linearGradient id="gTexto" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{OURO_PALIDO}"/>
-    <stop offset=".55" stop-color="{OURO_CLARO}"/>
-    <stop offset="1" stop-color="{OURO}"/>
-  </linearGradient>
+  <radialGradient id="gCreme" cx="35%" cy="32%" r="70%">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#f3ead6"/>
+    <stop offset="1" stop-color="#c9bc9c"/>
+  </radialGradient>
 </defs>"""
     el.append(f'<rect x="0" y="0" width="{PW}" height="{PH}" fill="url(#gFundo)"/>')
 
-    # céu: poucas estrelas, discretas
-    for _ in range(75):
+    # confete dourado bem leve ao redor
+    for _ in range(90):
         x, y = rnd.uniform(0, PW), rnd.uniform(0, PH)
-        if abs(x - CX) < 17 and 15 < y < 60:
+        if abs(x - CX) < 19 and 14 < y < 64:
             continue
-        r = rnd.choice([0.06, 0.08, 0.1, 0.13])
-        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#efe3c4" opacity="{f(rnd.uniform(.2,.6))}"/>')
+        cor = rnd.choice(T["confete"])
+        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(.08,.22))}" fill="{cor}" '
+                  f'opacity="{f(rnd.uniform(.35,.8))}"/>')
 
-    # árvore = rota de voo em zigue-zague (linha tracejada fina)
-    BASE_Y, TOPO_Y, LARG, NIV = 57.5, 26.0, 15.0, 8
-    vert = [(CX + LARG, BASE_Y)]
-    for i in range(NIV + 1):
-        y = BASE_Y - i * (BASE_Y - TOPO_Y) / NIV
-        w = LARG * (1 - i / NIV)
-        x = CX + (-w if i % 2 == 0 else w)
-        vert.append((x, y))
-    d = f"M{f(vert[0][0])},{f(vert[0][1])}"
-    for (x0, y0), (x1, y1) in zip(vert, vert[1:]):
-        mx, my = (x0 + x1) / 2, (y0 + y1) / 2 - 1.1 * abs(x1 - x0) / (2 * LARG) - 0.25
-        d += f" Q{f(mx)},{f(my)} {f(x1)},{f(y1)}"
-    el.append(f'<path d="{d}" fill="none" stroke="#d9b36a" stroke-width=".2" '
-              f'stroke-dasharray=".55 .5" stroke-linecap="round"/>')
-    # base / tronco
-    el.append(f'<line x1="{f(CX-5)}" y1="{f(BASE_Y+3.2)}" x2="{f(CX+5)}" y2="{f(BASE_Y+3.2)}" '
-              f'stroke="#d9b36a" stroke-width=".15"/>')
-    el.append(f'<line x1="{CX}" y1="{f(BASE_Y+0.6)}" x2="{CX}" y2="{f(BASE_Y+3.2)}" '
-              f'stroke="#d9b36a" stroke-width=".2" stroke-dasharray=".55 .5"/>')
-    # destinos = enfeites
-    for i, (x, y) in enumerate(vert[:-1]):
-        if i % 2 == 1:
-            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".62" fill="#e3b866"/>')
+    # ---- árvore: camadas de folhas (pétalas da logo) ----
+    APEX, BASE_Y, MEIA = 19.5, 58.5, 17.5
+    tronco_w = 2.6
+    el.append(f'<rect x="{f(CX-tronco_w/2)}" y="{f(BASE_Y-2)}" width="{tronco_w}" height="4.2" rx=".3" fill="{T["tronco"]}"/>')
+
+    camadas = [  # (topo, base, meia-largura na base)
+        (APEX + 0.0, 27.5, 6.0),
+        (APEX + 3.5, 34.0, 9.0),
+        (APEX + 8.5, 40.5, 11.8),
+        (APEX + 13.5, 47.0, 14.5),
+        (APEX + 19.0, 53.5, 16.6),
+        (APEX + 25.0, BASE_Y, MEIA),
+    ]
+    verdes, pontas = T["verdes"], T["pontas"]
+    folhas_camadas = []
+    for (ct, cb, cw) in camadas:
+        fl = []
+        n = int(90 + cw * cw * 3.1)
+        for _ in range(n):
+            v = rnd.random() ** 0.75          # 0 topo -> 1 base (mais densidade embaixo)
+            y = ct + v * (cb - ct)
+            wy = cw * (y - ct) / (cb - ct) + 0.6
+            u = rnd.uniform(-1, 1)
+            x = CX + u * wy
+            prof = v * (0.55 + 0.45 * abs(u))   # 0 = miolo, 1 = ponta da camada
+            L = 0.85 + 1.3 * prof + rnd.uniform(0, .4)
+            L *= 0.75 + 0.35 * (cb - ct) / 8.0
+            ang = -u * (55 + 25 * v) + rnd.gauss(0, 12)
+            idx = min(len(verdes) - 1, max(0, int(prof * (len(verdes) - 1) + rnd.gauss(0, 1.0))))
+            cor = verdes[idx]
+            if prof > 0.82 and rnd.random() < 0.55:
+                cor = rnd.choice(pontas)
+            fl.append((prof, x, y, ang, L, L * rnd.uniform(.2, .28), cor))
+        fl.sort(key=lambda t: t[0])
+        folhas_camadas.append(fl)
+    # desenha de baixo para cima (camada de cima por último, fica na frente)
+    for fl in reversed(folhas_camadas):
+        for (_, x, y, ang, L, w, cor) in fl:
+            el.append(folha(x, y, ang, L, w, cor))
+
+    def dentro(x, y, m=1.2):
+        for (ct, cb, cw) in camadas:
+            if ct <= y <= cb:
+                wy = cw * (y - ct) / (cb - ct)
+                if abs(x - CX) <= wy - m:
+                    return True
+        return False
+
+    # ---- festão: rota de voo dourada enrolada na árvore ----
+    festoes = [(51.0, 15.0, 44.2), (42.6, 11.6, 36.4), (34.6, 8.2, 29.0)]
+    for i, (yb, w, ye) in enumerate(festoes):
+        if i % 2 == 0:
+            x0, x1, y0, y1 = CX - w, CX + w * 0.98, yb, ye
         else:
-            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".55" fill="#2f3318" stroke="#efe3c4" stroke-width=".18"/>')
-            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".18" fill="#efe3c4"/>')
+            x0, x1, y0, y1 = CX + w, CX - w * 0.98, yb, ye
+        cxp, cyp = CX, max(y0, y1) + 3.0
+        el.append(f'<path d="M{f(x0)},{f(y0)} Q{f(cxp)},{f(cyp)} {f(x1)},{f(y1)}" fill="none" '
+                  f'stroke="#e9c57a" stroke-width=".26" stroke-dasharray=".7 .45" stroke-linecap="round"/>')
+    # avião no fim da rota, subindo
+    ax, ay = CX + 9.6, 27.6
+    el.append(f'<g transform="translate({f(ax)},{f(ay)}) rotate(38)">{aviao_svg(0, 0, 0.052)}</g>')
 
-    # avião no topo (a "estrela" da árvore)
-    ESC = 0.064
-    AY = TOPO_Y - 0.6 - 53 * ESC
-    el.append(aviao_svg(CX, AY, ESC))
+    # ---- enfeites ----
+    bolas = []
+    tent = 0
+    while len(bolas) < 20 and tent < 4000:
+        tent += 1
+        y = rnd.uniform(24, BASE_Y - 1.5)
+        x = rnd.uniform(CX - MEIA, CX + MEIA)
+        if not dentro(x, y, 1.6):
+            continue
+        if any((x - bx) ** 2 + (y - by) ** 2 < 4.4 ** 2 for bx, by, _ in bolas):
+            continue
+        if abs(x - ax) < 3 and abs(y - ay) < 3:
+            continue
+        bolas.append((x, y, len(bolas)))
+    for x, y, i in bolas:
+        tipo = ["gOuro", "gVinho", "gOuro", "gCreme"][i % 4]
+        r = 0.75 + (y - 24) / 35 * 0.45
+        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="url(#{tipo})"/>')
+    # luzinhas
+    for _ in range(46):
+        for _t in range(60):
+            x, y = rnd.uniform(CX - MEIA, CX + MEIA), rnd.uniform(22, BASE_Y)
+            if dentro(x, y, 0.6):
+                break
+        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(.14,.24))}" fill="#ffe7a8"/>')
+    for (x, y, s_) in [(CX + 4.5, 31.5, .7), (CX - 9.5, 45.5, .8), (CX + 11.5, 50.5, .75), (CX - 3, 39.5, .6)]:
+        el.append(sparkle(x, y, s_, "#f6dc9a"))
 
-    # texto (cor chapada, sem brilho)
-    el.append(f'<text x="{CX}" y="70.6" text-anchor="middle" font-family="Pinyon Script" '
-              f'font-size="6.6" word-spacing=".6" fill="#e3b866">Feliz Natal</text>')
+    # ---- estrela da logo no topo ----
+    el.append(sparkle(CX, APEX - 1.9, 2.5, "url(#gOuro)", 1, 0.2))
+
+    # ---- presentes ----
+    def presente(x, y, w, h, cor, fita):
+        g = f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}" fill="{cor}"/>'
+        g += f'<rect x="{f(x+w/2-.22)}" y="{f(y)}" width=".44" height="{f(h)}" fill="{fita}"/>'
+        g += f'<rect x="{f(x)}" y="{f(y+h*0.38)}" width="{f(w)}" height=".4" fill="{fita}"/>'
+        g += folha(x + w / 2, y + 0.05, 140, 1.1, .45, fita) + folha(x + w / 2, y + 0.05, -140, 1.1, .45, fita)
+        return g
+    el.append(presente(CX - 9.6, BASE_Y + 0.6, 4.4, 3.3, "#7a1f2b", "#e3b866"))
+    el.append(presente(CX + 4.4, BASE_Y + 1.2, 4.0, 2.7, "#c9a24e", "#7a1f2b"))
+    el.append(presente(CX - 4.6, BASE_Y + 1.9, 2.8, 2.0, "#424727", "#e3b866"))
+
+    # ---- título ----
+    el.append(f'<text x="{CX}" y="73.2" text-anchor="middle" font-family="Pinyon Script" '
+              f'font-size="6.4" word-spacing=".6" fill="{T["titulo"]}">Feliz Natal</text>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" '
             f'viewBox="0 0 {PW} {PH}">{defs}{"".join(el)}</svg>')
 
 
-# ---------------- logo ----------------
 def logo_html(cor, altura_mm):
     for nome in ("logo.svg", "logo.png"):
         caminho = os.path.join(HERE, nome)

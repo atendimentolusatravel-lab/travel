@@ -7,7 +7,8 @@ const fs = require('fs');
 const DIR = __dirname;
 const OUT = path.join(DIR, 'impressao');
 fs.mkdirSync(OUT, { recursive: true });
-const sufixo = fs.readFileSync(path.join(DIR, '.logo-status'), 'utf8').trim() === 'real' ? '' : '-LOGO-PROVISORIA';
+const tema = process.env.TEMA || 'claro';
+const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'), 'utf8').trim() === 'real' ? '' : '-LOGO-PROVISORIA');
 
 (async () => {
   const b = await chromium.launch();
@@ -37,14 +38,14 @@ const sufixo = fs.readFileSync(path.join(DIR, '.logo-status'), 'utf8').trim() ==
     const bb = await qp[i].boundingBox();
     const mm = 96 / 25.4;
     await q.screenshot({
-      path: path.join(OUT, `previa-${nomes[i]}-600dpi.png`),
+      path: path.join(OUT, `previa-${nomes[i]}-${tema}-600dpi.png`),
       clip: { x: bb.x + 3 * mm, y: bb.y + 3 * mm, width: 50 * mm, height: 80 * mm },
     });
   }
   // prova com guias (rosa = corte, azul tracejado = margem de segurança)
   await q.evaluate(() => document.body.classList.add('guias'));
   for (let i = 0; i < 2; i++) {
-    await qp[i].screenshot({ path: path.join(OUT, `prova-guias-${nomes[i]}.png`) });
+    await qp[i].screenshot({ path: path.join(OUT, `prova-guias-${nomes[i]}-${tema}.png`) });
   }
   await b.close();
 })();
