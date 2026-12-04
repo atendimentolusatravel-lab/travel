@@ -15,7 +15,7 @@ for f in *RGB*.pdf; do
      -sOutputFile="${f/RGB/CMYK}" "$f"
 done
 for t in escuro; do
-  convert previa-frente-$t-600dpi.png previa-verso-$t-600dpi.png -bordercolor '#dddddd' -border 2 \
-    -bordercolor white -border 40 +append -background white -gravity center -extent 2600x2050 previa-frente-e-verso-$t.png
+  convert previa-frente-$t-600dpi.png previa-verso-$t-600dpi.png +repage -bordercolor '#dddddd' -border 2 \
+    -bordercolor white -border 40 -background white +append +repage previa-frente-e-verso-$t.png
 done
 ls -1

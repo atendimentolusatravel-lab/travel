@@ -30,7 +30,7 @@ const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'
   await p.goto('file://' + path.join(DIR, 'cartao.html'));
   await p.evaluate(() => document.fonts.ready);
   const pags = await p.$$('.pag');
-  const ctx2 = await b.newContext({ deviceScaleFactor: MM / (96 / 25.4) });
+  const ctx2 = await b.newContext({ deviceScaleFactor: MM / (96 / 25.4), viewport: { width: 800, height: 2000 } });
   const q = await ctx2.newPage();
   await q.goto('file://' + path.join(DIR, 'cartao.html'));
   await q.evaluate(() => document.fonts.ready);
