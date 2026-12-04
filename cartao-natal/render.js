@@ -7,6 +7,8 @@ const fs = require('fs');
 const DIR = __dirname;
 const OUT = path.join(DIR, 'impressao');
 fs.mkdirSync(OUT, { recursive: true });
+const M = JSON.parse(fs.readFileSync(path.join(DIR, '.medidas.json'), 'utf8'));
+const FMT = `${M.W}x${M.H}`;
 const tema = process.env.TEMA || 'escuro';
 const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'), 'utf8').trim() === 'real' ? '' : '-LOGO-PROVISORIA');
 
@@ -19,8 +21,8 @@ const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'
     await p.evaluate(() => document.fonts.ready);
     await p.pdf({ path: path.join(OUT, nome), width: w + 'mm', height: h + 'mm', printBackground: true, pageRanges: '' });
   }
-  await pdf('cartao.html', 56, 86, `cartao-natal-50x80-sangria3mm-RGB${sufixo}.pdf`);
-  await pdf('cartao-marcas.html', 76, 106, `cartao-natal-50x80-marcas-de-corte-RGB${sufixo}.pdf`);
+  await pdf('cartao.html', M.PW, M.PH, `cartao-natal-${FMT}-sangria3mm-RGB${sufixo}.pdf`);
+  await pdf('cartao-marcas.html', M.PW + 20, M.PH + 20, `cartao-natal-${FMT}-marcas-de-corte-RGB${sufixo}.pdf`);
 
   // prévias PNG (frente e verso, já refilados) a 600 dpi
   const MM = 600 / 25.4; // px por mm
@@ -39,7 +41,7 @@ const sufixo = '-fundo-' + tema + (fs.readFileSync(path.join(DIR, '.logo-status'
     const mm = 96 / 25.4;
     await q.screenshot({
       path: path.join(OUT, `previa-${nomes[i]}-${tema}-600dpi.png`),
-      clip: { x: bb.x + 3 * mm, y: bb.y + 3 * mm, width: 50 * mm, height: 80 * mm },
+      clip: { x: bb.x + M.B * mm, y: bb.y + M.B * mm, width: M.W * mm, height: M.H * mm },
     });
   }
   // prova com guias (rosa = corte, azul tracejado = margem de segurança)

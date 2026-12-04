@@ -2,9 +2,12 @@
 """
 Cartão de Natal Lusatravel — gerador de arquivo para impressão.
 
-Formato final (refile): 50 x 80 mm (retrato)
-Sangria: 3 mm por lado  -> página do PDF: 56 x 86 mm
+Formato final (refile): 60 x 100 mm (retrato: 6 cm de largura x 10 cm de altura)
+Sangria: 3 mm por lado  -> página do PDF: 66 x 106 mm
 Margem de segurança: 4 mm para dentro do refile (nada importante fora dela)
+
+A arte é desenhada num "espaço de projeto" de 50 x 80 mm (+3 mm) e ampliada
+pelo fator K para o formato final; trocar W, H muda o tamanho sem redesenhar.
 
 Uso:  python3 cartao-natal/gerar.py
 Saídas em cartao-natal/:
@@ -23,10 +26,15 @@ import random
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- medidas (mm) ----------------
-W, H = 50, 80          # refile
+W, H = 60, 100         # refile final (mm)
 B = 3                  # sangria
-PW, PH = W + 2 * B, H + 2 * B   # 56 x 86
-CX = PW / 2
+PW, PH = W + 2 * B, H + 2 * B   # 66 x 106
+# espaço de projeto (onde a arte foi composta) e fator de ampliação
+DW, DH = 50, 80
+DPW, DPH = DW + 2 * B, DH + 2 * B   # 56 x 86
+K = min(W / DW, H / DH)             # 1.2
+CX = DPW / 2
+CY = DPH / 2
 
 # ---------------- paleta (marca) ----------------
 OLIVA = "#414725"       # cor da logo (amostrada do arquivo original)
@@ -134,6 +142,11 @@ TEMAS = {
 TEMA = os.environ.get("TEMA", "escuro")  # claro ou escuro
 
 
+# janela visível da frente, em unidades de projeto (centrada na arte)
+VW, VH = PW / K, PH / K
+VX, VY = CX - VW / 2, CY - VH / 2
+
+
 def frente_svg():
     T = TEMAS[TEMA]
     rnd = random.Random(1225)
@@ -157,11 +170,11 @@ def frente_svg():
     <stop offset="1" stop-color="#c9bc9c"/>
   </radialGradient>
 </defs>"""
-    el.append(f'<rect x="0" y="0" width="{PW}" height="{PH}" fill="url(#gFundo)"/>')
+    el.append(f'<rect x="-10" y="-10" width="{DPW+20}" height="{DPH+20}" fill="url(#gFundo)"/>')
 
     # confete dourado bem leve ao redor
     for _ in range(90):
-        x, y = rnd.uniform(0, PW), rnd.uniform(0, PH)
+        x, y = rnd.uniform(VX, VX + VW), rnd.uniform(VY, VY + VH)
         if abs(x - CX) < 19 and 14 < y < 64:
             continue
         cor = rnd.choice(T["confete"])
@@ -277,7 +290,7 @@ def frente_svg():
               f'font-size="6.4" word-spacing=".6" fill="{T["titulo"]}">Feliz Natal</text>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" '
-            f'viewBox="0 0 {PW} {PH}">{defs}{"".join(el)}</svg>')
+            f'viewBox="{f(VX)} {f(VY)} {f(VW)} {f(VH)}">{defs}{"".join(el)}</svg>')
 
 
 def logo_html(cor, altura_mm):
@@ -317,13 +330,13 @@ def verso_html():
            f'<line x1="11.8" y1="1.5" x2="20" y2="1.5" stroke="{OURO}" stroke-width=".18"/>'
            f'{sparkle(10, 1.5, 1.25, OURO)}</svg>')
     return f"""
-<div class="verso">
+<div class="verso"><div class="vin">
   <div class="orn">{orn}</div>
   <div class="saud">Queridos clientes,</div>
   <div class="msg">{MENSAGEM}</div>
   <div class="ass">Com carinho,</div>
   <div class="logo">{logo}</div>
-</div>""", real
+</div></div>""", real
 
 
 CSS = f"""
@@ -336,6 +349,8 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .pag:last-child {{ page-break-after:auto; break-after:auto; }}
 .pag > svg {{ display:block; }}
 .verso {{ position:absolute; inset:0; background:#ffffff; color:{TEXTO}; font-family:Poppins; }}
+.vin {{ position:absolute; width:{DPW}mm; height:{DPH}mm; left:{(PW-DPW)/2}mm; top:{(PH-DPH)/2}mm;
+        transform:scale({K}); transform-origin:50% 50%; }}
 .orn {{ position:absolute; top:8.6mm; left:0; right:0; display:flex; justify-content:center; }}
 .orn svg {{ display:block; }}
 .para {{ position:absolute; top:14.2mm; left:8mm; right:8mm; display:flex; align-items:flex-end; gap:1.4mm;
@@ -395,6 +410,8 @@ def main():
         fh.write(f'{base}<style>{CSS}@page{{size:{PW+20}mm {PH+20}mm}}</style></head><body>'
                  f'<div class="mc">{mc}<div class="pag">{frente}</div></div>'
                  f'<div class="mc">{mc}<div class="pag">{verso}</div></div></body></html>')
+    with open(os.path.join(HERE, ".medidas.json"), "w") as fh:
+        fh.write(f'{{"W":{W},"H":{H},"B":{B},"PW":{PW},"PH":{PH}}}')
     with open(os.path.join(HERE, ".logo-status"), "w") as fh:
         fh.write("real" if real else "provisoria")
     print("logo:", "arquivo real" if real else "PROVISÓRIA (redesenho)")
