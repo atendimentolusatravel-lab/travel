@@ -117,6 +117,13 @@ body{
 .vt-air th,.vt-air td.c{ white-space:normal; }
 .vt-air td{ overflow-wrap:anywhere; }
 .vt-air .sm{ display:block; margin-top:6px; }
+.vt-todo{ table-layout:fixed; width:100%; }
+.vt-todo th,.vt-todo td{ white-space:normal; }
+.vt-todo td{ overflow-wrap:anywhere; font-size:12px; }
+.vt-todo td:last-child{ padding-left:4px; padding-right:4px; overflow:visible; }
+.vt-todo tr.grp td{ font-family:var(--lbl); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); background:var(--surf2); padding-top:12px; }
+.todo{ display:inline-flex; align-items:center; gap:6px; font-family:var(--lbl); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--warn); background:var(--warn-bg); border:1px solid var(--warn); padding:3px 7px; white-space:nowrap; font-size:9px; letter-spacing:.1em; }
+.todo::before{ content:''; width:7px; height:7px; background:var(--warn); border-radius:50%; }
 .vt tr.miss td b{ color:var(--char); }
 .vt .sm{ display:block; font-size:11px; color:var(--mut); margin-top:2px; }
 
@@ -208,7 +215,8 @@ body{
   .tl{ grid-template-columns:repeat(3,1fr); gap:10px; }
   .tl-item,.fl,.fl-conn,.day,.note,.map{ break-inside:avoid; page-break-inside:avoid; }
   .eyebrow,.h2,.h3,.lead,.map-title,.fl-head{ break-after:avoid; page-break-after:avoid; }
-  .vt-air,.fl-head{ break-inside:avoid; }
+  .vt-air,.fl-head,.vt-todo tr{ break-inside:avoid; }
+  .vt-todo tr.grp{ break-after:avoid; page-break-after:avoid; }
   .maps{ display:block; }
   .maps > div{ break-inside:avoid; page-break-inside:avoid; }
   .maps > div + div{ margin-top:22px; }
@@ -241,7 +249,7 @@ body{
     <div class="hd-logo">LusaTravel</div>
     <h1 class="hd-name">Rodrigo Barrozo · Istambul e Japão</h1>
     <div class="hd-dest">10 de maio a 3 de junho de 2027</div>
-    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>2</b> adultos: Rodrigo Barrozo e Vivian Faical Zeni</span><span>Vouchers de hotel <b>9 de 9</b></span><span>Bilhetes aéreos <b>LATAM, Turkish e ANA</b> emitidos</span><span><b>8</b> destinos</span><span><b>8</b> voos: LATAM nacional, Turkish executiva e ANA doméstica no Japão</span><span>Saída e chegada em <b>Curitiba</b></span><span>Todas as hospedagens <b>pré-pagas</b></span></div>
+    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>2</b> adultos: Rodrigo Barrozo e Vivian Faical Zeni</span><span>Vouchers de hotel <b>9 de 9</b></span><span>Bilhetes aéreos <b>LATAM, Turkish e ANA</b> emitidos</span><span><b>8</b> destinos</span><span><b>8</b> voos: LATAM nacional, Turkish executiva e ANA doméstica no Japão</span><span>Saída e chegada em <b>Curitiba</b></span><span>Todas as hospedagens <b>pré-pagas</b></span><span><b>26</b> pendências listadas</span></div>
     <div class="hd-rule"></div>
   </div>
 </header>
@@ -444,7 +452,49 @@ body{
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow">Pendências</div>
-    <h2 class="h2">Pendências e observações</h2>
+    <h2 class="h2">O que ainda falta</h2>
+    <p class="lead"><b>26 itens em aberto</b>, agrupados por tema: assentos, transfers, deslocamentos internos, guias, hotéis e documentação. Nada aqui tem valor; os valores ficam no demonstrativo de despesas.</p>
+    <div class="vt-wrap">
+    <table class="vt vt-todo">
+      <colgroup><col style="width:19%"><col style="width:35%"><col style="width:30%"><col style="width:16%"></colgroup>
+      <thead><tr><th>Item</th><th>Situação</th><th>O que fazer</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">Assentos</td></tr>
+        <tr class="pend"><td><b>Turkish: assentos não vizinhos</b></td><td>TK 216 (Rodrigo 2D · Vivian 2A), TK 50 (3A · 2A) e TK 215 (2G · 2K). Na executiva do A350 e do 787 o par lado a lado é D e G, no centro.</td><td>Remarcar nas duas reservas (R6CUSX e RGMAR2) pelo site ou central da Turkish e pedir que as reservas sejam vinculadas.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>TK 8364 (operado pela ANA): sem assento</b></td><td>Nenhum dos dois tem assento marcado no voo Haneda → Istambul de 2 de junho.</td><td>Marcar na Turkish; se o sistema não permitir por ser voo operado pela ANA, marcar no check-in da ANA 24h antes.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>LATAM: Vivian sem assento</b></td><td>Rodrigo está no 11D em LA 3283 e LA 3284; Vivian sem marcação nos dois voos.</td><td>Marcar no site da LATAM pela reserva UWOZFT, ao lado do 11D.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="grp"><td colspan="4">Transfers</td></tr>
+        <tr class="pend"><td><b>Istambul · chegada 11 mai</b></td><td>TK 216 chega às 11:15. Transfer aeroporto → Soho House Istanbul não emitido. O hotel oferece carro privativo, cobrado por veículo.</td><td>Decidir entre o transfer do hotel e fornecedor próprio e emitir.</td><td><span class="todo">Decidir</span></td></tr>
+        <tr class="pend"><td><b>Istambul · saída 14 mai</b></td><td>TK 50 sai às 15:50. Transfer Soho House → aeroporto não emitido.</td><td>Emitir junto com o de chegada.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>Tóquio · chegada 15 mai</b></td><td>TK 50 chega em Narita (Terminal 1) às 08:55. SUV privativo Narita → Mitsui Garden Ginza Premier ainda não confirmado; a cotação anterior era Haneda → The Blossom Hibiya.</td><td>Recotar e confirmar com o fornecedor para Narita e o novo hotel.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>Osaka · 26 mai</b></td><td>Courtyard Osaka Honmachi → aeroporto de Itami para o NH 765 das 11:50 (cerca de 30 min).</td><td>Definir táxi, transfer privativo ou ônibus limousine e deixar combinado.</td><td><span class="todo">Decidir</span></td></tr>
+        <tr class="pend"><td><b>Okinawa · 26 e 29 mai</b></td><td>Aeroporto de Naha → Hyatt Regency Naha na chegada (14:00) e volta ao aeroporto no dia 29 para o NH 762 das 11:20.</td><td>Táxi ou monotrilho Yui Rail até Makishi; definir e informar o casal.</td><td><span class="todo">Decidir</span></td></tr>
+        <tr class="pend"><td><b>Tóquio · saída 2 jun</b></td><td>Mercure Tokyo Haneda Airport fica junto ao aeroporto; TK 8364 sai às 08:25 do Terminal 3 (internacional).</td><td>Sem transfer a emitir; confirmar o acesso do hotel ao Terminal 3 e o horário de apresentação.</td><td><span class="todo">Conferir</span></td></tr>
+        <tr class="grp"><td colspan="4">Deslocamentos internos no Japão · nenhum emitido</td></tr>
+        <tr class="pend"><td><b>19 mai · Tóquio → Monte Fuji</b></td><td>Trem Fuji Excursion, Shinjuku → Fujisan, cerca de 2h. Assento reservado obrigatório; a venda abre um mês antes.</td><td>Reservar em 19 de abril de 2027, ou antes via JR East.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>21 mai · Monte Fuji → Kyoto</b></td><td>Ônibus Fujisan → Mishima (cerca de 1h40) e Shinkansen Mishima → Kyoto (cerca de 2h).</td><td>Emitir ônibus e Shinkansen com assento reservado.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>24 mai · Kyoto → Osaka</b></td><td>Trem de 15 a 30 minutos, sem reserva.</td><td>Bilhete na hora ou cartão IC; só orientar o casal.</td><td><span class="todo">Informar</span></td></tr>
+        <tr class="pend"><td><b>29 mai · Osaka → Uno (Naoshima)</b></td><td>Novo trecho: o NH 762 chega em Itami às 13:15, não em Okayama. Ônibus limousine Itami → Shin-Osaka, Shinkansen Shin-Osaka → Okayama e trem Okayama → Uno, cerca de 3h.</td><td>Emitir o Shinkansen com assento reservado e orientar o restante.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>30 mai · Naoshima</b></td><td>Balsa Uno ↔ Miyanoura, cerca de 20 minutos, sem reserva.</td><td>Enviar horários da balsa e dos museus.</td><td><span class="todo">Informar</span></td></tr>
+        <tr class="pend"><td><b>31 mai · Naoshima → Hiroshima</b></td><td>Trem Uno → Okayama e Shinkansen Okayama → Hiroshima, cerca de 1h30 no total.</td><td>Emitir o Shinkansen com assento reservado.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>1 jun · Hiroshima → Tóquio</b></td><td>Shinkansen Hiroshima → Shinagawa, cerca de 4h, e Keikyu até Haneda (15 min).</td><td>Emitir o Shinkansen com assento reservado. Avaliar JR Pass contra bilhetes avulsos para o conjunto de 21 de maio a 1 de junho.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="grp"><td colspan="4">Guias e serviços</td></tr>
+        <tr class="pend"><td><b>Guias privativos (Tammy)</b></td><td>Cinco dias guiados: 16 a 18 de maio em Tóquio, 22 e 23 de maio em Kyoto, 25 de maio em Osaka. Sinal pago; saldo em aberto.</td><td>Pagar o saldo no prazo combinado e confirmar horários e pontos de encontro em cada dia.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="grp"><td colspan="4">Hotéis</td></tr>
+        <tr class="pend"><td><b>Camas twin</b></td><td>Hyatt Regency Naha e Uno Hotel confirmados com camas separadas.</td><td>Perguntar ao casal; se preferirem cama de casal, pedir troca aos hotéis.</td><td><span class="todo">Decidir</span></td></tr>
+        <tr class="pend"><td><b>Nome nos vouchers</b></td><td>Dois vouchers trazem "Vivian Faical Zeni" e um traz "Ms" em vez de "Mrs". Hotéis japoneses registram pelo passaporte.</td><td>Confirmar com os hotéis que o nome completo do passaporte está no cadastro.</td><td><span class="todo">Conferir</span></td></tr>
+        <tr class="pend"><td><b>Early check-in em Tóquio · 15 mai</b></td><td>Chegada em Narita às 08:55; check-in no Mitsui Garden a partir das 15:00.</td><td>Pedir early check-in ou, no mínimo, guarda de malas e orientar a manhã.</td><td><span class="todo">Pendente</span></td></tr>
+        <tr class="pend"><td><b>Nota de crédito The Blossom Hibiya</b></td><td>A realocação para o Mitsui Garden gerou nota de crédito parcial; o valor não consta do voucher.</td><td>Confirmar o valor com a operadora e avisar o cliente da troca.</td><td><span class="todo">Conferir</span></td></tr>
+        <tr class="pend"><td><b>Soho House Istanbul</b></td><td>Clube privado: hóspedes não sócios não entram no prédio do clube; café da manhã incluído é um menu fixo.</td><td>Informar o casal antes da viagem.</td><td><span class="todo">Informar</span></td></tr>
+        <tr class="pend"><td><b>Taxas pagas no hotel</b></td><td>City tax em Kyoto e Osaka, taxa de hospedagem em Hiroshima e Tóquio, resort fee no Mitsui Garden, taxa de onsen no Fuji. Cartão ou depósito no check-in.</td><td>Informar o casal e incluir no guia de viagem.</td><td><span class="todo">Informar</span></td></tr>
+        <tr class="grp"><td colspan="4">Conferências e documentação</td></tr>
+        <tr class="pend"><td><b>Horários dos voos</b></td><td>Os bilhetes já mudaram em relação à reserva inicial (TK 216, LA 3283 e LA 3284).</td><td>Reconferir todos os voos nos apps da LATAM, Turkish e ANA 72h antes de cada trecho.</td><td><span class="todo">Conferir</span></td></tr>
+        <tr class="pend"><td><b>Aéreo ANA · valor em reais</b></td><td>Compra feita em iene no cartão; o valor em reais só aparece no extrato.</td><td>Lançar o valor do extrato no demonstrativo de despesas.</td><td><span class="todo">Conferir</span></td></tr>
+        <tr class="pend"><td><b>Documentação e seguro</b></td><td>Passaporte com validade mínima de 6 meses, cadastro no Visit Japan Web e seguro viagem não constam dos anexos. Brasileiros não precisam de visto para turismo na Turquia nem no Japão.</td><td>Conferir passaportes, cotar o seguro e orientar o preenchimento do Visit Japan Web.</td><td><span class="todo">Pendente</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 class="h3">Observações</h3>
     <div class="notes">
       <div class="note info"><div class="note-k">Resolvido</div><div class="note-t">Todas as <b>nove estadas</b> têm voucher emitido e pré-pago, em nome de Rodrigo Barrozo e Vivian Zeni. Não há mais hospedagem a confirmar.</div></div>
       <div class="note info"><div class="note-k">Troca de hotel</div><div class="note-t">Hakone saiu do roteiro. As noites de 19 a 21 de maio estão no <b>MYSTAYS Fuji Onsen Resort</b>, em Fujiyoshida, aos pés do Monte Fuji (voucher FADLYH, reservado em 2 de dezembro). O deslocamento muda: trem Fuji Excursion de Shinjuku na ida e ônibus até Mishima mais Shinkansen para Kyoto na volta. Cancelamento cobra 100% a partir de 18 de abril de 2027; JPY 600 de taxa e JPY 150 por pessoa e noite são pagos no hotel; não há check-in depois da meia-noite.</div></div>
