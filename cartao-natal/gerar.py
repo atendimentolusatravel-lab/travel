@@ -96,14 +96,12 @@ MOTORES = [(17, -2.5), (-17, -2.5), (31, 5.5), (-31, 5.5)]
 
 def aviao_svg(cx, cy, escala):
     g = [f'<g transform="translate({f(cx)},{f(cy)}) scale({escala})">']
-    g.append(f'<path d="{AVIAO}" fill="url(#gAviao)"/>')
+    g.append(f'<path d="{AVIAO}" fill="#f3ead6"/>')
     for (mx, my) in MOTORES:
-        g.append(f'<ellipse cx="{f(mx)}" cy="{f(my-0.5)}" rx="2.1" ry="4.6" fill="#e6dcc4"/>')
+        g.append(f'<ellipse cx="{f(mx)}" cy="{f(my-0.5)}" rx="2.1" ry="4.6" fill="#ded2b6"/>')
     # janela da cabine
     g.append('<path d="M-2.6,-41 Q0,-44 2.6,-41 L2.4,-39.4 Q0,-41.4 -2.4,-39.4Z" fill="#2e3217" opacity=".55"/>')
     # luzes de navegação (vermelha / verde) nas pontas das asas
-    g.append('<circle cx="-48" cy="17.5" r="2.4" fill="#ff5a4a"/>')
-    g.append('<circle cx="48" cy="17.5" r="2.4" fill="#5dff9a"/>')
     g.append("</g>")
     return "".join(g)
 
@@ -143,89 +141,49 @@ def frente_svg():
 </defs>"""
     el.append(f'<rect x="0" y="0" width="{PW}" height="{PH}" fill="url(#gFundo)"/>')
 
-    # céu estrelado
-    for _ in range(170):
-        x, y = rnd.uniform(0, PW), rnd.uniform(0, PH * 0.92)
-        r = rnd.choice([0.06, 0.08, 0.1, 0.12, 0.16, 0.2])
-        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#fff7e2" opacity="{f(rnd.uniform(.25,.85))}"/>')
-
-    # árvore = rastro do avião em espiral
-    TOPO, BASE, R, VOLTAS = 23.0, 58.5, 15.2, 4.3
-    el.append(f'<ellipse cx="{CX}" cy="{BASE+1.2}" rx="19" ry="2.6" fill="url(#gChao)"/>')
-
-    N = 900
-    pts = []
-    for i in range(N + 1):
-        t = i / N
-        ph = 2 * math.pi * VOLTAS * t + math.pi * 0.5
-        r = R * (0.03 + 0.97 * t ** 1.02)
-        x = CX + r * math.sin(ph)
-        z = math.cos(ph)
-        y = TOPO + t * (BASE - TOPO) + r * 0.17 * z
-        pts.append((x, y, z, t))
-
-    def trechos(frente):
-        seg, cur = [], []
-        for p in pts:
-            if (p[2] > 0) == frente:
-                cur.append(p)
-            elif cur:
-                seg.append(cur)
-                cur = []
-        if cur:
-            seg.append(cur)
-        return seg
-
-    def poly(seg):
-        return "M" + " L".join(f"{f(p[0])},{f(p[1])}" for p in seg)
-
-    # parte de trás (mais fina e apagada)
-    for s in trechos(False):
-        if len(s) < 2:
+    # céu: poucas estrelas, discretas
+    for _ in range(75):
+        x, y = rnd.uniform(0, PW), rnd.uniform(0, PH)
+        if abs(x - CX) < 17 and 15 < y < 60:
             continue
-        tm = s[len(s) // 2][3]
-        el.append(f'<path d="{poly(s)}" fill="none" stroke="{OURO}" stroke-width="{f(0.18+0.25*tm)}" '
-                  f'stroke-linecap="round" opacity=".38"/>')
-    # partículas (brilhos dentro do cone)
-    for _ in range(330):
-        p = pts[rnd.randrange(len(pts))]
-        jx, jy = rnd.gauss(0, 1.0 + 1.6 * p[3]), rnd.gauss(0, 0.7 + 0.9 * p[3])
-        x, y = p[0] + jx, p[1] + jy
-        if y < TOPO - 1 or y > BASE + 2.2:
-            continue
-        cor = rnd.choice([OURO_PALIDO, "#fffaf0", OURO_CLARO, OURO_CLARO, OURO])
-        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(.05,.2))}" fill="{cor}" '
-                  f'opacity="{f(rnd.uniform(.35,1))}"/>')
-    # parte da frente: brilho largo + miolo
-    for s in trechos(True):
-        if len(s) < 2:
-            continue
-        tm = s[len(s) // 2][3]
-        d = poly(s)
-        el.append(f'<path d="{d}" fill="none" stroke="{OURO_CLARO}" stroke-width="{f(0.9+1.6*tm)}" '
-                  f'stroke-linecap="round" opacity=".16"/>')
-        el.append(f'<path d="{d}" fill="none" stroke="{OURO_CLARO}" stroke-width="{f(0.45+0.75*tm)}" '
-                  f'stroke-linecap="round" opacity=".45"/>')
-        el.append(f'<path d="{d}" fill="none" stroke="#fff3d2" stroke-width="{f(0.16+0.3*tm)}" '
-                  f'stroke-linecap="round"/>')
-    # cintilações sobre a frente da espiral
-    frente_pts = [p for p in pts if p[2] > 0.55 and p[3] > 0.12]
-    for _ in range(11):
-        p = frente_pts[rnd.randrange(len(frente_pts))]
-        el.append(sparkle(p[0], p[1], rnd.uniform(.55, 1.15), "#fffaf0", 1))
-    for (x, y, s) in [(CX - 13.5, 47.5, .9), (CX + 14.2, 40.5, .7), (CX - 9, 32, .55), (CX + 16.5, 56.5, 1.0)]:
-        el.append(sparkle(x, y, s, OURO_PALIDO, .9))
+        r = rnd.choice([0.06, 0.08, 0.1, 0.13])
+        el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#efe3c4" opacity="{f(rnd.uniform(.2,.6))}"/>')
 
-    # estrela-guia + avião no topo
-    AY = 17.6
-    el.append(f'<circle cx="{CX}" cy="{AY}" r="7" fill="url(#gBrilho)"/>')
-    el.append(f'<path d="M{f(CX-8.5)},{AY} L{CX},{f(AY-0.16)} L{f(CX+8.5)},{AY} L{CX},{f(AY+0.16)}Z" fill="#fff6df"/>')
-    el.append(f'<path d="M{CX},{f(AY-6.6)} L{f(CX+0.16)},{AY} L{CX},{f(AY+6.6)} L{f(CX-0.16)},{AY}Z" fill="#fff6df"/>')
-    el.append(aviao_svg(CX, AY, 0.082))
+    # árvore = rota de voo em zigue-zague (linha tracejada fina)
+    BASE_Y, TOPO_Y, LARG, NIV = 57.5, 26.0, 15.0, 8
+    vert = [(CX + LARG, BASE_Y)]
+    for i in range(NIV + 1):
+        y = BASE_Y - i * (BASE_Y - TOPO_Y) / NIV
+        w = LARG * (1 - i / NIV)
+        x = CX + (-w if i % 2 == 0 else w)
+        vert.append((x, y))
+    d = f"M{f(vert[0][0])},{f(vert[0][1])}"
+    for (x0, y0), (x1, y1) in zip(vert, vert[1:]):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2 - 1.1 * abs(x1 - x0) / (2 * LARG) - 0.25
+        d += f" Q{f(mx)},{f(my)} {f(x1)},{f(y1)}"
+    el.append(f'<path d="{d}" fill="none" stroke="#d9b36a" stroke-width=".2" '
+              f'stroke-dasharray=".55 .5" stroke-linecap="round"/>')
+    # base / tronco
+    el.append(f'<line x1="{f(CX-5)}" y1="{f(BASE_Y+3.2)}" x2="{f(CX+5)}" y2="{f(BASE_Y+3.2)}" '
+              f'stroke="#d9b36a" stroke-width=".15"/>')
+    el.append(f'<line x1="{CX}" y1="{f(BASE_Y+0.6)}" x2="{CX}" y2="{f(BASE_Y+3.2)}" '
+              f'stroke="#d9b36a" stroke-width=".2" stroke-dasharray=".55 .5"/>')
+    # destinos = enfeites
+    for i, (x, y) in enumerate(vert[:-1]):
+        if i % 2 == 1:
+            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".62" fill="#e3b866"/>')
+        else:
+            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".55" fill="#2f3318" stroke="#efe3c4" stroke-width=".18"/>')
+            el.append(f'<circle cx="{f(x)}" cy="{f(y)}" r=".18" fill="#efe3c4"/>')
+
+    # avião no topo (a "estrela" da árvore)
+    ESC = 0.064
+    AY = TOPO_Y - 0.6 - 53 * ESC
+    el.append(aviao_svg(CX, AY, ESC))
 
     # texto (cor chapada, sem brilho)
-    el.append(f'<text x="{CX}" y="71" text-anchor="middle" font-family="Great Vibes" '
-              f'font-size="7.2" word-spacing="1" fill="#e3b866">Feliz Natal</text>')
+    el.append(f'<text x="{CX}" y="70.6" text-anchor="middle" font-family="Pinyon Script" '
+              f'font-size="6.6" word-spacing=".6" fill="#e3b866">Feliz Natal</text>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" '
             f'viewBox="0 0 {PW} {PH}">{defs}{"".join(el)}</svg>')
@@ -293,12 +251,12 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .para {{ position:absolute; top:14.2mm; left:8mm; right:8mm; display:flex; align-items:flex-end; gap:1.4mm;
         font-family:'Playfair Display'; font-style:italic; font-size:2.9mm; color:{OLIVA}; line-height:1; }}
 .para i {{ flex:1; border-bottom:.15mm solid {OURO}; margin-bottom:.35mm; }}
-.saud {{ position:absolute; top:15.2mm; left:0; right:0; text-align:center; font-family:'Playfair Display';
-        font-style:italic; font-size:3.0mm; color:{OLIVA}; }}
-.msg {{ position:absolute; top:21mm; left:7.4mm; right:7.4mm; font-size:2.02mm; line-height:3.05mm;
-        font-weight:400; text-align:center; color:{TEXTO}; letter-spacing:.005mm; }}
-.ass {{ position:absolute; top:55.2mm; left:0; right:0; text-align:center; font-family:'Playfair Display';
-        font-style:italic; font-size:2.55mm; line-height:3.5mm; color:#8a5a00; }}
+.saud {{ position:absolute; top:14.8mm; left:0; right:0; text-align:center; font-family:'EB Garamond';
+        font-style:italic; font-weight:500; font-size:3.4mm; color:{OLIVA}; }}
+.msg {{ position:absolute; top:20.8mm; left:7.4mm; right:7.4mm; font-family:'EB Garamond'; font-size:2.42mm;
+        line-height:3.2mm; font-weight:400; text-align:center; color:{TEXTO}; }}
+.ass {{ position:absolute; top:55.2mm; left:0; right:0; text-align:center; font-family:'EB Garamond';
+        font-style:italic; font-size:2.9mm; line-height:3.5mm; color:#8a5a00; }}
 .ass b {{ font-weight:500; font-size:3.0mm; color:{OLIVA}; }}
 .faixa {{ position:absolute; left:0; right:0; top:63.2mm; bottom:0; background:{OLIVA}; }}
 .barra {{ position:absolute; left:0; right:0; top:0; height:.7mm; background:{OURO}; }}
