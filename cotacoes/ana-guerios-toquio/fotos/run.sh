@@ -21,6 +21,6 @@ import json,re
 E=json.load(open('/tmp/escolha.json'))
 for k,v in E.items():
   for t,u in zip(v['tipos'],v['fotos']):
-    m=re.search(r'/(\d+)\.jpg\?k=([0-9a-f]+)',u); print(k,t[:3],m.group(1),m.group(2))
+    m=re.search(r'/(\d+)\.jpg\?k=([0-9a-f]+)',u); print(k,t[:3],*(m.groups() if m else (u,'-')))
 " > /tmp/all.txt
 echo FIM

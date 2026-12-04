@@ -6,6 +6,7 @@ const SITES = {
   '8425245': ['https://www.booking.com/hotel/jp/za-roiyarupakukiyanbasu-yin-zuo-korido-dong-jing.pt-br.html'],
   '2197558': ['https://www.booking.com/hotel/jp/hotel-the-celestine-ginza.pt-br.html'],
   '822809': ['https://www.booking.com/hotel/jp/courtyard-by-marriott-tokyo-station.pt-br.html'],
+  '5159591': ['https://www.booking.com/hotel/jp/indigo-hakone-gora.pt-br.html'],
 };
 (async () => {
   const browser = await chromium.launch();
