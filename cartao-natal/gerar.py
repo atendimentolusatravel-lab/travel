@@ -302,9 +302,9 @@ def logo_html(cor, altura_mm):
 
 # ---------------- VERSO ----------------
 MENSAGEM = (
-    "2026 foi um ano muito especial e marcante na história da Lusatravel, "
-    "graças a vocês, que confiaram no nosso trabalho e nos escolheram para "
-    "compartilhar momentos memoráveis."
+    "2026 foi um ano muito especial e marcante na história da Lusatravel "
+    "graças a vocês que confiaram no nosso trabalho e nos escolheram para "
+    "compartilhar momentos memoráveis, e por isso somos gratas."
     "<br><br>"
     "Que 2027 traga novos destinos e muitas novas histórias para contar!"
 )
@@ -343,14 +343,14 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .para i {{ flex:1; border-bottom:.15mm solid {OURO}; margin-bottom:.35mm; }}
 .saud {{ position:absolute; top:14.8mm; left:0; right:0; text-align:center; font-family:'EB Garamond';
         font-style:italic; font-weight:500; font-size:3.4mm; color:{OLIVA}; }}
-.msg {{ position:absolute; top:21.4mm; left:7.4mm; right:7.4mm; font-family:'EB Garamond'; font-size:2.6mm;
-        line-height:3.4mm; font-weight:400; text-align:center; color:{TEXTO}; }}
-.ass {{ position:absolute; top:53.4mm; left:0; right:0; text-align:center; font-family:'EB Garamond';
+.msg {{ position:absolute; top:21.4mm; left:7.4mm; right:7.4mm; font-family:'EB Garamond'; font-size:2.5mm;
+        line-height:3.3mm; font-weight:400; text-align:center; color:{TEXTO}; }}
+.ass {{ position:absolute; top:55mm; left:0; right:0; text-align:center; font-family:'EB Garamond';
         font-style:italic; font-size:2.9mm; line-height:3.5mm; color:#8a5a00; }}
 .ass b {{ font-weight:500; font-size:3.0mm; color:{OLIVA}; }}
 .faixa {{ position:absolute; left:0; right:0; top:63.2mm; bottom:0; background:{OLIVA}; }}
 .barra {{ position:absolute; left:0; right:0; top:0; height:.7mm; background:{OURO}; }}
-.logo {{ position:absolute; top:61.2mm; left:0; right:0; display:flex; justify-content:center; }}
+.logo {{ position:absolute; top:62.6mm; left:0; right:0; display:flex; justify-content:center; }}
 .logo svg, .logo-real {{ display:block; }}
 .logo-real {{ width:24mm; }}
 .contato {{ position:absolute; top:10.6mm; left:0; right:0; text-align:center; font-size:1.72mm;
