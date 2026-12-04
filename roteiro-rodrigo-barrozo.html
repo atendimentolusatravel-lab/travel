@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="LusaTravel — roteiro simplificado de Rodrigo Barrozo: Curitiba, Istambul e Japão, 10 de maio a 3 de junho de 2027, com voos, hotéis e mapa da rota.">
+<meta name="description" content="LusaTravel — roteiro simplificado de Rodrigo Barrozo: Curitiba, Istambul e Japão, 10 de maio a 3 de junho de 2027, com voos, hotéis, vouchers e mapa da rota.">
 <title>Rodrigo Barrozo · Istambul e Japão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,27 @@ body{
 .tl-meta{ margin-top:7px; font-size:12.5px; font-weight:300; color:var(--mut); font-variant-numeric:tabular-nums; }
 .tl-move{ margin-top:auto; padding-top:11px; font-size:11.5px; font-weight:400; color:var(--char); border-top:1px solid var(--line); }
 .tl-item .tl-move{ margin-top:12px; }
+.tl-item.novo{ border-top-color:var(--gold); }
+.tl-room{ margin-top:7px; font-size:12px; color:var(--char); }
+.tl-conf{ margin-top:4px; font-family:var(--lbl); font-size:10.5px; letter-spacing:.06em; color:var(--mut); font-variant-numeric:tabular-nums; }
+.tl-conf b{ color:var(--dest); font-weight:700; }
+.ok{ display:inline-flex; align-items:center; gap:6px; font-family:var(--lbl); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--dest); background:var(--dest-soft); border:1px solid var(--dest); padding:3px 8px; vertical-align:middle; white-space:nowrap; }
+.ok::before{ content:''; width:7px; height:7px; background:var(--dest); border-radius:50%; }
+.nv{ display:inline-flex; align-items:center; gap:6px; font-family:var(--lbl); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); background:var(--surf2); border:1px solid var(--line); padding:3px 8px; vertical-align:middle; white-space:nowrap; }
+.nv::before{ content:''; width:7px; height:7px; border:1.5px solid var(--mut); border-radius:50%; }
+.tl-old{ font-size:11.5px; color:var(--mut); text-decoration:line-through; }
+
+/* ─── TABELA DE VOUCHERS ─────────────────────────────────── */
+.vt-wrap{ margin-top:24px; overflow-x:auto; }
+.vt{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px; }
+.vt th{ font-family:var(--lbl); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); text-align:left; padding:8px 10px; border-bottom:2px solid var(--gold); white-space:nowrap; }
+.vt td{ padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--char); }
+.vt td b{ color:var(--ink); font-weight:600; }
+.vt td.c{ font-family:var(--lbl); font-variant-numeric:tabular-nums; letter-spacing:.04em; white-space:nowrap; }
+.vt tr.pend td{ background:var(--warn-bg); }
+.vt tr.miss td{ color:var(--mut); }
+.vt tr.miss td b{ color:var(--char); }
+.vt .sm{ display:block; font-size:11px; color:var(--mut); margin-top:2px; }
 
 /* ─── VOOS ───────────────────────────────────────────────── */
 .fl-head{ margin-top:26px; display:flex; flex-wrap:wrap; gap:10px 28px; font-family:var(--con); font-size:12.5px; color:var(--mut); }
@@ -185,6 +206,7 @@ body{
   .maps > div{ break-inside:avoid; page-break-inside:avoid; }
   .maps > div + div{ margin-top:22px; }
   .maps > div:first-child .map svg{ height:255px; width:auto; margin:0 auto; }
+  .maps > div:last-child .map svg{ height:420px; width:auto; margin:0 auto; }
   .map-cap{ padding:8px 12px; }
   .notes{ display:block; }
   .notes > .note + .note{ margin-top:10px; }
@@ -193,6 +215,10 @@ body{
   .fl-mid{ min-width:120px; }
   .hd-name{ font-size:24px; }
   .tl-item{ padding:12px 14px; }
+  .vt{ min-width:0; font-size:10.5px; }
+  .vt th,.vt td{ padding:6px 6px; }
+  .vt-wrap{ overflow:visible; }
+  .vt tr{ break-inside:avoid; page-break-inside:avoid; }
   .tl-city{ font-size:15px; margin-top:8px; }
   .fl-code{ font-size:21px; }
   .day{ padding-block:10px; grid-template-columns:130px 1fr; }
@@ -208,7 +234,7 @@ body{
     <div class="hd-logo">LusaTravel</div>
     <h1 class="hd-name">Rodrigo Barrozo · Istambul e Japão</h1>
     <div class="hd-dest">10 de maio a 3 de junho de 2027</div>
-    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>8</b> destinos</span><span><b>6</b> voos: LATAM nacional + Turkish Airlines executiva</span><span>Saída e chegada em <b>Curitiba</b></span><span>Itens marcados <span class="tbc">A confirmar</span> ainda não estão garantidos</span></div>
+    <div class="hd-meta"><span><b>24</b> dias</span><span><b>21</b> noites em hotel</span><span><b>2</b> adultos: Rodrigo Barrozo e Vivian Faical Zeni</span><span>Vouchers recebidos <b>5 de 9</b></span><span><b>8</b> destinos</span><span><b>6</b> voos: LATAM nacional + Turkish Airlines executiva</span><span>Saída e chegada em <b>Curitiba</b></span><span>Itens marcados <span class="tbc">A confirmar</span> ainda não estão garantidos</span></div>
     <div class="hd-rule"></div>
   </div>
 </header>
@@ -218,17 +244,42 @@ body{
   <div class="wrap">
     <div class="eyebrow">Hospedagem</div>
     <h2 class="h2">Nove estadas, 21 noites</h2>
-    <p class="lead">Na ordem em que acontecem. O número no canto é a quantidade de noites. Os cartões tracejados dependem de confirmação.</p>
+    <p class="lead">Na ordem em que acontecem. O número no canto é a quantidade de noites. Cartões com <span class="ok">Voucher</span> têm voucher emitido e pré-pago; <span class="nv">Sem voucher</span> ainda não chegou; o cartão tracejado depende de confirmação.</p>
     <div class="tl">
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span></div><div class="tl-city">Istambul</div><div class="tl-hotel">Soho House Istanbul</div><div class="tl-meta">11 a 14 de maio · 3 noites</div><div class="tl-move">Chegada pelo voo TK 216</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">4</span></div><div class="tl-city">Tóquio</div><div class="tl-hotel">The Blossom Hibiya</div><div class="tl-meta">15 a 19 de maio · 4 noites</div><div class="tl-move">Chegada pelo voo TK 50 em Narita</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span><span class="nv">Sem voucher</span></div><div class="tl-city">Istambul</div><div class="tl-hotel">Soho House Istanbul</div><div class="tl-meta">11 a 14 de maio · 3 noites</div><div class="tl-move">Chegada pelo voo TK 216</div></div>
+      <div class="tl-item novo"><div class="tl-top"><span class="tl-badge">4</span><span class="ok">Voucher</span></div><div class="tl-city">Tóquio · Ginza</div><div class="tl-hotel">Mitsui Garden Hotel Ginza Premier</div><div class="tl-old">The Blossom Hibiya (realocado pelo fornecedor)</div><div class="tl-meta">15 a 19 de maio · 4 noites</div><div class="tl-room">Superior Double · café da manhã</div><div class="tl-conf">TBO <b>EVZB4K</b> · hotel <b>101749295</b></div><div class="tl-move">Chegada pelo voo TK 50 em Narita</div></div>
       <div class="tl-item pend"><div class="tl-top"><span class="tl-badge">2</span><span class="tbc">A confirmar</span></div><div class="tl-city">Hakone</div><div class="tl-hotel">Hakone Kowakien Ten-yu</div><div class="tl-meta">19 a 21 de maio · 2 noites</div><div class="tl-move">Trem a partir de Tóquio</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span></div><div class="tl-city">Kyoto</div><div class="tl-hotel">The Gate Hotel Takasegawa</div><div class="tl-meta">21 a 24 de maio · 3 noites</div><div class="tl-move">Trem a partir de Hakone</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">2</span></div><div class="tl-city">Osaka</div><div class="tl-hotel">Courtyard by Marriott Osaka Honmachi</div><div class="tl-meta">24 a 26 de maio · 2 noites</div><div class="tl-move">Trem a partir de Kyoto</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span></div><div class="tl-city">Okinawa</div><div class="tl-hotel">Hyatt Regency Naha</div><div class="tl-meta">26 a 29 de maio · 3 noites</div><div class="tl-move">Voo doméstico Osaka → Naha</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">2</span></div><div class="tl-city">Naoshima</div><div class="tl-hotel">Uno Hotel · Okayama</div><div class="tl-meta">29 a 31 de maio · 2 noites</div><div class="tl-move">Voo doméstico Naha → Okayama</div></div>
-      <div class="tl-item"><div class="tl-top"><span class="tl-badge">1</span></div><div class="tl-city">Hiroshima</div><div class="tl-hotel">Hilton Hiroshima</div><div class="tl-meta">31 de maio a 1 de junho · 1 noite</div><div class="tl-move">Trem a partir de Okayama</div></div>
-      <div class="tl-item pend"><div class="tl-top"><span class="tl-badge">1</span><span class="tbc">A confirmar</span></div><div class="tl-city">Tóquio</div><div class="tl-hotel">The Blossom Hibiya</div><div class="tl-meta">1 a 2 de junho · 1 noite</div><div class="tl-move">Shinkansen a partir de Hiroshima</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span><span class="nv">Sem voucher</span></div><div class="tl-city">Kyoto</div><div class="tl-hotel">The Gate Hotel Takasegawa</div><div class="tl-meta">21 a 24 de maio · 3 noites</div><div class="tl-move">Trem a partir de Hakone</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">2</span><span class="ok">Voucher</span></div><div class="tl-city">Osaka</div><div class="tl-hotel">Courtyard by Marriott Osaka Honmachi</div><div class="tl-meta">24 a 26 de maio · 2 noites</div><div class="tl-room">Quarto King, não fumante · café da manhã</div><div class="tl-conf">TBO <b>7WAPYC</b> · hotel <b>94877855</b></div><div class="tl-move">Trem a partir de Kyoto</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">3</span><span class="ok">Voucher</span></div><div class="tl-city">Okinawa</div><div class="tl-hotel">Hyatt Regency Naha, Okinawa</div><div class="tl-meta">26 a 29 de maio · 3 noites</div><div class="tl-room">Club Deluxe, camas twin, vista cidade · café da manhã</div><div class="tl-conf">TBO <b>6Q9QYS</b></div><div class="tl-move">Voo doméstico Osaka → Naha</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">2</span><span class="nv">Sem voucher</span></div><div class="tl-city">Naoshima</div><div class="tl-hotel">Uno Hotel · Okayama</div><div class="tl-meta">29 a 31 de maio · 2 noites</div><div class="tl-move">Voo doméstico Naha → Okayama</div></div>
+      <div class="tl-item"><div class="tl-top"><span class="tl-badge">1</span><span class="ok">Voucher</span></div><div class="tl-city">Hiroshima</div><div class="tl-hotel">Hilton Hiroshima</div><div class="tl-meta">31 de maio a 1 de junho · 1 noite</div><div class="tl-room">King Deluxe · café da manhã</div><div class="tl-conf">TBO <b>SIJQQ1</b></div><div class="tl-move">Trem a partir de Okayama</div></div>
+      <div class="tl-item novo"><div class="tl-top"><span class="tl-badge">1</span><span class="ok">Voucher</span></div><div class="tl-city">Tóquio · Haneda</div><div class="tl-hotel">Mercure Tokyo Haneda Airport</div><div class="tl-old">The Blossom Hibiya (substituído)</div><div class="tl-meta">1 a 2 de junho · 1 noite</div><div class="tl-room">Superior King, não fumante · café da manhã</div><div class="tl-conf">TBO <b>EY98AV</b></div><div class="tl-move">Shinkansen a partir de Hiroshima · ao lado do aeroporto de Haneda</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ VOUCHERS ══════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">Vouchers</div>
+    <h2 class="h2">Reservas de hotel e situação de cada uma</h2>
+    <p class="lead">Conforme os vouchers recebidos. Todos os cinco são pré-pagos pela operadora: o hóspede não paga a diária no hotel, apenas taxas locais e extras. Nenhum voucher informa valor de tarifa.</p>
+    <div class="vt-wrap">
+    <table class="vt">
+      <thead><tr><th>Hotel</th><th>Período</th><th>Quarto · regime</th><th>Confirmação</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr class="miss"><td><b>Soho House Istanbul</b><span class="sm">Istambul</span></td><td class="c">11 – 14 mai · 3N</td><td>—</td><td class="c">—</td><td><span class="nv">Sem voucher</span></td></tr>
+        <tr><td><b>Mitsui Garden Hotel Ginza Premier</b><span class="sm">Tóquio · realocação do The Blossom Hibiya · 8-13-1 Ginza, Chuo-ku · +81 3-3543-1131</span></td><td class="c">15 – 19 mai · 4N</td><td>Superior Double, 2 adultos<span class="sm">café da manhã · resort fee cobrada no hotel</span></td><td class="c">TBO EVZB4K<span class="sm">hotel 101749295</span></td><td><span class="ok">Voucher</span><span class="sm">reservado 01 set 2026 · nota de crédito parcial</span></td></tr>
+        <tr class="pend"><td><b>Hakone Kowakien Ten-yu</b><span class="sm">Hakone</span></td><td class="c">19 – 21 mai · 2N</td><td>—</td><td class="c">—</td><td><span class="tbc">A confirmar</span></td></tr>
+        <tr class="miss"><td><b>The Gate Hotel Takasegawa</b><span class="sm">Kyoto</span></td><td class="c">21 – 24 mai · 3N</td><td>—</td><td class="c">—</td><td><span class="nv">Sem voucher</span></td></tr>
+        <tr><td><b>Courtyard by Marriott Osaka Honmachi</b><span class="sm">Osaka · 2-3-7 Minami-Honmachi</span></td><td class="c">24 – 26 mai · 2N</td><td>Quarto King, não fumante<span class="sm">café da manhã buffet 07:00–10:00 · city tax no hotel</span></td><td class="c">TBO 7WAPYC<span class="sm">hotel 94877855</span></td><td><span class="ok">Voucher</span><span class="sm">reservado 03 set 2026</span></td></tr>
+        <tr><td><b>Hyatt Regency Naha, Okinawa</b><span class="sm">Naha · 3-6-20 Makishi</span></td><td class="c">26 – 29 mai · 3N</td><td>Club Deluxe, camas twin, vista cidade<span class="sm">café da manhã</span></td><td class="c">TBO 6Q9QYS</td><td><span class="ok">Voucher</span><span class="sm">reservado 23 set 2026</span></td></tr>
+        <tr class="miss"><td><b>Uno Hotel</b><span class="sm">Tamano, Okayama · base para Naoshima</span></td><td class="c">29 – 31 mai · 2N</td><td>—</td><td class="c">—</td><td><span class="nv">Sem voucher</span></td></tr>
+        <tr><td><b>Hilton Hiroshima</b><span class="sm">Hiroshima · 11-12 Fujimicho, Naka-ku</span></td><td class="c">31 mai – 01 jun · 1N</td><td>King Deluxe, 35 m²<span class="sm">café da manhã · taxa de hospedagem no hotel</span></td><td class="c">TBO SIJQQ1</td><td><span class="ok">Voucher</span><span class="sm">reservado 27 ago 2026</span></td></tr>
+        <tr><td><b>Mercure Tokyo Haneda Airport</b><span class="sm">Tóquio · 1-2-11 Haneda, Ota-ku · substitui o The Blossom Hibiya</span></td><td class="c">01 – 02 jun · 1N</td><td>Superior King, não fumante<span class="sm">café da manhã · check-out 11:00 · depósito na chegada</span></td><td class="c">TBO EY98AV</td><td><span class="ok">Voucher</span><span class="sm">reservado 20 out 2026</span></td></tr>
+      </tbody>
+    </table>
     </div>
   </div>
 </section>
@@ -303,14 +354,14 @@ body{
       <div class="day travel"><div class="day-h">Seg 10 mai<span class="cty">Embarque</span></div><div class="day-t"><b>LA 3283</b> · Curitiba 11:35 → Guarulhos 12:50. Conexão de 3h45 com troca de terminal. <b>TK 216</b> · Guarulhos (Terminal 3) 16:35 → Istambul. Noite a bordo.</div></div>
       <div class="day"><div class="day-h">Ter 11 mai<span class="cty">Istambul</span></div><div class="day-t">Chegada às 11:15. Check-in no <b>Soho House Istanbul</b>. Três noites na cidade.</div></div>
       <div class="day travel"><div class="day-h">Sex 14 mai<span class="cty">Istambul → Tóquio</span></div><div class="day-t">Check-out. <b>TK 50</b> · Istambul 15:50 → Tóquio Narita. Noite a bordo.</div></div>
-      <div class="day"><div class="day-h">Sáb 15 mai<span class="cty">Tóquio</span></div><div class="day-t">Chegada em Narita às 08:55 (Terminal 1). Check-in no <b>The Blossom Hibiya</b>. Quatro noites.</div></div>
+      <div class="day"><div class="day-h">Sáb 15 mai<span class="cty">Tóquio</span></div><div class="day-t">Chegada em Narita às 08:55 (Terminal 1). Check-in no <b>Mitsui Garden Hotel Ginza Premier</b> a partir das 15:00; antes disso, só guarda de malas. Quatro noites.</div></div>
       <div class="day travel"><div class="day-h">Qua 19 mai<span class="cty">Tóquio → Hakone</span></div><div class="day-t">Trem para Hakone. Duas noites no <b>Hakone Kowakien Ten-yu</b>, com onsen.<span class="tbc">A confirmar</span></div></div>
       <div class="day travel"><div class="day-h">Sex 21 mai<span class="cty">Hakone → Kyoto</span></div><div class="day-t">Shinkansen de Odawara a Kyoto. Três noites no <b>The Gate Hotel Takasegawa</b>.</div></div>
       <div class="day travel"><div class="day-h">Seg 24 mai<span class="cty">Kyoto → Osaka</span></div><div class="day-t">Trem de 15 a 30 minutos. Duas noites no <b>Courtyard by Marriott Osaka Honmachi</b>.</div></div>
       <div class="day travel"><div class="day-h">Qua 26 mai<span class="cty">Osaka → Okinawa</span></div><div class="day-t">Voo doméstico Osaka → Naha, cerca de 2h. Três noites no <b>Hyatt Regency Naha</b>.</div></div>
       <div class="day travel"><div class="day-h">Sáb 29 mai<span class="cty">Okinawa → Naoshima</span></div><div class="day-t">Voo doméstico Naha → Okayama e transfer até o porto de Uno. Duas noites no <b>Uno Hotel</b>, base para a ilha de Naoshima (balsa de 20 minutos).</div></div>
       <div class="day travel"><div class="day-h">Seg 31 mai<span class="cty">Naoshima → Hiroshima</span></div><div class="day-t">Trem de Uno a Okayama e Shinkansen até Hiroshima, cerca de 1h30 no total. Uma noite no <b>Hilton Hiroshima</b>.</div></div>
-      <div class="day travel"><div class="day-h">Ter 1 jun<span class="cty">Hiroshima → Tóquio</span></div><div class="day-t">Shinkansen de cerca de 4h. Última noite no <b>The Blossom Hibiya</b>, perto de Haneda para o voo da manhã seguinte.<span class="tbc">A confirmar</span></div></div>
+      <div class="day travel"><div class="day-h">Ter 1 jun<span class="cty">Hiroshima → Tóquio</span></div><div class="day-t">Shinkansen de cerca de 4h até Shinagawa e Keikyu até Haneda (15 min). Última noite no <b>Mercure Tokyo Haneda Airport</b>, junto ao aeroporto, para o voo das 08:25.</div></div>
       <div class="day travel"><div class="day-h">Qua 2 jun<span class="cty">Retorno</span></div><div class="day-t"><b>TK 8364</b> · Tóquio Haneda 08:25 → Istambul 15:35. Conexão. <b>TK 215</b> · Istambul 20:25 → São Paulo.</div></div>
       <div class="day travel"><div class="day-h">Qui 3 jun<span class="cty">Retorno a Curitiba</span></div><div class="day-t">Chegada em Guarulhos às 03:30 (Terminal 3). Conexão de 3h45. <b>LA 3284</b> · Guarulhos (Terminal 2) 07:15 → Curitiba 08:15.</div></div>
     </div>
@@ -357,14 +408,19 @@ body{
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow">Pendências</div>
-    <h2 class="h2">O que ainda depende de confirmação</h2>
+    <h2 class="h2">Pendências e observações</h2>
     <div class="notes">
-      <div class="note pend"><div class="note-k">A confirmar</div><div class="note-t"><b>Hakone Kowakien Ten-yu</b>, 19 a 21 de maio. Sem essa reserva, as duas noites precisam ser cobertas em Tóquio ou Kyoto.</div></div>
-      <div class="note pend"><div class="note-k">A confirmar</div><div class="note-t"><b>The Blossom Hibiya</b>, 1 a 2 de junho. O voo de volta sai de Haneda às 08:25, então a noite de 1 de junho em Tóquio é obrigatória, neste hotel ou em outro.</div></div>
+      <div class="note pend"><div class="note-k">A confirmar</div><div class="note-t"><b>Hakone Kowakien Ten-yu</b>, 19 a 21 de maio. Única estada ainda sem reserva. Sem ela, as duas noites precisam ser cobertas em Tóquio ou Kyoto.</div></div>
+      <div class="note pend"><div class="note-k">Vouchers</div><div class="note-t">Faltam os vouchers de <b>Soho House Istanbul</b> (11 a 14 de maio), <b>The Gate Hotel Takasegawa</b> (21 a 24 de maio) e <b>Uno Hotel</b> (29 a 31 de maio). As três estadas seguem no roteiro como reservadas, mas sem comprovante.</div></div>
+      <div class="note info"><div class="note-k">Troca de hotel</div><div class="note-t">Em Tóquio, 15 a 19 de maio, o fornecedor realocou a reserva do <b>The Blossom Hibiya</b> para o <b>Mitsui Garden Hotel Ginza Premier</b>, com nota de crédito parcial (A00012026-27MZN-579371). O cliente precisa ser avisado da mudança, e o valor da nota de crédito, conferido. O voucher cita <b>resort fee</b> cobrada diretamente no hotel; o valor não consta e deve ser confirmado com a operadora.</div></div>
+      <div class="note info"><div class="note-k">Resolvido</div><div class="note-t">A última noite, 1 a 2 de junho, está confirmada no <b>Mercure Tokyo Haneda Airport</b>, no lugar do The Blossom Hibiya. O hotel fica junto ao aeroporto de Haneda, de onde sai o voo das 08:25.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Hyatt Regency Naha</b> está confirmado com <b>camas twin</b> (separadas). Os demais hotéis têm cama king ou double. Conferir se o casal aceita ou se vale pedir troca para cama de casal.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Taxas pagas no hotel</b>, fora do pré-pagamento: city tax em Osaka (JPY 100 a 10.000 por pessoa e noite), taxa de hospedagem em Hiroshima, resort fee e taxa de hospedagem em Tóquio. Os hotéis também pedem cartão ou depósito no check-in e cópia do passaporte, por exigência legal no Japão.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Check-in em todos os hotéis a partir das <b>15:00</b>. A chegada em Narita no dia 15 é às 08:55, então a manhã fica sem quarto; vale pedir early check-in ou deixar as malas no hotel. Check-out às 11:00 no Mercure Haneda e às 12:00 nos demais.</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Os vouchers estão em nome de <b>Rodrigo Barrozo e Vivian Faical Zeni</b>, em alguns como "Vivian Zeni". Os hotéis japoneses registram pelo passaporte, então o nome completo deve bater. Falta confirmar os dois passageiros na reserva Turkish (R6CUSX).</div></div>
+      <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Valores.</b> Nenhum voucher informa a tarifa, só que a reserva é pré-paga pela operadora. Para incluir diárias e totais no roteiro, é preciso a fatura ou o extrato das reservas.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Bilhetes separados</b> na LATAM e na Turkish. Em Guarulhos, nos dois sentidos, a bagagem precisa ser retirada e despachada de novo, com troca entre os Terminais 2 e 3. Um atraso em um bilhete não protege o outro.</div></div>
-      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">A reserva LATAM está emitida para <b>dois passageiros</b>: Rodrigo Barrozo e Vivian Faical Zeni. Conferir se os voos internacionais e os hotéis também cobrem os dois.</div></div>
       <div class="note info"><div class="note-k">Atenção</div><div class="note-t"><b>Deslocamentos internos no Japão</b> não constam dos anexos: voos Osaka → Naha e Naha → Okayama, trens e balsa para Naoshima. Precisam ser emitidos à parte.</div></div>
-      <div class="note info"><div class="note-k">Atenção</div><div class="note-t">Chegada ao Japão por <b>Narita</b> e saída por <b>Haneda</b>. Os dois aeroportos ficam em lados opostos de Tóquio; o hotel em Hibiya atende bem aos dois.</div></div>
     </div>
   </div>
 </section>
