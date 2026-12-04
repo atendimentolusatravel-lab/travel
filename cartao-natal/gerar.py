@@ -217,15 +217,15 @@ def frente_svg():
         el.append(sparkle(x, y, s, OURO_PALIDO, .9))
 
     # estrela-guia + avião no topo
-    AY = 16.2
-    el.append(f'<circle cx="{CX}" cy="{AY}" r="10" fill="url(#gBrilho)"/>')
-    el.append(f'<path d="M{f(CX-12.5)},{AY} L{CX},{f(AY-0.2)} L{f(CX+12.5)},{AY} L{CX},{f(AY+0.2)}Z" fill="#fff6df"/>')
-    el.append(f'<path d="M{CX},{f(AY-9.8)} L{f(CX+0.2)},{AY} L{CX},{f(AY+9.8)} L{f(CX-0.2)},{AY}Z" fill="#fff6df"/>')
-    el.append(aviao_svg(CX, AY, 0.118))
+    AY = 17.6
+    el.append(f'<circle cx="{CX}" cy="{AY}" r="7" fill="url(#gBrilho)"/>')
+    el.append(f'<path d="M{f(CX-8.5)},{AY} L{CX},{f(AY-0.16)} L{f(CX+8.5)},{AY} L{CX},{f(AY+0.16)}Z" fill="#fff6df"/>')
+    el.append(f'<path d="M{CX},{f(AY-6.6)} L{f(CX+0.16)},{AY} L{CX},{f(AY+6.6)} L{f(CX-0.16)},{AY}Z" fill="#fff6df"/>')
+    el.append(aviao_svg(CX, AY, 0.082))
 
     # texto (cor chapada, sem brilho)
-    el.append(f'<text x="{CX}" y="70.5" text-anchor="middle" font-family="Poppins" font-weight="300" '
-              f'font-size="3.1" letter-spacing=".95" fill="#e3b866">FELIZ NATAL</text>')
+    el.append(f'<text x="{CX}" y="71" text-anchor="middle" font-family="Great Vibes" '
+              f'font-size="7.2" word-spacing="1" fill="#e3b866">Feliz Natal</text>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" '
             f'viewBox="0 0 {PW} {PH}">{defs}{"".join(el)}</svg>')
@@ -254,10 +254,11 @@ def logo_html(cor, altura_mm):
 
 # ---------------- VERSO ----------------
 MENSAGEM = (
-    "Obrigado pela confiança de viajar com a gente. "
-    "Cada roteiro que criamos é feito com o mesmo carinho de quem escolhe um presente."
+    "2026 foi um ano muito especial e marcante na história da Lusatravel, "
+    "e vocês fizeram parte dele! Gostaríamos de agradecer pela confiança no nosso "
+    "trabalho e por nos escolherem para compartilhar momentos memoráveis com vocês."
     "<br><br>"
-    "Que 2027 traga novos destinos e muitas histórias para contar."
+    "Que 2027 traga novos destinos e muitas novas histórias para contar!"
 )
 
 
@@ -270,9 +271,9 @@ def verso_html():
     return f"""
 <div class="verso">
   <div class="orn">{orn}</div>
-  <div class="para"><span>Para</span><i></i></div>
+  <div class="saud">Queridos clientes,</div>
   <div class="msg">{MENSAGEM}</div>
-  <div class="ass">Com carinho,<br><b>Equipe Lusatravel</b></div>
+  <div class="ass">Com carinho,</div>
   <div class="logo">{logo}</div>
 </div>""", real
 
@@ -292,14 +293,16 @@ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
 .para {{ position:absolute; top:14.2mm; left:8mm; right:8mm; display:flex; align-items:flex-end; gap:1.4mm;
         font-family:'Playfair Display'; font-style:italic; font-size:2.9mm; color:{OLIVA}; line-height:1; }}
 .para i {{ flex:1; border-bottom:.15mm solid {OURO}; margin-bottom:.35mm; }}
-.msg {{ position:absolute; top:23.8mm; left:7.3mm; right:7.3mm; font-size:2.16mm; line-height:3.28mm;
+.saud {{ position:absolute; top:15.2mm; left:0; right:0; text-align:center; font-family:'Playfair Display';
+        font-style:italic; font-size:3.0mm; color:{OLIVA}; }}
+.msg {{ position:absolute; top:21mm; left:7.4mm; right:7.4mm; font-size:2.02mm; line-height:3.05mm;
         font-weight:400; text-align:center; color:{TEXTO}; letter-spacing:.005mm; }}
-.ass {{ position:absolute; top:51.4mm; left:0; right:0; text-align:center; font-family:'Playfair Display';
+.ass {{ position:absolute; top:55.2mm; left:0; right:0; text-align:center; font-family:'Playfair Display';
         font-style:italic; font-size:2.55mm; line-height:3.5mm; color:#8a5a00; }}
 .ass b {{ font-weight:500; font-size:3.0mm; color:{OLIVA}; }}
 .faixa {{ position:absolute; left:0; right:0; top:63.2mm; bottom:0; background:{OLIVA}; }}
 .barra {{ position:absolute; left:0; right:0; top:0; height:.7mm; background:{OURO}; }}
-.logo {{ position:absolute; top:66mm; left:0; right:0; display:flex; justify-content:center; }}
+.logo {{ position:absolute; top:62.4mm; left:0; right:0; display:flex; justify-content:center; }}
 .logo svg, .logo-real {{ display:block; }}
 .logo-real {{ width:24mm; }}
 .contato {{ position:absolute; top:10.6mm; left:0; right:0; text-align:center; font-size:1.72mm;
