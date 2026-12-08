@@ -191,3 +191,15 @@ Pedidos e decisões:
 - **12/06 é aniversário da Giovanna** (dia do voo de volta, 19:40).
 - Próxima revisão: incluir a logística das malas.
 - Verificar acessos aos programas Microsoft (SharePoint, Teams etc.).
+
+## Panstar · política de reembolso oficial (panstarcruise.com/product/osaka/price, consultado 08/12/2026)
+- Bilhete normal (일반 승선권): 100% até 3 dias antes · 90% 2 dias antes · 70% 1 dia antes · 50% no dia até 2h antes · 0% a menos de 2h / após partida.
+- Bilhete com desconto (할인 승선권): 70% de 24h após pagamento até 7 dias antes · 50% de 6 a 1 dia antes · 0% no dia.
+- Até 24h após a reserva inicial: alteração/cancelamento sem multa (qualquer tarifa).
+- Alteração de data: ₩10.000 (normal) / ₩20.000 (desconto) por pessoa/trecho.
+- Refeições a bordo: 100% até 1 dia antes; no dia, sem reembolso.
+- Multa calculada sobre o valor total. Pedido: Q&A do site ou +82 1577-9996.
+- Taxas à parte (saindo de Osaka): terminal ¥700 + imposto turismo ¥3.000 por pessoa + sobretaxa combustível variável.
+- Bagagem despachada: ₩10.000 até 20 kg, +₩5.000 a cada 5 kg.
+- A Panstar pode alterar/cancelar viagens sem aviso (clima, operação). Inspeção anual costuma suspender a rota de fim de abril a meados de maio; confirmar 2027.
+- Conferir com o fornecedor: a tarifa de R$ 5.390 é bilhete normal ou com desconto?
