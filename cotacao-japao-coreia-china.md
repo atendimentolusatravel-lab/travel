@@ -173,3 +173,21 @@ Observação: seguro com 21 coberturas ("21 motivos de cobertura"). Valores para
 
 - Opcional: guia particular em Seul para os cenários de dorama (24/05, manhã)
 - Demais ingressos (inclusive degustação de saquê em Fushimi): só como lista de sugestões na proposta (não cotados)
+
+## Reunião com os clientes · 01/12/2026
+
+Pedidos e decisões:
+- Incluir **Furong (Furong Ancient Town) e Zhangjiajie, cenário de Avatar** — na China. Avaliar reestruturação do fim da viagem (ver proposta de rota).
+- Opções a cotar: **churrasco coreano em Seul** e **omakase no Japão**.
+- **Fechar com urgência:** navio Panstar, hotel do Monte Fuji e hotel de Jeju. (Aéreo internacional já comprado.)
+- **Alerta:** monitorar o Fufu Kawaguchiko em 20/12/2026 (evento criado na Google Agenda).
+- **Políticas:** cotar tarifas reembolsáveis e não reembolsáveis, para comparação. Incluir o Fufu reembolsável.
+- Verificar se a Panstar é reembolsável (revendedores divergem: de cancelamento grátis até 8 dias antes a multas escalonadas de 20% a 100%).
+- Discriminar os dias que valem guia. Guia no dia do desfile (Aoi Matsuri): mantido. Cerimônia do chá acompanhada de guia (16/05).
+- Transfers: manter só os necessários e os de aeroporto.
+- Avaliar trem noturno de Chongqing para cidade perto de Hong Kong (viabilidade, custo e logística).
+- Negociar todas as tarifas. **Apresentar tudo em dólar.**
+- Davi gosta de ninja, Jedi e quer comprar espadas — incluir sugestões.
+- **12/06 é aniversário da Giovanna** (dia do voo de volta, 19:40).
+- Próxima revisão: incluir a logística das malas.
+- Verificar acessos aos programas Microsoft (SharePoint, Teams etc.).
