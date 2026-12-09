@@ -2,7 +2,8 @@
 """Gera src/index.html — Hotel Vall d'Isard Suites (El Tarter, Andorra) · Rodrigo Barrozo · 2 adultos · 30/01 a 05/02/2027 (6 noites).
 
 Fonte: resposta do hotel enviada pela agência em 09/12/2026: Slope Suite, room & breakfast, café da manhã e taxa turística
-inclusos para 2 pessoas. Valor final definido pela agência: R$ 19.000,00 à vista (os valores em euro do hotel não entram).
+inclusos para 2 pessoas. Valor final definido pela agência: R$ 18.250,00 à vista ou R$ 19.860,00 em 4 vezes
+(atualizado em 09/12/2026; antes R$ 19.000,00 à vista). Os valores em euro do hotel não entram.
 Mesmo visual da cotação de Barcelona e Andorra (verde e dourado, sem foto de capa).
 Informações do hotel: Booking.com (09/12/2026). Fotos: fotos/escolha.json.
 """
@@ -17,7 +18,10 @@ CSS = CSS.replace("</style>", ".hgrid.one .hotel{max-width:760px}\n</style>")
 FOTOS = json.loads((ROOT / "fotos" / "escolha.json").read_text()) if (ROOT / "fotos" / "escolha.json").exists() else {}
 EMISSAO = "09/12/2026"
 NOITES = 6
-VALOR = 19000.00
+VALOR = 18250.00          # à vista
+PARC_N, PARC_TOTAL = 4, 19860.00  # parcelado
+PARC = PARC_TOTAL / PARC_N
+assert PARC == 4965.00
 
 
 def brl(x):
@@ -43,7 +47,7 @@ def galeria(fid):
 
 
 card = (f'        <div class="hotel"><div class="hotel-top"><div class="hotel-name">{BLDG}<span>{H["nome"]}<span class="loc2">{H["loc"]}</span></span></div>'
-        f'<div class="hotel-price"><div class="v">{brl(VALOR)}</div><div class="u">{NOITES} noites · 2 adultos · à vista</div></div></div>{galeria(H["fid"])}'
+        f'<div class="hotel-price"><div class="v">{brl(VALOR)}</div><div class="u">{NOITES} noites · 2 adultos · à vista</div><div class="u">ou {PARC_N}x de {brl(PARC)}</div></div></div>{galeria(H["fid"])}'
         f'<div class="hotel-room"><b>{H["quarto"]}</b><div class="bom">{H["bom"]}</div></div>'
         f'<div class="tags"><span class="tg ok">Café da manhã</span><span class="tg ok">Taxa turística inclusa</span></div></div>')
 CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -114,11 +118,13 @@ html = f"""<!DOCTYPE html>
       <tr class="head-row"><td>Andorra · El Tarter · 30/01 a 05/02</td><td class="v">2 adultos</td></tr>
       <tr><td><b>{H["nome"]}</b><div class="rm">1 Slope Suite · café da manhã e taxa turística inclusos · {NOITES} noites</div></td><td class="v">{brl(VALOR)}</td></tr>
       <tr class="total-row"><td>Total da hospedagem · à vista</td><td class="v">{brl(VALOR)}</td></tr>
+      <tr><td>Ou parcelado em {PARC_N}x de {brl(PARC)}</td><td class="v">{brl(PARC_TOTAL)}</td></tr>
     </table></div>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
         <p><b>{brl(VALOR)} à vista</b></p>
+        <p>ou <b>{brl(PARC_TOTAL)}</b> em <b>{PARC_N}x de {brl(PARC)}</b></p>
         <p class="sm">Valor confirmado na data do fechamento, de acordo com o câmbio do dia.</p>
       </div>
       <div class="box">
