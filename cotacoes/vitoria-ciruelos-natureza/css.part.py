@@ -25,10 +25,10 @@ CSS = (ROOT / "style.part.html").read_text().replace(
     ".city-block.alt{background:#f6f3ea;border:1px dashed #cfc6ad;border-radius:14px;padding:18px 18px 20px;margin-top:22px}\n"
     ".altnote{margin:-6px 0 14px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #ecd59a;color:#6b4e00}\n"
     ".bom{margin-top:6px;font-size:.84rem;color:var(--ink);line-height:1.55}\n"
-    ".qtab{width:100%;border-collapse:collapse;margin-top:8px;font-size:.84rem}.qtab th{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 0 6px 10px;border-bottom:1px solid var(--line)}.qtab th:first-child{text-align:left;padding-left:0}\n"
+    ".qtab{width:100%;min-width:0;border-collapse:collapse;margin-top:8px;font-size:.84rem}.qtab th{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 0 6px 10px;border-bottom:1px solid var(--line)}.qtab th:first-child{text-align:left;padding-left:0}\n"
     ".qtab td{padding:7px 0 7px 10px;border-bottom:1px dashed var(--line);text-align:right;white-space:nowrap;color:var(--green);font-weight:700;vertical-align:top}.qtab td:first-child{text-align:left;white-space:normal;padding-left:0;color:var(--ink);font-weight:400}\n"
     ".tbl3 td.v2{text-align:right;white-space:nowrap}.flval2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.flval2 .flval{margin-top:0}\n"
     ".how{margin:0 0 14px;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:.82rem;line-height:1.55;color:var(--ink)}\n"
-    "@media(max-width:720px){.flval2{grid-template-columns:1fr}.qtab th,.qtab td{padding-left:6px}}\n"
+    "@media(max-width:720px){.flval2{grid-template-columns:1fr}.qtab{font-size:.78rem}.qtab th,.qtab td{padding-left:6px}}\n"
     "@media(max-width:720px){.hotel-top{flex-direction:column}.hotel-price{text-align:left}}\n</style>")
 

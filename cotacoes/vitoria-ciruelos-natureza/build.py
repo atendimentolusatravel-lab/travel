@@ -99,7 +99,7 @@ for d in DEST:
     blocos.append(f'''    <div class="city-block">
       <div class="city-head"><h3>{d["nome"]}</h3><span class="dates">05 – 09 MAI · {NOITES} noites</span></div>
       <p class="how" style="margin-top:12px">{d["como"]}</p>
-      <div class="hgrid{" one" if um else ""}">
+      <div class="hgrid one">
 {chr(10).join(card(k) for k in d["ks"])}
       </div>
     </div>''')
