@@ -1,0 +1,78 @@
+{
+ "23818": {
+  "nome": "Juma Amazon Lodge",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "cafe",
+   "jardim",
+   "vista",
+   "area"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/460536039.jpg?k=ac599e1962d25e598fae0904add889f90ec35b7080411f605f6e52efdb862fa8&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/116726570.jpg?k=7043c91e21ca41bf1302d1bb6742f00ef08857654469d120c84035fe9e7c76f7&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/116729098.jpg?k=75d55524e1d5b72d528866101179caef4514d517e7ec53f4594a4a4cb5230b19&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/116731201.jpg?k=e380b196ca6ee574a0215d250e2d2a547526dce0824a82e4667f2b2f64f29fea&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/34520027.jpg?k=910bfcf62ba9951bdee4546d76458de9a8d4985215af191119f4eb5bd7878cdd&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/460536686.jpg?k=8b120ac9acf27b868fd13ae90d8edebbdc7b15dc9abd695180ec9f36c2dd3adf&o="
+  ]
+ },
+ "ta7398254": {
+  "nome": "Mirante do Gavião",
+  "tipos": [
+   "fachada",
+   "quarto casa na árvore",
+   "quarto premium",
+   "restaurante",
+   "piscina",
+   "vista"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/c0/8c/06/esterno-camere.jpg?w=1200&h=-1&s=1",
+   "https://mirantedogaviao.com.br/br/wp-content/uploads/2021/08/casa-na-arvore.jpg",
+   "https://mirantedogaviao.com.br/br/wp-content/uploads/2021/08/premium.jpg",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/cb/aa/df/img-20180712-152440-896.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/40/e0/51/photo7jpg.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/ed/e0/56/nascer-do-sol-no-arquipelago.jpg?w=1200&h=-1&s=1"
+  ]
+ },
+ "ta619273": {
+  "nome": "Cristalino Lodge",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "restaurante",
+   "reserva",
+   "rio",
+   "bar"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/2a/1d/3e/cristalino-lodge.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/d7/60/77/cristalino-lodge.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/b7/a6/ad/cristalino-lodge.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/bc/7b/29/reserva-particular-do.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/70/8e/78/cristalino-lodge.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/db/c3/85/bar.jpg?w=1200&h=-1&s=1"
+  ]
+ },
+ "ta12699355": {
+  "nome": "Estribo Hotel Estância",
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "cafe",
+   "piscina",
+   "jardim"
+  ],
+  "fotos": [
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/7a/66/c2/estribo-hotel-estancia.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/58/f4/17/suite-origens.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/58/f7/86/suite-origens.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/03/e5/32/estribo-hotel-estancia.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/7a/66/8d/estribo-hotel-estancia.jpg?w=1200&h=-1&s=1",
+   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/4d/39/fa/p-20190131-070410-largejpg.jpg?w=1200&h=-1&s=1"
+  ]
+ }
+}
