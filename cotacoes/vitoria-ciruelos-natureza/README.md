@@ -11,7 +11,7 @@
 - Fotos: `fotos/escolha.json` (Booking.com para o Juma; Tripadvisor e site oficial para os demais; `fotos/run.sh` na sandbox).
   Sem foto de banheiro no Juma, no Mirante e no Cristalino: entram outras fotos do lodge (no Mirante, as duas suítes cotadas).
   O quarto do Estribo nas fotos é a suíte Origens; o apartamento Crioulo não tem foto identificada.
-- Capa: Wikimedia Commons, arquipélago de Anavilhanas no Rio Negro (James Martins, CC BY 3.0).
+- Capa: Wikimedia Commons, vista aérea do Rio Solimões na Floresta Amazônica (lubasi, CC BY-SA 2.0). Trocada a pedido em 09/12/2026 (antes: Anavilhanas, James Martins).
 - Publicação: projeto Vercel `cotacao-vitoria-natureza`.
 
 ```

@@ -20,9 +20,9 @@ FOTOS = json.loads((ROOT / "fotos" / "escolha.json").read_text()) if (ROOT / "fo
 EMISSAO = "09/12/2026"
 NOITES = 4
 CAPA = dict(
-    url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/ANAVILHANAS_NO_RIO_NEGRO_-_panoramio.jpg/1280px-ANAVILHANAS_NO_RIO_NEGRO_-_panoramio.jpg",
-    alt="Arquipélago de Anavilhanas, no Rio Negro, Amazonas",
-    credito="Foto da capa: arquipélago de Anavilhanas no Rio Negro, James Martins, Wikimedia Commons, CC BY 3.0")
+    url="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Aerial_view_of_the_Amazon_Rainforest.jpg/1280px-Aerial_view_of_the_Amazon_Rainforest.jpg",
+    alt="Vista aérea do Rio Solimões cortando a Floresta Amazônica",
+    credito="Foto da capa: vista aérea do Rio Solimões na Floresta Amazônica, lubasi, Wikimedia Commons, CC BY-SA 2.0")
 C1, C2 = "1 adulto + 1 criança", "2 adultos"
 
 
