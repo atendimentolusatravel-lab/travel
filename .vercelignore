@@ -1,5 +1,5 @@
 # Arquivos internos: nunca publicar (custos, margens e documentação interna)
-cotacao-*.md
+cotacao-*
 design-system.html
 padrao-visual.html
 .claude
