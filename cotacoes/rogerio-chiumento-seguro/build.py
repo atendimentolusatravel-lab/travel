@@ -27,10 +27,10 @@ P = {
     "dobro": dict(nome="Euro Max em Dobro", usd="US$ 180,90", v=(439.67, 307.77), medico="US$ 160.000",
                   tag="Maior cobertura médica", bom="A maior cobertura médica das três opções: US$ 160 mil por evento. Inclui gravidez, esportes e doenças preexistentes."),
     "full": dict(nome="Full", usd="US$ 196,20", v=(491.06, 343.74), medico="US$ 100.000",
-                 tag="Recomendado", bom="O mais completo: US$ 100 mil de despesas médicas, regresso sanitário de US$ 60 mil e as maiores coberturas de cancelamento, atraso de voo, bagagem, jurídico e acidentes. Inclui gravidez, esportes e doenças preexistentes."),
+                 tag="Mais completo", bom="O mais completo: US$ 100 mil de despesas médicas, regresso sanitário de US$ 60 mil e as maiores coberturas de cancelamento, atraso de voo, bagagem, jurídico e acidentes. Inclui gravidez, esportes e doenças preexistentes."),
 }
 ORD = ["prata", "dobro", "full"]
-REC = "full"
+REC = None  # sem plano recomendado (pedido da agência)
 for k in ORD:
     p = P[k]
     p["plano"] = round(sum(p["v"]), 2)
@@ -143,7 +143,6 @@ CSS = CSS.replace("</style>", """.plans{display:grid;grid-template-columns:repea
 .cmp td{padding:9px 14px;font-size:.84rem}.cmp td.c{text-align:right;white-space:nowrap}.cmp td.ok{color:var(--green-soft)}.cmp td.no{color:#8a2d12}
 .cmp tr.grp td{background:#efeee7;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark);padding:10px 14px}
 .cmp tr.dif td{background:#fbfaf3}.cmp tr.dif td:first-child{font-weight:600}
-.cmp td.c:last-child{background:#f1f5e8}
 .tbl3 td.v2{text-align:right;white-space:nowrap}
 .legend{font-size:.78rem;color:var(--muted);margin-top:10px}
 @media(max-width:900px){.plans{grid-template-columns:1fr}}
@@ -209,7 +208,7 @@ html = f"""<!DOCTYPE html>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">Limites em dólares, como na cotação da seguradora. As linhas em destaque são as que mudam de um plano para outro.</p>
     <div class="tbl-wrap"><table class="cmp">
-      <tr><th>Cobertura</th><th>Prata</th><th>Euro Max em Dobro</th><th class="rec">Full</th></tr>
+      <tr><th>Cobertura</th><th>Prata</th><th>Euro Max em Dobro</th><th>Full</th></tr>
 {linhas}
     </table></div>
   </section>
