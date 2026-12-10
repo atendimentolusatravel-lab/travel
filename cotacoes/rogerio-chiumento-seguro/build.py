@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gera src/index.html — seguro viagem Europa · Rogério Chiumento e Jessica Domingues · 23/12/2026 a 02/01/2027 (11 dias).
 
-Fonte: cotação de seguro (PDF) enviada pela agência em 10/12/2026. Câmbio da cotação: US$ 1 = R$ 5,71.
+Fonte: cotações de seguro (2 PDFs) enviadas pela agência em 10/12/2026; a segunda trocou o Euro Max pelo Full. Câmbio da cotação: US$ 1 = R$ 5,71.
 Três planos, 2 passageiros até 64 anos, com o upgrade de cancelamento "Plus Reason" (US$ 25 por pessoa) já somado.
 Viajante 1 paga a tarifa cheia (titular); viajante 2 tem o desconto de plano familiar (acompanhante).
-Conferência: plano + upgrade de cada viajante = total do PDF (R$ 770,85 · R$ 1.032,94 · R$ 1.032,94).
+Conferência: plano + upgrade de cada viajante = total do PDF (R$ 770,85 · R$ 1.032,94 · R$ 1.120,30).
 Coberturas copiadas do PDF, sem arredondar.
 """
 import pathlib
@@ -24,47 +24,49 @@ def brl(x):
 P = {
     "prata": dict(nome="Prata", usd="US$ 135,00", v=(285.50, 199.85), medico="US$ 36.000",
                   tag="O essencial", bom="Cobertura básica para a Europa, com despesas médicas de US$ 36 mil por evento."),
-    "euromax": dict(nome="Euro Max", usd="US$ 180,90", v=(439.67, 307.77), medico="US$ 80.000",
-                    tag="Mais completo", bom="Mais que o dobro de cobertura médica do Prata, com traslado médico e regresso sanitário maiores. Inclui gravidez, esportes e doenças preexistentes."),
     "dobro": dict(nome="Euro Max em Dobro", usd="US$ 180,90", v=(439.67, 307.77), medico="US$ 160.000",
-                  tag="Recomendado", bom="Mesmo preço do Euro Max, com o dobro de cobertura médica: US$ 160 mil por evento. As demais coberturas são iguais às do Euro Max."),
+                  tag="Maior cobertura médica", bom="A maior cobertura médica das três opções: US$ 160 mil por evento. Inclui gravidez, esportes e doenças preexistentes."),
+    "full": dict(nome="Full", usd="US$ 196,20", v=(491.06, 343.74), medico="US$ 100.000",
+                 tag="Recomendado", bom="O mais completo: US$ 100 mil de despesas médicas, regresso sanitário de US$ 60 mil e as maiores coberturas de cancelamento, atraso de voo, bagagem, jurídico e acidentes. Inclui gravidez, esportes e doenças preexistentes."),
 }
-ORD = ["prata", "euromax", "dobro"]
+ORD = ["prata", "dobro", "full"]
+REC = "full"
 for k in ORD:
     p = P[k]
     p["plano"] = round(sum(p["v"]), 2)
     p["upg"] = round(2 * UPG, 2)
     p["total"] = round(p["plano"] + p["upg"], 2)
-assert [P[k]["total"] for k in ORD] == [770.85, 1032.94, 1032.94]
+assert [P[k]["total"] for k in ORD] == [770.85, 1032.94, 1120.30]
 assert [round(v + UPG, 2) for v in P["prata"]["v"]] == [428.25, 342.60]
-assert [round(v + UPG, 2) for v in P["euromax"]["v"]] == [582.42, 450.52]
-MIN, MAX = P["prata"]["total"], P["dobro"]["total"]
+assert [round(v + UPG, 2) for v in P["dobro"]["v"]] == [582.42, 450.52]
+assert [round(v + UPG, 2) for v in P["full"]["v"]] == [633.81, 486.49]
+MIN, MAX = P["prata"]["total"], P["full"]["total"]
 
 INC = "incluído"
 COB = [
     ("Saúde", [
-        ("Despesas médicas e hospitalares (por evento, inclui Covid-19)", "US$ 36.000,00", "US$ 80.000,00", "US$ 160.000,00"),
+        ("Despesas médicas e hospitalares (por evento, inclui Covid-19)", "US$ 36.000,00", "US$ 160.000,00", "US$ 100.000,00"),
         ("Despesas odontológicas", "US$ 650,00", "US$ 800,00", "US$ 800,00"),
         ("Despesas farmacêuticas", "US$ 650,00", "US$ 800,00", "US$ 800,00"),
         ("Traslado médico", "US$ 9.000,00", "US$ 20.000,00", "US$ 20.000,00"),
-        ("Regresso sanitário", "US$ 18.000,00", "US$ 40.000,00", "US$ 40.000,00"),
-        ("Acompanhante em caso de hospitalização prolongada", "US$ 1.400,00", "US$ 2.000,00", "US$ 2.000,00"),
-        ("Prorrogação de estadia", "US$ 800,00", "US$ 2.000,00", "US$ 2.000,00"),
+        ("Regresso sanitário", "US$ 18.000,00", "US$ 40.000,00", "US$ 60.000,00"),
+        ("Acompanhante em caso de hospitalização prolongada", "US$ 1.400,00", "US$ 2.000,00", "US$ 2.600,00"),
+        ("Prorrogação de estadia", "US$ 800,00", "US$ 2.000,00", "US$ 1.600,00"),
         ("Gravidez, prática de esportes e doenças preexistentes", "—", INC, INC),
         ("Atendimento por telemedicina", INC, INC, INC),
         ("Orientação sobre rede médica em urgência e emergência", INC, INC, INC),
     ]),
     ("Cancelamento e interrupção", [
-        ("Cancelamento de viagem Plus Reason", "US$ 1.000,00", "US$ 1.000,00", "US$ 1.000,00"),
+        ("Cancelamento de viagem Plus Reason", "US$ 1.000,00", "US$ 1.000,00", "US$ 1.500,00"),
         ("Adicional de cancelamento Plus Reason (upgrade incluído no preço)", "US$ 2.000,00", "US$ 2.000,00", "US$ 2.000,00"),
-        ("Interrupção de viagem", "US$ 1.030,00", "US$ 920,00", "US$ 920,00"),
-        ("Retorno antecipado do segurado", "US$ 1.000,00", "US$ 1.500,00", "US$ 1.500,00"),
+        ("Interrupção de viagem", "US$ 1.030,00", "US$ 920,00", "US$ 1.200,00"),
+        ("Retorno antecipado do segurado", "US$ 1.000,00", "US$ 1.500,00", "US$ 2.000,00"),
     ]),
     ("Bagagem e voo", [
         ("Perda de bagagem", "US$ 1.000,00", "US$ 1.200,00", "US$ 1.200,00"),
-        ("Atraso de bagagem (a partir de 6 horas)", "US$ 400,00", "US$ 250,00", "US$ 250,00"),
+        ("Atraso de bagagem (a partir de 6 horas)", "US$ 400,00", "US$ 250,00", "US$ 600,00"),
         ("Danos à mala", "US$ 90,00", "US$ 130,00", "US$ 130,00"),
-        ("Atraso de voo (a partir de 6 horas)", "US$ 450,00", "US$ 250,00", "US$ 250,00"),
+        ("Atraso de voo (a partir de 6 horas)", "US$ 450,00", "US$ 250,00", "US$ 600,00"),
         ("Orientação em caso de bagagem extraviada", INC, INC, INC),
     ]),
     ("Assistência e jurídico", [
@@ -72,14 +74,14 @@ COB = [
         ("Serviços de concierge", INC, INC, INC),
         ("Orientação em caso de perda de documentos", INC, INC, INC),
         ("Orientação para reembolso de despesas", INC, INC, INC),
-        ("Despesas jurídicas", "US$ 1.000,00", "US$ 1.000,00", "US$ 1.000,00"),
-        ("Fiança e despesas legais", "US$ 10.000,00", "US$ 7.500,00", "US$ 7.500,00"),
-        ("Retorno de menores e/ou idosos", "US$ 1.800,00", "US$ 1.500,00", "US$ 1.500,00"),
-        ("Traslado de corpo", "US$ 18.000,00", "US$ 40.000,00", "US$ 40.000,00"),
+        ("Despesas jurídicas", "US$ 1.000,00", "US$ 1.000,00", "US$ 10.000,00"),
+        ("Fiança e despesas legais", "US$ 10.000,00", "US$ 7.500,00", "US$ 10.000,00"),
+        ("Retorno de menores e/ou idosos", "US$ 1.800,00", "US$ 1.500,00", "US$ 1.800,00"),
+        ("Traslado de corpo", "US$ 18.000,00", "US$ 40.000,00", "US$ 60.000,00"),
     ]),
     ("Acidentes pessoais", [
-        ("Morte acidental em viagem", "US$ 12.000,00", "US$ 12.000,00", "US$ 12.000,00"),
-        ("Invalidez permanente total ou parcial por acidente", "US$ 12.000,00", "US$ 12.000,00", "US$ 12.000,00"),
+        ("Morte acidental em viagem", "US$ 12.000,00", "US$ 12.000,00", "US$ 25.000,00"),
+        ("Invalidez permanente total ou parcial por acidente", "US$ 12.000,00", "US$ 12.000,00", "US$ 25.000,00"),
     ]),
 ]
 assert sum(len(r) for _, r in COB) == 29
@@ -87,7 +89,7 @@ assert sum(len(r) for _, r in COB) == 29
 
 def card(k):
     p = P[k]
-    rec = k == "dobro"
+    rec = k == REC
     return f'''        <div class="plan{' rec' if rec else ''}">
           <div class="ptag">{p["tag"]}</div>
           <h3>{p["nome"]}</h3>
@@ -207,7 +209,7 @@ html = f"""<!DOCTYPE html>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">Limites em dólares, como na cotação da seguradora. As linhas em destaque são as que mudam de um plano para outro.</p>
     <div class="tbl-wrap"><table class="cmp">
-      <tr><th>Cobertura</th><th>Prata</th><th>Euro Max</th><th class="rec">Euro Max em Dobro</th></tr>
+      <tr><th>Cobertura</th><th>Prata</th><th>Euro Max em Dobro</th><th class="rec">Full</th></tr>
 {linhas}
     </table></div>
   </section>
@@ -239,7 +241,8 @@ html = f"""<!DOCTYPE html>
       <h4>Bom saber</h4>
       <ul>
         <li>O seguro vale da saída do Brasil até a volta. Leve a apólice no celular: ela é pedida na imigração em alguns países europeus.</li>
-        <li><b>Euro Max e Euro Max em Dobro:</b> cobrem gravidez, prática de esportes e doenças preexistentes dentro da cobertura médica e hospitalar, e mantêm os mesmos limites na Europa, Ásia, África e Oceania.</li>
+        <li><b>Euro Max em Dobro e Full:</b> cobrem gravidez, prática de esportes e doenças preexistentes dentro da cobertura médica e hospitalar. O Prata não cobre.</li>
+        <li><b>Euro Max em Dobro x Full:</b> o Em Dobro tem a maior cobertura médica (US$ 160 mil). O Full custa {brl(P["full"]["total"] - P["dobro"]["total"])} a mais para os dois e cobre mais em quase todo o resto: regresso sanitário, cancelamento, atraso de voo e de bagagem, despesas jurídicas e acidentes pessoais.</li>
         <li>Para usar o seguro, ligue para a central de atendimento, que funciona 24 horas, antes de ir a um médico ou hospital, sempre que possível.</li>
       </ul>
       <h4>Não inclui</h4>
