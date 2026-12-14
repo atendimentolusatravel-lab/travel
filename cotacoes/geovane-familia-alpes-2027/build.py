@@ -41,13 +41,13 @@ VOOS = [
                ("AZ 577", "GVA", "FCO", "21 jan · 18:55", "21 jan · 20:30", "1h35", "223", "W"),
                ("AZ 674", "FCO", "GRU", "21 jan · 21:50", "22 jan · 06:25", "12h35", "339", "W")],
          chega="12/01 às 10:45", sai="21/01 às 18:55", pousa="22/01 às 06:25"),
-    dict(n="Iberia", cor="#d7192d", via="Madri", total=27900.26, bag="tarifa Basic · sem mala despachada", bag_ok=False,
-         ida=("segunda, 11 de janeiro", "5h55", "18h15"), volta=("quinta, 21 de janeiro", "3h45", "17h00"),
-         legs=[("IB 268", "GRU", "MAD", "11 jan · 15:10", "12 jan · 05:30", "10h20", "332", "M"),
-               ("IB 615", "MAD", "GVA", "12 jan · 11:25", "12 jan · 13:25", "2h00", "320", "M"),
+    dict(n="Iberia", cor="#d7192d", via="Madri", total=28710.74, bag="1 mala despachada por pessoa", bag_ok=True,
+         ida=("segunda, 11 de janeiro", "14h50", "27h10"), volta=("quinta, 21 de janeiro", "3h45", "17h00"),
+         legs=[("IB 268", "GRU", "MAD", "11 jan · 15:10", "12 jan · 05:30", "10h20", "332", "L"),
+               ("IB 621", "MAD", "GVA", "12 jan · 20:20", "12 jan · 22:20", "2h00", "320", "L"),
                ("IB 622", "GVA", "MAD", "21 jan · 06:00", "21 jan · 08:05", "2h05", "320", "O"),
                ("IB 271", "MAD", "GRU", "21 jan · 11:50", "21 jan · 19:00", "11h10", "359", "O")],
-         chega="12/01 às 13:25", sai="21/01 às 06:00", pousa="21/01 às 19:00"),
+         chega="12/01 às 22:20", sai="21/01 às 06:00", pousa="21/01 às 19:00"),
     dict(n="KLM", cor="#00a1de", via="Amsterdã", total=30166.69, bag="tarifa Light · sem mala despachada", bag_ok=False,
          ida=("segunda, 11 de janeiro", "1h30", "14h25"), volta=("quinta, 21 de janeiro", "1h45", "15h40"),
          legs=[("G3 5519", "GRU", "AMS", "11 jan · 13:55", "12 jan · 05:25", "11h30", "789", "T"),
@@ -229,7 +229,7 @@ DIAS = [
     ("11", "segunda", "São Paulo", "Embarque para a Europa", [
         f"Voo noturno para Genebra, com conexão em Roma, Madri ou Amsterdã. Saída de Guarulhos às 15:45 (ITA), 15:10 (Iberia) ou 13:55 (KLM) {Q}"]),
     ("12", "terça", "Genebra", "Chegada a Genebra", [
-        f"Pouso em Genebra às 10:45 (ITA), 13:25 (Iberia) ou 08:20 (KLM) {Q}",
+        f"Pouso em Genebra às 10:45 (ITA), 22:20 (Iberia) ou 08:20 (KLM) {Q}",
         f"Traslado do aeroporto ao hotel {Q}",
         f"Fim de tarde à beira do lago Léman, com o Jet d'Eau iluminado {S}"]),
     ("13", "quarta", "Genebra", "Dia em Genebra", [
@@ -320,7 +320,7 @@ html = f"""<!DOCTYPE html>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">Três opções em classe econômica, todas com ida em 11/01 e volta em 21/01. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}). Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
 {chr(10).join(air(i, v) for i, v in enumerate(VOOS, 1))}
-    <p class="note" style="margin-top:16px">Iberia e KLM estão em tarifas <b>sem mala despachada</b>: só a bagagem de mão está incluída. Para levar malas (e roupa de esqui), a bagagem é contratada à parte e o valor final dessas opções sobe. A ITA já inclui 1 mala por pessoa.</p>
+    <p class="note" style="margin-top:16px">ITA e Iberia incluem <b>1 mala despachada por pessoa</b>. A KLM está em tarifa <b>sem mala despachada</b>: só a bagagem de mão está incluída, e a mala (com a roupa de esqui) é contratada à parte, o que aumenta o valor dessa opção. Na Iberia, a conexão de ida em Madri é longa (14h50) e a chegada a Genebra é às 22:20.</p>
   </section>
 
   <section class="section sh" style="background:var(--cream)">
@@ -395,7 +395,7 @@ html = f"""<!DOCTYPE html>
       </ul>
       <h4>Não inclui</h4>
       <ul>
-        <li>Malas despachadas nas opções Iberia e KLM</li>
+        <li>Malas despachadas na opção KLM</li>
         <li>Traslados entre as cidades e do hotel ao aeroporto em 21/01</li>
         <li>Ski pass, aulas de esqui e aluguel de equipamentos</li>
         <li>Passeios sugeridos no roteiro</li>
