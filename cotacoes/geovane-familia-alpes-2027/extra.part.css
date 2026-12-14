@@ -25,3 +25,4 @@
 .tag-s{color:var(--green-dark);background:#eef2e6;border:1px solid #dde5cf}
 @media(max-width:720px){.dayrow{grid-template-columns:52px 1fr;gap:12px}.daynum .d{font-size:1.5rem}.cias{padding:12px 16px}}
 .hgrid.three .hotel-top{flex-direction:column;gap:6px}.hgrid.three .hotel-price{text-align:left}
+.segt{min-width:640px}.segt td.v{text-align:right;white-space:nowrap}.segt td:first-child{font-size:.84rem}

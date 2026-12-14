@@ -130,6 +130,20 @@ TRECHOS = [
 ]
 TRANSFER = 599.10
 
+# seguro viagem · 11 a 21/01/2027 · 11 dias · 3 segurados · cobertura Europa em EUR · câmbio USD 5,74
+# (nome, total R$, [médicas, odonto, medicamentos, regresso sanitário, traslado médico,
+#  extravio de bagagem, cancelamento, interrupção, morte acidental, invalidez por acidente])
+SEG = [
+    ("Plano 35", 1351.26, ["35.000", "500", "500", "30.000", "3.000", "1.200", "—", "—", "20.000", "20.000"]),
+    ("Plano 150", 1422.60, ["150.000", "700", "1.000", "60.000", "5.000", "1.200", "2.000", "500", "30.000", "20.000"]),
+    ("Plano 250", 1517.61, ["250.000", "700", "1.000", "100.000", "10.000", "1.200", "2.000", "500", "30.000", "20.000"]),
+    ("Plano 60", 1527.03, ["60.000", "500", "1.000", "40.000", "3.000", "1.200", "500", "500", "20.000", "20.000"]),
+]
+COBS = ["Despesas médicas e hospitalares (inclui Covid-19)", "Despesas odontológicas", "Medicamentos", "Regresso sanitário",
+        "Traslado médico", "Extravio de bagagem", "Cancelamento de viagem", "Interrupção de viagem",
+        "Morte acidental", "Invalidez por acidente"]
+assert [x[1] for x in SEG] == sorted(x[1] for x in SEG)
+
 for tr in TRECHOS:  # mais em conta primeiro
     mins = [min(v for *_, v in q) for _, q, _m in tr["ops"]]
     assert mins == sorted(mins), tr["t"]
@@ -174,9 +188,9 @@ MIN_AIR, MAX_AIR = VOOS[0]["total"], VOOS[-1]["total"]
 mins = [min(v for _, q, _m in tr["ops"] for *_, v in q) for tr in TRECHOS]
 maxs = [max(v for _, q, _m in tr["ops"] for *_, v in q) for tr in TRECHOS]
 MIN_H, MAX_H = sum(mins) + TRANSFER, sum(maxs) + TRANSFER
-MIN_T, MAX_T = round(MIN_AIR + MIN_H, 2), round(MAX_AIR + MAX_H, 2)
+MIN_T, MAX_T = round(MIN_AIR + MIN_H + SEG[0][1], 2), round(MAX_AIR + MAX_H + SEG[-1][1], 2)
 assert (round(MIN_H, 2), round(MAX_H, 2)) == (42611.10, 56052.10)
-assert (MIN_T, MAX_T) == (69209.33, 86218.79), (MIN_T, MAX_T)
+assert (MIN_T, MAX_T) == (70560.59, 87745.82), (MIN_T, MAX_T)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">3 passageiros</td></tr>',
      '      <tr class="sec-row"><td colspan="3">Aéreo <span>· escolher 1 · classe econômica</span></td></tr>']
@@ -191,8 +205,23 @@ for tr in TRECHOS:
         for quarto, reg, v in q:
             R.append(f'      <tr><td><b>{H[k]["nome"]}</b><div class="rm">{quarto} · {reg.lower()}{" · cancelamento com multa" if m else ""}</div></td>'
                      f'<td>{tr["dd"]}</td><td class="v">{brl(v)}</td></tr>')
-R.append(f'      <tr class="total-row"><td colspan="2">Total da viagem · aéreo + hospedagem + traslado</td><td class="v">{brl(MIN_T)} – {brl(MAX_T)[3:]}</td></tr>')
+R.append('      <tr class="sec-row"><td colspan="3">Seguro viagem <span>· escolher 1 · 11 a 21/01 · 3 segurados</span></td></tr>')
+for nome, tot, c in SEG:
+    R.append(f'      <tr><td><b>{nome}</b><div class="rm">Despesas médicas até € {c[0]}</div></td><td>11 dias</td><td class="v">{brl(tot)}</td></tr>')
+R.append(f'      <tr class="total-row"><td colspan="2">Total da viagem · aéreo + hospedagem + traslado + seguro</td><td class="v">{brl(MIN_T)} – {brl(MAX_T)[3:]}</td></tr>')
 rows = "\n".join(R)
+
+# ---------------------------------------------------------------- seguro
+def segcel(v):
+    return "—" if v == "—" else "€ " + v
+
+
+seg_rows = "\n".join(f'      <tr><td>{cb}</td>' + "".join(f'<td class="v">{segcel(x[2][i])}</td>' for x in SEG) + "</tr>" for i, cb in enumerate(COBS))
+seguro = f'''    <div class="tbl-wrap"><table class="segt">
+      <tr class="head-row"><td>Cobertura</td>{"".join(f'<td class="v">{n}</td>' for n, *_ in SEG)}</tr>
+{seg_rows}
+      <tr class="total-row"><td>Total · 3 viajantes</td>{"".join(f'<td class="v">{brl(t)}</td>' for _, t, _c in SEG)}</tr>
+    </table></div>'''
 
 # ---------------------------------------------------------------- roteiro
 Q, S = '<span class="tag-q">cotado</span>', '<span class="tag-s">sugestão</span>'
@@ -316,6 +345,16 @@ html = f"""<!DOCTYPE html>
   </section>
 
   <section class="section sh" style="background:var(--cream)">
+    <span class="eyebrow">Proteção</span>
+    <h2>Seguro viagem</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Quatro planos para os <b>3 viajantes</b>, de 11 a 21/01/2027 (11 dias), válidos em toda a Europa. Valores em reais, total para os 3; coberturas em euros. <b>Escolher 1 plano.</b></p>
+{seguro}
+    <p class="note" style="margin-top:12px">Todos os planos incluem assistência médica 24h, traslado de um familiar, hospedagem de acompanhante, prorrogação de estadia, regresso de menores, assistência em caso de perda de documentos, localização de bagagem e reembolso por atraso de voo (€ 100) e de bagagem (€ 200). Os planos 150 e 250 incluem também mala protegida e compra protegida (€ 500). Valores calculados com o dólar a R$ 5,74 em {EMISSAO}.</p>
+    <p class="note" style="margin-top:8px">Como a viagem inclui esqui, a cobertura para acidentes na prática de esportes de inverno é confirmada com a seguradora antes da emissão.</p>
+  </section>
+
+  <section class="section sh">
     <span class="eyebrow">Dia a dia</span>
     <h2>Roteiro</h2>
     <div class="accent-line"></div>
@@ -323,16 +362,16 @@ html = f"""<!DOCTYPE html>
 {roteiro}
   </section>
 
-  <section class="section sh">
+  <section class="section sh" style="background:var(--cream)">
     <span class="eyebrow">Investimento</span>
     <h2>Resumo de valores</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">*Valores em reais, totais para os 3 passageiros ({GRUPO}). Escolher 1 voo e 1 hotel em cada trecho. Nada reservado, apenas cotado.</p>
+    <p class="note" style="margin-top:16px">*Valores em reais, totais para os 3 passageiros ({GRUPO}). Escolher 1 voo, 1 hotel em cada trecho e 1 plano de seguro. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
 {rows}
     </table></div>
     <div class="flval"><span class="lbl">Total da viagem · 3 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme o voo e os hotéis escolhidos</div></div></div>
-    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma o voo da ITA, o Hilton na chegada, o Ecrin Blanc, o Héliopic, o Hilton Twin sem café na última noite e o traslado. O maior soma o voo da KLM, o Edelweiss na chegada, o Carlina, o Lykke, o Edelweiss com café na última noite e o traslado.</p>
+    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma o voo da ITA, o Hilton na chegada, o Ecrin Blanc, o Héliopic, o Hilton Twin sem café na última noite, o traslado e o seguro Plano 35. O maior soma o voo da KLM, o Edelweiss na chegada, o Carlina, o Lykke, o Edelweiss com café na última noite, o traslado e o seguro Plano 60.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
@@ -352,6 +391,7 @@ html = f"""<!DOCTYPE html>
         <li>9 noites de hospedagem: Genebra (2), Courchevel (4), Chamonix (2) e Genebra (1)</li>
         <li>Café da manhã em Courchevel e Chamonix, e em Genebra conforme a tarifa escolhida</li>
         <li>Traslado do aeroporto de Genebra ao hotel em 12/01</li>
+        <li>Seguro viagem para os 3, no plano escolhido</li>
       </ul>
       <h4>Não inclui</h4>
       <ul>
@@ -359,7 +399,6 @@ html = f"""<!DOCTYPE html>
         <li>Traslados entre as cidades e do hotel ao aeroporto em 21/01</li>
         <li>Ski pass, aulas de esqui e aluguel de equipamentos</li>
         <li>Passeios sugeridos no roteiro</li>
-        <li>Seguro viagem, obrigatório para entrar no espaço Schengen</li>
         <li>Taxa de turismo local cobrada pelos hotéis, refeições não descritas, gorjetas e despesas pessoais</li>
       </ul>
       <h4>Observações</h4>

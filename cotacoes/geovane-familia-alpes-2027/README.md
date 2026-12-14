@@ -10,8 +10,10 @@ Cotação nova (14/12/2026), com as datas alteradas pelo cliente. Substitui, par
 - **Fotos:** `fotos.json` (Tripadvisor). Hilton, Edelweiss, Ecrin Blanc e Lykke vêm da cotação anterior.
   Substituições: Héliopic sem foto de banheiro (entra a piscina); Lykke sem banheiro (varanda);
   Carlina sem foto profissional de quarto (foto de hóspede).
-- **Faixa:** R$ 69.209,33 (ITA + Hilton + Ecrin Blanc + Héliopic + Hilton Twin sem café + traslado) a
-  R$ 86.218,79 (KLM + Edelweiss + Carlina + Lykke + Edelweiss com café + traslado).
+- **Seguro:** 4 planos (35, 150, 250 e 60), 11 a 21/01, 3 segurados, imagem enviada pela agência em 14/12/2026.
+  O nome da seguradora não aparece na página.
+- **Faixa:** R$ 70.560,59 (ITA + Hilton + Ecrin Blanc + Héliopic + Hilton Twin sem café + traslado + Plano 35) a
+  R$ 87.745,82 (KLM + Edelweiss + Carlina + Lykke + Edelweiss com café + traslado + Plano 60).
 - **Fora da cotação:** traslados entre cidades e de volta ao aeroporto, malas na Iberia e na KLM,
-  ski pass, aulas, equipamentos, passeios e seguro.
+  ski pass, aulas, equipamentos e passeios.
 - **Publicação:** projeto Vercel `cotacao-geovane-alpes`.
