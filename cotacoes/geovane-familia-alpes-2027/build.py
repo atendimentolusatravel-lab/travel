@@ -48,14 +48,13 @@ VOOS = [
                ("IB 622", "GVA", "MAD", "21 jan · 06:00", "21 jan · 08:05", "2h05", "320", "O"),
                ("IB 271", "MAD", "GRU", "21 jan · 11:50", "21 jan · 19:00", "11h10", "359", "O")],
          chega="12/01 às 22:20", sai="21/01 às 06:00", pousa="21/01 às 19:00"),
-    dict(n="KLM", cor="#00a1de", via="Amsterdã", total=30166.69, bag="tarifa Light · sem mala despachada", bag_ok=False,
+    dict(n="KLM", cor="#00a1de", via="Amsterdã", total=29685.62, bag="1 mala despachada por pessoa", bag_ok=True,
          ida=("segunda, 11 de janeiro", "1h30", "14h25"), volta=("quinta, 21 de janeiro", "1h45", "15h40"),
-         legs=[("G3 5519", "GRU", "AMS", "11 jan · 13:55", "12 jan · 05:25", "11h30", "789", "T"),
-               ("KL 1929", "AMS", "GVA", "12 jan · 06:55", "12 jan · 08:20", "1h25", "73H", "M"),
-               ("G3 5602", "GVA", "AMS", "21 jan · 07:10", "21 jan · 09:00", "1h50", "73H", "U"),
-               ("G3 5501", "AMS", "GRU", "21 jan · 10:45", "21 jan · 18:50", "12h05", "77W", "U")],
-         chega="12/01 às 08:20", sai="21/01 às 07:10", pousa="21/01 às 18:50",
-         obs="Voos operados pela KLM; os trechos com número G3 são vendidos pela GOL em parceria."),
+         legs=[("KL 794", "GRU", "AMS", "11 jan · 13:55", "12 jan · 05:25", "11h30", "789", "U"),
+               ("KL 1929", "AMS", "GVA", "12 jan · 06:55", "12 jan · 08:20", "1h25", "73H", "U"),
+               ("KL 1928", "GVA", "AMS", "21 jan · 07:10", "21 jan · 09:00", "1h50", "73H", "N"),
+               ("KL 791", "AMS", "GRU", "21 jan · 10:45", "21 jan · 18:50", "12h05", "77W", "N")],
+         chega="12/01 às 08:20", sai="21/01 às 07:10", pousa="21/01 às 18:50"),
 ]
 assert [v["total"] for v in VOOS] == sorted(v["total"] for v in VOOS)
 
@@ -190,7 +189,7 @@ maxs = [max(v for _, q, _m in tr["ops"] for *_, v in q) for tr in TRECHOS]
 MIN_H, MAX_H = sum(mins) + TRANSFER, sum(maxs) + TRANSFER
 MIN_T, MAX_T = round(MIN_AIR + MIN_H + SEG[0][1], 2), round(MAX_AIR + MAX_H + SEG[-1][1], 2)
 assert (round(MIN_H, 2), round(MAX_H, 2)) == (42611.10, 56052.10)
-assert (MIN_T, MAX_T) == (70560.59, 87745.82), (MIN_T, MAX_T)
+assert (MIN_T, MAX_T) == (70560.59, 87264.75), (MIN_T, MAX_T)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">3 passageiros</td></tr>',
      '      <tr class="sec-row"><td colspan="3">Aéreo <span>· escolher 1 · classe econômica</span></td></tr>']
@@ -320,7 +319,7 @@ html = f"""<!DOCTYPE html>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">Três opções em classe econômica, todas com ida em 11/01 e volta em 21/01. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}). Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
 {chr(10).join(air(i, v) for i, v in enumerate(VOOS, 1))}
-    <p class="note" style="margin-top:16px">ITA e Iberia incluem <b>1 mala despachada por pessoa</b>. A KLM está em tarifa <b>sem mala despachada</b>: só a bagagem de mão está incluída, e a mala (com a roupa de esqui) é contratada à parte, o que aumenta o valor dessa opção. Na Iberia, a conexão de ida em Madri é longa (14h50) e a chegada a Genebra é às 22:20.</p>
+    <p class="note" style="margin-top:16px">As três opções incluem <b>1 mala despachada por pessoa</b>. Na Iberia, a conexão de ida em Madri é longa (14h50) e a chegada a Genebra é às 22:20.</p>
   </section>
 
   <section class="section sh" style="background:var(--cream)">
@@ -395,7 +394,6 @@ html = f"""<!DOCTYPE html>
       </ul>
       <h4>Não inclui</h4>
       <ul>
-        <li>Malas despachadas na opção KLM</li>
         <li>Traslados entre as cidades e do hotel ao aeroporto em 21/01</li>
         <li>Ski pass, aulas de esqui e aluguel de equipamentos</li>
         <li>Passeios sugeridos no roteiro</li>
