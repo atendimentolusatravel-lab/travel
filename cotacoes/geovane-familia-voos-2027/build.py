@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera src/index.html — cotação só de voos · Geovane e família · São Paulo ⇄ Zurique · 11 a 22/01/2027.
 
-Fonte: imagem com 3 opções de voo enviada pela agência em 15/12/2026. Valores em BRL, total para os
+Fonte: imagens com 4 opções de voo enviadas pela agência em 15/12/2026. Valores em BRL, total para os
 3 passageiros (2 adultos + 1 criança). Ordem: da mais em conta para a mais cara.
 """
 import pathlib
@@ -49,6 +49,11 @@ VOOS = [
          ida_legs=IDA_ITA,
          volta_legs=[(LX, "LX 92", "ZRH", "GRU", "21 jan · 22:35", "22 jan · 06:40", "12h05", "77W", "V")],
          chega="12/01 às 10:05", sai="21/01 às 22:35", pousa="22/01 às 06:40"),
+    dict(t="Swiss · voos diretos", cias=[LX], total=44234.41,
+         ida=("voo direto", "11h15"), volta=("voo direto", "12h05"),
+         ida_legs=[(LX, "LX 93", "GRU", "ZRH", "11 jan · 19:25", "12 jan · 10:40", "11h15", "77W", "U")],
+         volta_legs=[(LX, "LX 92", "ZRH", "GRU", "21 jan · 22:35", "22 jan · 06:40", "12h05", "77W", "V")],
+         chega="12/01 às 10:40", sai="21/01 às 22:35", pousa="22/01 às 06:40"),
 ]
 assert [v["total"] for v in VOOS] == sorted(v["total"] for v in VOOS)
 MIN, MAX = VOOS[0]["total"], VOOS[-1]["total"]
@@ -88,7 +93,7 @@ rows = "\n".join(
 CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="2">{svg}</svg></span><b>{n}</b>&nbsp;{t}</div>')
 chips = "\n      ".join(CHIP.format(**c) for c in [
-    dict(svg='<path d="M2 16l20-6-2-3-7 2-5-6-2 1 3 7-5 2-2-2-1 1z"/>', n="3", t="Opções de voo"),
+    dict(svg='<path d="M2 16l20-6-2-3-7 2-5-6-2 1 3 7-5 2-2-2-1 1z"/>', n=str(len(VOOS)), t="Opções de voo"),
     dict(svg='<circle cx="9" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 .8-3.4 2-4"/>', n="2+1", t="Adultos e criança"),
     dict(svg='<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>', n="1", t="Mala por pessoa"),
     dict(svg='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', n="", t="Classe econômica"),
@@ -123,7 +128,7 @@ html = f"""<!DOCTYPE html>
     <div class="hero-info">
       <div>
         <div class="lbl">Detalhes</div>
-        <p>3 opções de voo em classe econômica, todas com 1 mala despachada por pessoa: ITA Airways via Roma, KLM via Amsterdã e ITA Airways na ida com Swiss direto na volta</p>
+        <p>4 opções de voo em classe econômica, todas com 1 mala despachada por pessoa: ITA Airways via Roma, KLM via Amsterdã, ITA Airways na ida com Swiss direto na volta e Swiss direto na ida e na volta</p>
         <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em <b>reais</b>, totais para os 3 passageiros</p>
       </div>
       <div class="r"><div class="lbl">Contato</div><p>+55 41 99189-6076<br>Curitiba - PR</p></div>
@@ -137,7 +142,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Aéreo</span>
     <h2>Voos</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Três opções em classe econômica, com ida em 11/01 e volta em 21/01, do valor mais em conta para o mais alto. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}), com <b>1 mala despachada por pessoa</b>. Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
+    <p class="note" style="margin-top:16px">Quatro opções em classe econômica, com ida em 11/01 e volta em 21/01, do valor mais em conta para o mais alto. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}), com <b>1 mala despachada por pessoa</b>. Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
 {chr(10).join(air(i, v) for i, v in enumerate(VOOS, 1))}
   </section>
 
@@ -180,7 +185,8 @@ html = f"""<!DOCTYPE html>
       <h4>Observações</h4>
       <ul>
         <li><b>Horários da volta:</b> com a ITA a saída de Zurique é às 19:10, e com a Swiss às 22:35, em voo direto: dá para aproveitar o último dia. Com a KLM a saída é às 06:50, e é preciso estar no aeroporto de madrugada.</li>
-        <li><b>Chegada:</b> nas opções com a ITA, a família chega a Zurique às 10:05 do dia 12. Com a KLM, às 16:45.</li>
+        <li><b>Chegada:</b> nas opções com a ITA, a família chega a Zurique às 10:05 do dia 12; com a Swiss direta, às 10:40; com a KLM, às 16:45.</li>
+        <li><b>Voo direto:</b> a opção 4 é a única sem conexão nos dois sentidos (11h15 na ida e 12h05 na volta), com saída de Guarulhos às 19:25.</li>
         <li>Este documento não constitui confirmação ou reserva firme dos serviços descritos. Os valores e a disponibilidade são confirmados apenas no pagamento.</li>
       </ul>
     </div>
