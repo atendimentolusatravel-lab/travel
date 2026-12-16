@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Gera src/index.html — Tarter Mountain Suites (El Tarter, Andorra) · Rodrigo Barrozo · 2 adultos · 30/01 a 05/02/2027 (6 noites).
 
-Fonte: tabela enviada pela agência em 16/12/2026, com 2 categorias de apartamento sem café da manhã, valores em reais
-para a estada: R$ 20.242 (vista da montanha e balcão) e R$ 21.157 (superior com lareira).
+Fonte: tabela enviada pela agência em 16/12/2026, com 2 categorias de apartamento sem café da manhã, tarifa parcialmente
+reembolsável, valores em reais para a estada: R$ 18.044 (vista da montanha e balcão) e R$ 20.858 (superior com lareira).
+Antes (primeira tabela do mesmo dia): R$ 20.242 e R$ 21.157.
 Mesmo visual da cotação do Vall d'Isard (verde e dourado, sem foto de capa).
 Informações do hotel: Booking.com (16/12/2026). Fotos: fotos.json (galeria da Booking, escolhidas a olho).
 """
@@ -19,14 +20,14 @@ EMISSAO = "16/12/2026"
 NOITES = 6
 PARC_N = 10
 OPCOES = [
-    dict(fid="vista", valor=20242.00, nome="Apartamento com vista da montanha e balcão",
+    dict(fid="vista", valor=18044.00, nome="Apartamento com vista da montanha e balcão",
          quarto="1 quarto com cama de casal grande · sala de estar · cozinha equipada · balcão com vista da montanha",
          res="Residência Sant Jaume de Ransol: vista da montanha, a cerca de 5 minutos de carro das pistas.",
-         tags=[("no", "Sem café da manhã"), ("ok", "Balcão"), ("ok", "Cozinha equipada")]),
-    dict(fid="lareira", valor=21157.00, nome="Apartamento superior com lareira",
+         tags=[("no", "Sem café da manhã"), ("no", "Parcialmente reembolsável"), ("ok", "Balcão"), ("ok", "Cozinha equipada")]),
+    dict(fid="lareira", valor=20858.00, nome="Apartamento superior com lareira",
          quarto="1 quarto com cama de casal grande · sala de estar com lareira · cozinha equipada",
          res="Residência Sant Pere del Tarter: apartamentos com lareira, a cerca de 5 minutos das pistas.",
-         tags=[("no", "Sem café da manhã"), ("ok", "Lareira"), ("ok", "Cozinha equipada")]),
+         tags=[("no", "Sem café da manhã"), ("no", "Parcialmente reembolsável"), ("ok", "Lareira"), ("ok", "Cozinha equipada")]),
 ]
 assert [o["valor"] for o in OPCOES] == sorted(o["valor"] for o in OPCOES)  # mais barata primeiro
 HOTEL = "Tarter Mountain Suites"
@@ -68,7 +69,7 @@ chips = "\n      ".join(CHIP.format(**c) for c in [
     dict(svg='<path d="M3 20l6-10 4 6 3-4 5 8z"/>', n="1", t="Estação de esqui"),
 ])
 linhas = "\n".join(
-    f'      <tr><td><b>Opção {n} · {o["nome"]}</b><div class="rm">{HOTEL} · sem café da manhã · {NOITES} noites</div></td><td class="v">{brl(o["valor"])}</td></tr>'
+    f'      <tr><td><b>Opção {n} · {o["nome"]}</b><div class="rm">{HOTEL} · sem café da manhã · parcialmente reembolsável · {NOITES} noites</div></td><td class="v">{brl(o["valor"])}</td></tr>'
     for n, o in enumerate(OPCOES, 1))
 faixa = f'{brl(OPCOES[0]["valor"])} a {brl(OPCOES[-1]["valor"])}'
 
@@ -162,7 +163,7 @@ html = f"""<!DOCTYPE html>
         <li>No check-in o hotel pede documento com foto e cartão de crédito, e faz uma caução de € 150, devolvida em até 14 dias após o check-out.</li>
         <li>Andorra cobra taxa turística de cerca de € 2 por pessoa por noite, que pode ser cobrada no hotel.</li>
         <li>O hotel tem duas residências, indicadas em cada opção. A residência é confirmada na reserva.</li>
-        <li>As condições de cancelamento são informadas no momento da reserva.</li>
+        <li>Tarifa parcialmente reembolsável: em caso de cancelamento, parte do valor não é devolvida. As condições exatas são informadas no momento da reserva.</li>
         <li>Barcelona → El Tarter: cerca de 3 horas de carro.</li>
         <li>Este documento não constitui confirmação ou reserva firme dos serviços descritos.</li>
       </ul>
