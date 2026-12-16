@@ -26,7 +26,7 @@ OPCOES = [
          tags=[("no", "Sem café da manhã"), ("no", "Parcialmente reembolsável"), ("ok", "Balcão"), ("ok", "Cozinha equipada")]),
     dict(fid="lareira", valor=20858.00, nome="Apartamento superior com lareira",
          quarto="1 quarto com cama de casal grande · sala de estar com lareira · cozinha equipada",
-         res="Residência Sant Pere del Tarter: apartamentos com lareira, a cerca de 5 minutos das pistas.",
+         res="Residência Sant Pere del Tarter: apartamentos com lareira, a cerca de 5 minutos a pé da estação de esqui.",
          tags=[("no", "Sem café da manhã"), ("no", "Parcialmente reembolsável"), ("ok", "Lareira"), ("ok", "Cozinha equipada")]),
 ]
 assert [o["valor"] for o in OPCOES] == sorted(o["valor"] for o in OPCOES)  # mais barata primeiro
