@@ -12,7 +12,7 @@ from html import escape as esc
 
 ROOT = pathlib.Path(__file__).parent
 exec((ROOT / "css.part.py").read_text())
-CSS = CSS.replace("</style>", ".hgrid.one .hotel{max-width:760px}\n.hotel+.hotel{margin-top:22px}\n.opt{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}\n</style>")
+CSS = CSS.replace("</style>", ".hgrid.one .hotel{max-width:760px}\n.hotel+.hotel{margin-top:22px}\n.res{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:9px 12px;background:var(--cream);border-left:3px solid var(--gold);border-radius:6px;font-size:.84rem;color:var(--ink);line-height:1.5}\n.res svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px;color:var(--gold)}\n.res b{color:var(--green-dark)}\n.opt{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}\n</style>")
 
 FOTOS = json.loads((ROOT / "fotos.json").read_text())
 EMISSAO = "16/12/2026"
@@ -21,9 +21,11 @@ PARC_N = 10
 OPCOES = [
     dict(fid="vista", valor=20242.00, nome="Apartamento com vista da montanha e balcão",
          quarto="1 quarto com cama de casal grande · sala de estar · cozinha equipada · balcão com vista da montanha",
+         res="Residência Sant Jaume de Ransol: vista da montanha, a cerca de 5 minutos de carro das pistas.",
          tags=[("no", "Sem café da manhã"), ("ok", "Balcão"), ("ok", "Cozinha equipada")]),
     dict(fid="lareira", valor=21157.00, nome="Apartamento superior com lareira",
          quarto="1 quarto com cama de casal grande · sala de estar com lareira · cozinha equipada",
+         res="Residência Sant Pere del Tarter: apartamentos com lareira, a cerca de 5 minutos das pistas.",
          tags=[("no", "Sem café da manhã"), ("ok", "Lareira"), ("ok", "Cozinha equipada")]),
 ]
 assert [o["valor"] for o in OPCOES] == sorted(o["valor"] for o in OPCOES)  # mais barata primeiro
@@ -37,6 +39,7 @@ def brl(x):
     return "R$ " + f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 BLDG = '<span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span>'
 
 
@@ -52,7 +55,7 @@ for n, o in enumerate(OPCOES, 1):
     cards.append(
         f'        <div class="hotel"><div class="hotel-top"><div class="hotel-name">{BLDG}<span><span class="opt">Opção {n}</span><br>{HOTEL}<span class="loc2">{o["nome"]}</span></span></div>'
         f'<div class="hotel-price"><div class="v">{brl(o["valor"])}</div><div class="u">{NOITES} noites · 2 adultos</div><div class="u">ou {PARC_N}x de {brl(o["valor"] / PARC_N)}</div></div></div>{galeria(o["fid"])}'
-        f'<div class="hotel-room"><b>{o["quarto"]}</b><div class="bom">{BOM}</div></div>'
+        f'<div class="hotel-room"><b>{o["quarto"]}</b><div class="res">{PIN}<span><b>Localização.</b> {o["res"]}</span></div><div class="bom">{BOM}</div></div>'
         f'<div class="tags">{tags}</div></div>')
 cards = "\n".join(cards)
 
@@ -158,7 +161,7 @@ html = f"""<!DOCTYPE html>
         <li>Check-in das 16h às 20h; check-out até as 11h. É preciso avisar o hotel do horário previsto de chegada.</li>
         <li>No check-in o hotel pede documento com foto e cartão de crédito, e faz uma caução de € 150, devolvida em até 14 dias após o check-out.</li>
         <li>Andorra cobra taxa turística de cerca de € 2 por pessoa por noite, que pode ser cobrada no hotel.</li>
-        <li>O hotel tem duas residências: Sant Pere del Tarter, com apartamentos com lareira, a cerca de 5 minutos das pistas, e Sant Jaume de Ransol, com vista para a montanha, a cerca de 5 minutos de carro das pistas. A residência é confirmada na reserva.</li>
+        <li>O hotel tem duas residências, indicadas em cada opção. A residência é confirmada na reserva.</li>
         <li>As condições de cancelamento são informadas no momento da reserva.</li>
         <li>Barcelona → El Tarter: cerca de 3 horas de carro.</li>
         <li>Este documento não constitui confirmação ou reserva firme dos serviços descritos.</li>
