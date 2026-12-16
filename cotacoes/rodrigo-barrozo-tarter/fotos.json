@@ -1,0 +1,38 @@
+{
+ "vista": {
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "mesa (no lugar do caf\u00e9)",
+   "varanda",
+   "sala"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/83676360.jpg?k=af6410a55b277cc365d5fff3f8efde79b5591e41b2efedcecebce000ea2bedb6&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/83660308.jpg?k=9050cdf4e7c65271e472f387b0a6ad574b130ff050c9229fd70a62b5e8932f1f&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/119011791.jpg?k=80c24cf4913748a9a29fa2765216b8bf0257b9b296443e42e2d5d4a04ea54228&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/83660729.jpg?k=21d00e9a1defe6d2ad6ee2e8a70714d22e5d14a73d7360ad5dacc3beaf38f655&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/83660643.jpg?k=e28442c4d5b9d59ae12511bec96029311ae0d0f2143c689a78df30a54b465a28&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/83661012.jpg?k=7e579cdf1bd33e98e5e631fcc3a52b3651a51fe14d40c7e6522cf4b2917439b0&o="
+  ]
+ },
+ "lareira": {
+  "tipos": [
+   "fachada",
+   "quarto",
+   "banheiro",
+   "mesa posta (no lugar do caf\u00e9)",
+   "lareira",
+   "vista"
+  ],
+  "fotos": [
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/82661596.jpg?k=ab0c395eb26c4118d28ef2f777851d619a5c35004980a6481ac99c35f4b52b8d&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/81349009.jpg?k=6d54f732cd9cec2586ae7b5acce7e33f8ffd81f0fbca75cad34f4de905d2a31e&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/81348943.jpg?k=b4349461a92c9e7ccd4780f9937210fa1e31fbab749501b9d1cc609735fdb356&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/81349254.jpg?k=408bec39c9691577c3cb74dec1d196028152aed3dd8bed0119b89b3bdfaacee6&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/81349196.jpg?k=337dbbdb3d388374e2a056b4f972ec7c8149ccb44a565ecf19dabed728e7cb52&o=",
+   "https://cf.bstatic.com/xdata/images/hotel/max1024x768/81349252.jpg?k=a6d0acd34672e5e682cd9c69c636e91db235029fc52248356147f71407dbcf13&o="
+  ]
+ }
+}
