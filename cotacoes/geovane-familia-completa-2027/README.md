@@ -13,5 +13,6 @@ Não substitui `../geovane-familia-alpes-2027/` (cotação de hotéis com opçõ
   R$ 111.711,99, com a Opção 2 R$ 148.373,92. Sem passeios: 90.612,99 / 127.274,92.
 - **Fotos:** `fotos.json` (Tripadvisor, as mesmas da cotação dos Alpes). O Hilton não tem foto do quarto Twin (vai a
   do King); o Lykke não tem foto de banheiro (vai a varanda).
+- **Parcelamento (pedido em 17/12):** hotéis 10x · aéreo 6x · traslados e passeios 5x · seguro sem parcelamento por enquanto.
 - **Fornecedores e seguradora** não aparecem na página.
 - **Publicação:** projeto Vercel `cotacao-geovane-completa` (edge function que serve o `src/index.html` fixado no commit).

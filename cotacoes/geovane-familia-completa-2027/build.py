@@ -76,7 +76,7 @@ def air(i, v):
       <div class="cnx">VOLTA · quinta, 21 de janeiro · conexão de 1h20 em Roma · 15h30 no total</div>
       {leg(LEGS[2], v["legs"][2])}
       {leg(LEGS[3], v["legs"][3])}
-      <div class="air-foot"><span class="l">{GRUPO} · {v["bag"]}</span><div class="a"><div class="t">{brl(v["total"])}</div><div class="p">total para os 3 · até {parc(v["total"], 5)}</div></div></div>
+      <div class="air-foot"><span class="l">{GRUPO} · {v["bag"]}</span><div class="a"><div class="t">{brl(v["total"])}</div><div class="p">total para os 3 · até {parc(v["total"], 6)}</div></div></div>
     </div>'''
 
 
@@ -203,16 +203,16 @@ SEM_PAS = [round(t - PASSEIOS, 2) for t in TOT]
 assert BASE == 79658.46 and TOT == [111711.99, 148373.92] and SEM_PAS == [90612.99, 127274.92], (BASE, TOT)
 
 R = ['      <tr class="head-row"><td>Item</td><td>Detalhe</td><td class="v">3 passageiros</td></tr>',
-     '      <tr class="sec-row"><td colspan="3">Aéreo <span>· ITA Airways via Roma · escolher 1 · até 5x</span></td></tr>']
+     '      <tr class="sec-row"><td colspan="3">Aéreo <span>· ITA Airways via Roma · escolher 1 · até 6x</span></td></tr>']
 for i, v in enumerate(VOOS, 1):
     R.append(f'      <tr><td><b>Opção {i} · {v["t"]}</b><div class="rm">{v["bag"]}</div></td><td>11 a 22/01</td><td class="v">{brl(v["total"])}</td></tr>')
-R.append('      <tr class="sec-row"><td colspan="3">Hospedagem <span>· 9 noites com café da manhã · até 8x</span></td></tr>')
+R.append('      <tr class="sec-row"><td colspan="3">Hospedagem <span>· 9 noites com café da manhã · até 10x</span></td></tr>')
 for tr in TRECHOS:
     R.append(f'      <tr><td><b>{H[tr["k"]]["nome"]}</b><div class="rm">{tr["q"]} · {noites(tr["n"])}</div></td><td>{tr["dd"]}</td><td class="v">{brl(tr["v"])}</td></tr>')
-R.append('      <tr class="sec-row"><td colspan="3">Traslados <span>· 5 trechos · até 8x</span></td></tr>')
+R.append('      <tr class="sec-row"><td colspan="3">Traslados <span>· 5 trechos · até 5x</span></td></tr>')
 for dt, t, d, v in TRASL:
     R.append(f'      <tr><td><b>{t}</b></td><td>{dt}</td><td class="v">{brl(v)}</td></tr>')
-R.append('      <tr class="sec-row"><td colspan="3">Passeios <span>· datas a definir · até 6x</span></td></tr>')
+R.append('      <tr class="sec-row"><td colspan="3">Passeios <span>· datas a definir · até 5x</span></td></tr>')
 for cid, ps in PAS:
     for _ic, t, _d, v in ps:
         R.append(f'      <tr><td><b>{t}</b></td><td>{cid}</td><td class="v">{brl(v)}</td></tr>')
@@ -326,7 +326,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Aéreo</span>
     <h2>Voos</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Os mesmos voos da ITA Airways, via Roma, em duas classes: ida em 11/01 e volta em 21/01. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}). Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
+    <p class="note" style="margin-top:16px">Os mesmos voos da ITA Airways, via Roma, em duas classes: ida em 11/01 e volta em 21/01. Horários locais de cada aeroporto. Valores totais para os <b>3 passageiros</b> ({GRUPO}). Aéreo em até <b>6x</b>. <b>Escolher 1 opção.</b></p>
 {chr(10).join(air(i, v) for i, v in enumerate(VOOS, 1))}
     <p class="note" style="margin-top:16px">Na Opção 2, a <b>Premium Economy</b> vale para os dois voos longos (São Paulo ⇄ Roma). Os trechos curtos Roma ⇄ Genebra são em classe econômica. A Opção 2 inclui <b>2 malas despachadas por pessoa</b>; a Opção 1, uma.</p>
   </section>
@@ -335,7 +335,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Hospedagem</span>
     <h2>Hotéis</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Um hotel em cada trecho, todos com café da manhã. Valores em reais, <b>total da estada para os 3 hóspedes</b> ({GRUPO}). Hotéis em até <b>8x</b>.</p>
+    <p class="note" style="margin-top:16px">Um hotel em cada trecho, todos com café da manhã. Valores em reais, <b>total da estada para os 3 hóspedes</b> ({GRUPO}). Hotéis em até <b>10x</b>.</p>
 {blocos}
   </section>
 
@@ -343,7 +343,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Transporte</span>
     <h2>Traslados</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Todos os deslocamentos da viagem, do pouso em Genebra ao voo de volta. Valores em reais, total de cada serviço para os 3. Em até <b>8x</b>.</p>
+    <p class="note" style="margin-top:16px">Todos os deslocamentos da viagem, do pouso em Genebra ao voo de volta. Valores em reais, total de cada serviço para os 3. Traslados em até <b>5x</b>.</p>
     <div class="tbl-wrap"><table class="ptab">
       <tr class="head-row"><td>Trecho</td><td>Data</td><td class="v">Valor · 3 pax</td></tr>
 {trasl_rows}
@@ -356,7 +356,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Experiências</span>
     <h2>Passeios</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Sete programas em Courchevel e Chamonix. As datas são definidas no fechamento; no roteiro, cada passeio aparece no dia que sugerimos. Valores em reais, total para os <b>3</b>. Passeios em até <b>6x</b>.</p>
+    <p class="note" style="margin-top:16px">Sete programas em Courchevel e Chamonix. As datas são definidas no fechamento; no roteiro, cada passeio aparece no dia que sugerimos. Valores em reais, total para os <b>3</b>. Passeios em até <b>5x</b>.</p>
 {passeios}
     <div class="pkg-note">Os sete passeios somam <b>{brl(PASSEIOS)}</b> para a família. Dá para tirar ou trocar qualquer um deles.</div>
   </section>
@@ -391,7 +391,7 @@ html = f"""<!DOCTYPE html>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p>Hotéis e traslados em <b>até 8x</b> · aéreo em <b>até 5x</b> · passeios em <b>até 6x</b></p>
+        <p>Hotéis em <b>até 10x</b> · aéreo em <b>até 6x</b> · traslados e passeios em <b>até 5x</b></p>
         <p class="sm">Os valores são confirmados na data do fechamento, sujeitos à disponibilidade.</p>
       </div>
       <div class="box">
