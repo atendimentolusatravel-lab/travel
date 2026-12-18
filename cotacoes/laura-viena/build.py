@@ -36,7 +36,7 @@ def L(cia, num, a, b, s, c, d, eq, cls, tf):
 
 
 OPS = [
-    dict(t="Classe Executiva", classe=EXE, total=32353.87,
+    dict(t="Classe Executiva · 1 passagem", classe=EXE, total=32353.87, pax=1,
          ida=("terça, 29 de dezembro", "conexões em São Paulo (2h00) e Frankfurt (1h30)", "17h35"),
          volta=("quarta, 20 de janeiro", "conexões em Frankfurt (1h55) e São Paulo (2h05)", "18h45"),
          legs=[L("AD", "4972", "CWB", "GRU", "29 dez · 15:35", "29 dez · 16:45", "1h10", "295", EXE, "I"),
@@ -45,7 +45,7 @@ OPS = [
                L("LH", "6429", "VIE", "FRA", "20 jan · 18:30", "20 jan · 20:00", "1h30", "320", EXE, "Z"),
                L("LH", "506", "FRA", "GRU", "20 jan · 21:55", "21 jan · 06:00", "12h05", "74H", EXE, "Z"),
                L("AD", "4748", "GRU", "CWB", "21 jan · 08:05", "21 jan · 09:15", "1h10", "295", EXE, "Z")]),
-    dict(t="Premium Economy nos voos longos", classe=PE, total=69341.36,
+    dict(t="Premium Economy nos voos longos · 4 passagens", classe=PE, total=69341.36, pax=4,
          ida=("terça, 29 de dezembro", "conexões em São Paulo (2h00) e Frankfurt (1h30)", "17h35"),
          volta=("quarta, 20 de janeiro", "conexões em Frankfurt (1h55) e São Paulo (2h05)", "18h45"),
          legs=[L("AD", "4972", "CWB", "GRU", "29 dez · 15:35", "29 dez · 16:45", "1h10", "295", ECO, "U"),
@@ -68,6 +68,16 @@ def leg(l):
             f'<div class="cls"><span class="klass {k}">{nome}</span><span class="fare">tarifa {l["tf"]}</span></div></div>')
 
 
+def pax(o):
+    return "1 passagem" if o["pax"] == 1 else f'{o["pax"]} passagens'
+
+
+def tot(o):
+    if o["pax"] == 1:
+        return "total para 1 passageiro"
+    return f'total para {o["pax"]} passageiros · {brl(o["total"] / o["pax"])} por pessoa'
+
+
 def air(i, o):
     k, nome = o["classe"]
     lg = o["legs"]
@@ -82,7 +92,7 @@ def air(i, o):
       {leg(lg[3])}
       {leg(lg[4])}
       {leg(lg[5])}
-      <div class="air-foot"><span class="l">Laura · ida e volta · 2 malas despachadas e bagagem de mão</span><div class="a"><div class="t">{brl(o["total"])}</div><div class="p">valor total · até {parc(o["total"], 5)}</div></div></div>
+      <div class="air-foot"><span class="l">{pax(o)} · ida e volta · 2 malas despachadas e bagagem de mão por pessoa</span><div class="a"><div class="t">{brl(o["total"])}</div><div class="p">{tot(o)} · até {parc(o["total"], 5)}</div></div></div>
     </div>'''
 
 
@@ -92,8 +102,8 @@ MIN_T, MAX_T = OPS[0]["total"], OPS[-1]["total"]
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>',
      '      <tr class="sec-row"><td colspan="3">Aéreo · Curitiba ⇄ Viena <span>· via São Paulo e Frankfurt · escolher 1</span></td></tr>']
 for i, o in enumerate(OPS, 1):
-    R.append(f'      <tr><td><b>Opção {i}</b> · {o["t"]}<div class="rm">Azul + Lufthansa · 2 malas despachadas</div></td>'
-             f'<td>ida 29/12 · volta 20/01</td><td class="v">{brl(o["total"])}</td></tr>')
+    R.append(f'      <tr><td><b>Opção {i}</b> · {o["t"]}<div class="rm">Azul + Lufthansa · 2 malas despachadas por pessoa</div></td>'
+             f'<td>{tot(o)}</td><td class="v">{brl(o["total"])}</td></tr>')
 rows = "\n".join(R)
 
 CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -126,7 +136,7 @@ html = f"""<!DOCTYPE html>
     <div class="eyebrow">Cotação de passagens aéreas</div>
     <h1>CURITIBA <span class="amp">&amp;</span> VIENA</h1>
     <div class="accent-line"></div>
-    <p class="hero-sub"><b>Laura</b> — <b>29 de dezembro de 2026 a 21 de janeiro de 2027</b></p>
+    <p class="hero-sub"><b>Laura</b> · 1 ou 4 passagens — <b>29 de dezembro de 2026 a 21 de janeiro de 2027</b></p>
     <div class="hero-info">
       <div>
         <div class="lbl">Voos</div>
@@ -144,20 +154,20 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Aéreo</span>
     <h2>Voos</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Mesmos voos nas duas opções, muda a classe. Trechos Curitiba ⇄ São Paulo pela Azul e o restante pela Lufthansa, com o Boeing 747-8 entre São Paulo e Frankfurt. Horários locais de cada aeroporto. Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
+    <p class="note" style="margin-top:16px">Mesmos voos nas duas opções. A Opção 1 é <b>1 passagem</b> em classe executiva; a Opção 2 são <b>4 passagens</b> em Premium Economy. Trechos Curitiba ⇄ São Paulo pela Azul e o restante pela Lufthansa, com o Boeing 747-8 entre São Paulo e Frankfurt. Horários locais de cada aeroporto. Aéreo em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
 {aereo}
-    <p class="note" style="margin-top:14px">Na Opção 2, a Premium Economy vale para os voos longos (São Paulo ⇄ Frankfurt) e para o trecho São Paulo → Curitiba na volta; os voos Frankfurt ⇄ Viena e Curitiba → São Paulo na ida são em classe econômica. As duas opções incluem <b>2 malas despachadas</b> e bagagem de mão.</p>
+    <p class="note" style="margin-top:14px">Na Opção 2, a Premium Economy vale para os voos longos (São Paulo ⇄ Frankfurt) e para o trecho São Paulo → Curitiba na volta; os voos Frankfurt ⇄ Viena e Curitiba → São Paulo na ida são em classe econômica. As duas opções incluem <b>2 malas despachadas por pessoa</b> e bagagem de mão.</p>
   </section>
 
   <section class="section sh" style="background:var(--cream)">
     <span class="eyebrow">Investimento</span>
     <h2>Resumo de valores</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">*Valores em reais. Escolher 1 opção. Nada reservado, apenas cotado.</p>
+    <p class="note" style="margin-top:16px">*Valores em reais, total de cada opção: Opção 1 para 1 passageiro e Opção 2 para 4 passageiros. Escolher 1 opção. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
 {rows}
     </table></div>
-    <div class="flval"><span class="lbl">Aéreo · Curitiba ⇄ Viena</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme a opção escolhida</div></div></div>
+    <div class="flval"><span class="lbl">Aéreo · Curitiba ⇄ Viena</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">1 passagem em executiva ou 4 passagens em Premium Economy</div></div></div>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
@@ -173,8 +183,8 @@ html = f"""<!DOCTYPE html>
     <div class="obs">
       <h4>Inclui</h4>
       <ul>
-        <li>Passagem aérea Curitiba ⇄ Viena, ida e volta, na opção escolhida</li>
-        <li>2 malas despachadas e bagagem de mão</li>
+        <li>Passagens aéreas Curitiba ⇄ Viena, ida e volta, na opção escolhida (1 passagem na Opção 1, 4 passagens na Opção 2)</li>
+        <li>2 malas despachadas e bagagem de mão por pessoa</li>
       </ul>
       <h4>Não inclui</h4>
       <ul>
