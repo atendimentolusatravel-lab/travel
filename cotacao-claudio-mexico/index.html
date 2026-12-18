@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CLAUDIO PACIORNIK | México — LusaTravel</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:300;src:url('fonts/poppins-latin-300-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/poppins-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/poppins-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:600;src:url('fonts/poppins-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/poppins-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:800;src:url('fonts/poppins-latin-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:400;src:url('fonts/montserrat-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:500;src:url('fonts/montserrat-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:600;src:url('fonts/montserrat-latin-600-normal.woff2') format('woff2');}
+
+:root{
+  --gold:#da8d00;        /* FIXO */
+  --dest:#7a2e14;        /* Terracota Mexicana — L≈28%, contraste alto com branco */
+  --ink:#1a1510;
+  --char:#333131;
+  --mut:#9a8d80;
+  --line:#e4ddd2;
+  --cream:#faf7f2;
+  --sans:'Poppins',system-ui,sans-serif;
+  --con:'Montserrat',var(--sans);
+}
+@page{ size:A3 portrait; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ font-family:var(--sans); color:var(--char); }
+
+.page{ width:297mm; height:420mm; position:relative; overflow:hidden; background:#fff;
+  page-break-after:always; display:flex; flex-direction:column; }
+.page:last-child{ page-break-after:auto; }
+
+.hd{ background:var(--ink); height:26mm; display:flex; align-items:center; justify-content:space-between; padding:0 22mm; flex-shrink:0; }
+.hd .logo{ font-size:15pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.goldbar{ height:2.6mm; background:var(--gold); flex-shrink:0; }
+
+.ft{ margin-top:auto; background:var(--ink); height:14mm; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
+.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.45); text-decoration:none; }
+.ft .sep{ color:rgba(255,255,255,.2); }
+
+.body{ padding:14mm 22mm 10mm; flex:1; }
+.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.h2{ font-size:22pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:3mm 0 7mm; }
+.h3{ font-size:13pt; font-weight:700; color:var(--ink); margin:0 0 3mm; }
+.lead{ font-size:11.5pt; line-height:1.7; color:var(--char); margin-bottom:8mm; }
+p.t{ font-size:10.5pt; line-height:1.7; color:var(--char); }
+
+/* CAPA */
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
+.cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
+.cover-photo{ position:absolute; inset:0; background:url('img/capa-zapotitlan.jpg') center 30%/cover; }
+.cover-scrim{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.30) 0%, transparent 28%, rgba(10,6,3,.55) 55%, rgba(10,6,3,.88) 82%); z-index:2; }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; bottom:40mm; z-index:3; color:#fff; }
+.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.65); }
+.cover-basis{ font-size:10.5pt; color:rgba(255,255,255,.7); margin:2mm 0 9mm; }
+.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.cover-name{ font-size:36pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.1; margin-top:1mm; }
+.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:2mm; letter-spacing:.04em; }
+.stats{ display:flex; gap:14mm; margin-top:11mm; }
+.stat b{ display:block; font-size:26pt; font-weight:800; color:var(--gold); line-height:1; }
+.stat span{ font-size:8.5pt; color:rgba(255,255,255,.7); letter-spacing:.06em; }
+.cover-sig{ position:absolute; left:22mm; right:22mm; bottom:14mm; z-index:3; font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.6); line-height:1.7; }
+.cover-sig a{ color:inherit; text-decoration:none; }
+.credit{ position:absolute; right:22mm; bottom:14mm; z-index:3; font-size:6.5pt; color:rgba(255,255,255,.35); }
+
+/* TIMELINE */
+.tl{ display:flex; flex-direction:column; }
+.tl-item{ display:flex; align-items:flex-start; gap:6mm; }
+.tl-badge{ width:11mm; height:11mm; border-radius:50%; background:var(--dest); color:#fff; font-weight:800; font-size:13pt; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tl-line{ width:2px; height:7mm; background:var(--line); margin-left:5.4mm; }
+.tl-city{ font-size:13.5pt; font-weight:700; color:var(--ink); }
+.tl-date{ font-size:9pt; font-weight:700; color:var(--gold); letter-spacing:.08em; text-transform:uppercase; margin-top:.5mm; }
+.tl-meta{ font-size:10pt; color:var(--char); margin-top:1mm; line-height:1.6; font-weight:300; }
+
+/* BOXES */
+.box{ background:var(--cream); border:1px solid var(--line); border-left:1.6mm solid var(--gold); border-radius:4px; padding:6mm 8mm; margin-top:8mm; }
+.box .bh{ font-size:9pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:2.5mm; }
+.box ul{ list-style:none; }
+.box li{ font-size:10.5pt; line-height:1.65; color:var(--char); padding-left:5mm; position:relative; margin-bottom:1.5mm; }
+.box li::before{ content:''; position:absolute; left:0; top:2.6mm; width:1.6mm; height:1.6mm; border-radius:50%; background:var(--dest); }
+.box.dest{ border-left-color:var(--dest); }
+.box.dest .bh{ color:var(--dest); }
+
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8mm; }
+.pax{ border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.pax .top{ background:var(--dest); color:#fff; padding:5mm 7mm; }
+.pax .top .k{ font-size:8pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.65); font-weight:700; }
+.pax .top .n{ font-size:14pt; font-weight:700; margin-top:1mm; }
+.pax .rows{ padding:5mm 7mm; }
+.pax .r{ display:flex; justify-content:space-between; gap:6mm; padding:2.4mm 0; border-bottom:1px solid var(--line); font-size:10pt; }
+.pax .r:last-child{ border-bottom:none; }
+.pax .r .k{ color:var(--mut); font-weight:600; font-size:8.5pt; letter-spacing:.08em; text-transform:uppercase; padding-top:.6mm; white-space:nowrap; }
+.pax .r .v{ text-align:right; font-weight:300; color:var(--char); }
+.status{ display:inline-block; background:var(--ink); color:var(--gold); font-size:8pt; font-weight:700; letter-spacing:.16em; text-transform:uppercase; padding:2mm 4mm; border-radius:3px; margin-bottom:6mm; }
+
+/* DESTINO */
+.dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.dest-hd .city{ font-size:12pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(218,141,0,.9); color:var(--gold); font-weight:800; font-size:12pt; display:flex; align-items:center; justify-content:center; }
+.dest-photo{ height:105mm; background:url('img/valle-tehuacan.jpg') center 60%/cover; position:relative; flex-shrink:0; }
+.dest-photo .cap{ position:absolute; bottom:6mm; left:22mm; font-size:13pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.dest-photo .credit{ bottom:3mm; }
+.dest-text{ font-size:11.5pt; font-weight:400; line-height:1.7; color:var(--char); }
+
+/* HOTEL */
+.hotel-card{ margin-top:8mm; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.hotel-card .top{ background:var(--cream); padding:5mm 8mm; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-end; }
+.hotel-card .name{ font-size:15pt; font-weight:700; color:var(--ink); }
+.hotel-card .stars{ font-size:13pt; color:var(--gold); letter-spacing:2px; margin-top:1mm; }
+.hotel-card .badge{ background:var(--dest); color:#fff; font-size:8pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:2mm 4mm; border-radius:3px; }
+.hotel-card .badge.gold{ background:var(--gold); color:var(--ink); }
+.hotel-card .photos{ display:grid; grid-template-columns:1fr 1fr; height:52mm; }
+.hotel-card .photos div{ background-size:cover; background-position:center; }
+.hotel-card .rows{ padding:5mm 8mm; display:grid; grid-template-columns:1fr 1fr; gap:3.5mm 10mm; }
+.hotel-card .k{ font-family:Arimo,Arial,sans-serif; font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); font-weight:700; }
+.hotel-card .v{ font-size:10.5pt; font-weight:300; color:var(--char); margin-top:.8mm; line-height:1.45; }
+.hotel-card .v b{ font-weight:600; color:var(--ink); }
+.hotel-card .why{ padding:0 8mm 6mm; font-size:10pt; line-height:1.6; color:var(--char); }
+.hotel-card .why b{ color:var(--dest); }
+
+.mini{ display:grid; grid-template-columns:78mm 1fr; border:1px solid var(--line); border-radius:6px; overflow:hidden; margin-bottom:8mm; }
+.mini .ph{ background-size:cover; background-position:center; min-height:72mm; }
+.mini .in{ padding:5mm 7mm; }
+.mini .name{ font-size:14pt; font-weight:700; color:var(--ink); }
+.mini .stars{ font-size:12pt; color:var(--gold); letter-spacing:2px; }
+.mini .rows{ display:grid; grid-template-columns:1fr 1fr; gap:2.6mm 8mm; margin-top:3mm; }
+.mini .k{ font-family:Arimo,Arial,sans-serif; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); font-weight:700; }
+.mini .v{ font-size:10pt; font-weight:300; color:var(--char); margin-top:.6mm; line-height:1.4; }
+.mini .v b{ font-weight:600; color:var(--ink); }
+.mini .note{ font-size:9.5pt; line-height:1.55; margin-top:3mm; color:var(--char); }
+
+/* TABELAS */
+table.cmp{ width:100%; border-collapse:collapse; font-size:10pt; }
+table.cmp th{ background:var(--ink); color:rgba(255,255,255,.8); font-weight:600; font-size:8pt; letter-spacing:.1em; text-transform:uppercase; text-align:left; padding:3mm 3.5mm; }
+table.cmp th.r, table.cmp td.r{ text-align:right; }
+table.cmp td{ padding:3mm 3.5mm; border-bottom:1px solid var(--line); font-weight:300; vertical-align:top; line-height:1.45; }
+table.cmp td b{ font-weight:600; color:var(--ink); }
+table.cmp tr.hl td{ background:#fdf6e8; }
+table.cmp .num{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); white-space:nowrap; }
+.fn{ font-size:8.5pt; color:var(--mut); margin-top:3mm; line-height:1.6; }
+
+/* VALORES */
+.val-note{ font-size:9pt; color:var(--mut); margin-bottom:4mm; }
+.val-sec{ font-size:9pt; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--dest); margin:7mm 0 1mm; }
+.val-row{ display:flex; justify-content:space-between; gap:10mm; padding:3.6mm 0; border-bottom:1px solid var(--line); }
+.val-row .lbl{ font-size:11.5pt; color:var(--char); }
+.val-row .lbl small{ display:block; font-size:9pt; color:var(--mut); font-weight:300; margin-top:.5mm; }
+.val-row .amt{ font-size:11.5pt; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+.val-row .amt.pend{ color:var(--gold); font-weight:600; font-size:10.5pt; }
+.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--ink); border-radius:5px; padding:6mm 8mm; margin-top:7mm; }
+.val-total .lbl{ font-size:11pt; font-weight:700; letter-spacing:.08em; color:rgba(255,255,255,.75); }
+.val-total .lbl small{ display:block; font-size:8.5pt; font-weight:400; letter-spacing:0; color:rgba(255,255,255,.45); margin-top:1mm; }
+.val-total .amt{ font-size:17pt; font-weight:800; color:var(--gold); }
+.val-fx{ font-size:9pt; color:var(--mut); margin-top:5mm; line-height:1.7; }
+.val-fx b{ color:var(--ink); }
+
+/* CONDIÇÕES */
+.cond{ margin-bottom:6mm; }
+.cond-h{ font-size:10.5pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5mm; }
+.cond-t{ font-size:10.5pt; line-height:1.75; color:var(--char); }
+.cond-t b{ color:var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ 01 · CAPA ══════════ -->
+<section class="page cover">
+  <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
+  <div class="cover-bar"></div>
+  <div class="cover-photo"></div>
+  <div class="cover-scrim"></div>
+  <div class="cover-cnt">
+    <div class="cover-kicker">Cotação para sua viagem</div>
+    <div class="cover-basis">Baseado em 2 viajantes · saída a partir de 27/12/2026 · retorno simulado em 15/01/2027</div>
+    <div class="cover-to">Sua viagem para:</div>
+    <div class="cover-name">Claudio Paciornik</div>
+    <div class="cover-dest">México · Tehuacán &amp; Sierra Mazateca</div>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Destinos</span></div>
+      <div class="stat"><b>1</b><span>Noite cotada</span></div>
+      <div class="stat"><b>3</b><span>Opções de hotel</span></div>
+      <div class="stat"><b>—</b><span>Seguro (à parte)</span></div>
+    </div>
+  </div>
+  <div class="cover-sig">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><br>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a><br>
+    <span style="opacity:.7">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+  </div>
+  <div class="credit">Foto: Jardim Botânico de Zapotitlán Salinas, Vale de Tehuacán · Wikimedia Commons</div>
+</section>
+
+<!-- ══════════ 02 · VISÃO GERAL ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Itinerário</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Sua rota</div>
+    <h2 class="h2">Itinerário</h2>
+    <p class="lead">Uma viagem de trabalho com chegada em data certa e volta em aberto. Por isso, esta cotação foi montada com dois princípios: <b>os dois viajantes pousam juntos na Cidade do México</b> e seguem no mesmo dia para Tehuacán, e <b>o seu retorno fica flexível</b> para acompanhar o andamento da produção.</p>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-badge">1</div><div><div class="tl-city">Curitiba → Cidade do México</div><div class="tl-date">A partir de 27/12 · no máximo 03/01</div><div class="tl-meta">Sr. Claudio · conexão em Lima ou Guarulhos · 1 mala despachada · tarifa flexível</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">2</div><div><div class="tl-city">Cusco → Lima → Cidade do México</div><div class="tl-date">Mesma data · chegada no mesmo horário</div><div class="tl-meta">Acompanhante · econômica, somente mochila · volta datada (simulação 10/01)</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">3</div><div><div class="tl-city">Cidade do México → Tehuacán</div><div class="tl-date">Dia da chegada · 1 noite</div><div class="tl-meta">≈ 250 km, 3h30–4h pela autopista 150D · de carro alugado ou ônibus ADO · pernoite no centro de Tehuacán</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">4</div><div><div class="tl-city">Sierra Mazateca · Oaxaca</div><div class="tl-date">Roteiro de trabalho em elaboração</div><div class="tl-meta">Estradas de montanha — aqui o carro faz diferença (ver página de deslocamento)</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">5</div><div><div class="tl-city">Cidade do México → Lima → Curitiba</div><div class="tl-date">Simulação 15/01 · data em aberto</div><div class="tl-meta">Hospedagem na Cidade do México na volta: cotamos assim que o roteiro estiver definido</div></div></div>
+    </div>
+    <div class="box">
+      <div class="bh">O que entendemos do seu pedido</div>
+      <ul>
+        <li>Hotel em Tehuacán <b>bom, sem luxo</b> e <b>no centro</b>, para facilitar ônibus e deslocamentos a pé.</li>
+        <li>Carro por semana, categoria Nissan ou similar — retirada na Cidade do México ou mais tarde.</li>
+        <li>Seguro viagem será contratado à parte (Negrelli) — <b>não incluso nesta cotação</b>.</li>
+        <li>Passagens: tarifas aéreas serão inseridas na próxima versão desta proposta.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 03 · AÉREO ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Aéreo</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Passagens</div>
+    <h2 class="h2">Aéreo</h2>
+    <div class="status">Tarifas em cotação · serão inseridas</div>
+    <div class="grid2">
+      <div class="pax">
+        <div class="top"><div class="k">Passageiro 1</div><div class="n">Sr. Claudio Paciornik</div></div>
+        <div class="rows">
+          <div class="r"><span class="k">Ida</span><span class="v">Curitiba → Cidade do México<br>a partir de 27/12 · máx. 03/01</span></div>
+          <div class="r"><span class="k">Conexão</span><span class="v">Lima ou Guarulhos</span></div>
+          <div class="r"><span class="k">Volta</span><span class="v">Cidade do México → Lima → Curitiba<br>simulação 15/01</span></div>
+          <div class="r"><span class="k">Tarifa</span><span class="v">Flexível (full) — alteração de data<br>sem multa ou com custo baixo</span></div>
+          <div class="r"><span class="k">Bagagem</span><span class="v">1 mala despachada + mochila</span></div>
+          <div class="r"><span class="k">Assento</span><span class="v">Com mais espaço para as pernas</span></div>
+        </div>
+      </div>
+      <div class="pax">
+        <div class="top"><div class="k">Passageiro 2</div><div class="n">Acompanhante</div></div>
+        <div class="rows">
+          <div class="r"><span class="k">Ida</span><span class="v">Cusco → Lima → Cidade do México<br>mesma data do Sr. Claudio</span></div>
+          <div class="r"><span class="k">Chegada</span><span class="v">No mesmo horário ou próximo</span></div>
+          <div class="r"><span class="k">Volta</span><span class="v">Data marcada<br>simulação 10/01</span></div>
+          <div class="r"><span class="k">Tarifa</span><span class="v">Econômica</span></div>
+          <div class="r"><span class="k">Bagagem</span><span class="v">Somente mochila (sem despacho)</span></div>
+          <div class="r"><span class="k">Nome</span><span class="v">Exatamente como no passaporte — a confirmar</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="bh">Nossa recomendação para o aéreo</div>
+      <ul>
+        <li><b>Encontro em Lima, mesmo voo até o México.</b> Se o Sr. Claudio conectar em Lima, os dois embarcam juntos no trecho Lima → Cidade do México: chegada idêntica, sem espera no aeroporto e saída imediata para Tehuacán.</li>
+        <li><b>Perna e conforto.</b> Na última viagem pela LATAM, informar a condição garantiu um assento melhor. Vamos cotar lado a lado: (a) econômica com assento de mais espaço marcado na emissão e (b) Premium Economy — a diferença de preço decide.</li>
+        <li><b>Volta flexível de verdade.</b> Vamos comparar a tarifa flexível com a tarifa básica + multa de alteração. Em alta temporada, a flexível costuma compensar quando a chance de mudar a data é alta, como neste caso.</li>
+        <li><b>Horário de chegada define o plano do dia 1.</b> Chegando até ~15h, vale retirar o carro no aeroporto e seguir; chegando à noite, o ônibus ADO é mais seguro do que dirigir 4h após a viagem.</li>
+      </ul>
+    </div>
+    <div class="box dest">
+      <div class="bh">Documentação — atenção</div>
+      <ul>
+        <li><b>Brasileiros precisam de visto mexicano</b> (eletrônico desde fev/2026) — <b>dispensado</b> para quem tem visto válido dos EUA, Canadá, Reino Unido, Japão ou Schengen.</li>
+        <li>A dispensa e o visto eletrônico valem para turismo. Como a viagem é de trabalho, vale confirmar no consulado se a atividade se enquadra — antes da emissão.</li>
+        <li>Acompanhante: confirmar nacionalidade e exigências de entrada no México.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 04 · TEHUACÁN + HOTEL RECOMENDADO ══════════ -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Tehuacán · Puebla · México</div><div class="no">1</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo"><div class="cap">Vale de Tehuacán</div><div class="credit">Foto: Wikimedia Commons</div></div>
+  <div class="body">
+    <p class="dest-text">Tehuacán é a porta de entrada do sul de Puebla: uma cidade de praças arborizadas, fontes de água mineral famosas em todo o México e um centro histórico compacto, que se percorre a pé. Ao redor, o Vale de Tehuacán-Cuicatlán, Patrimônio da Humanidade pela UNESCO, guarda florestas de cactos colunares que estão entre as mais ricas do planeta. É também o ponto de partida natural para a Sierra Mazateca: daqui a estrada começa a subir em direção às montanhas de Huautla. Para a primeira noite, depois do voo e da estrada, a escolha foi simples: dormir bem, no centro, perto da rodoviária e com café da manhã para começar o trabalho cedo.</p>
+    <div class="hotel-card">
+      <div class="top">
+        <div><div class="name">Hotel Zenith</div><div class="stars">★★★★★</div></div>
+        <div class="badge gold">Nossa recomendação</div>
+      </div>
+      <div class="photos"><div style="background-image:url('img/hotel-zenith.jpg')"></div><div style="background-image:url('img/hotel-zenith-2.jpg')"></div></div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Quarto Deluxe (25 m²) · 2 quartos individuais</div></div>
+        <div><div class="k">Plano</div><div class="v"><b>Café da manhã incluído</b></div></div>
+        <div><div class="k">Endereço</div><div class="v">1 Poniente 113 · Centro · Tehuacán</div></div>
+        <div><div class="k">Check-in / out</div><div class="v"><b>27/12 a partir das 14h, até 00h</b> → 28/12 até 12h</div></div>
+        <div><div class="k">Avaliação</div><div class="v">9,6 / 10 · 783 avaliações</div></div>
+        <div><div class="k">Cancelamento</div><div class="v">Grátis até 27/12</div></div>
+        <div><div class="k">Valor por quarto</div><div class="v"><b>R$ 462,45</b> com impostos</div></div>
+        <div><div class="k">Valor 2 quartos</div><div class="v"><b>R$ 924,90</b> com impostos</div></div>
+      </div>
+      <div class="why"><b>Por que este e não um 3 estrelas:</b> é o único dos três que aceita check-in <b>até a meia-noite</b> — essencial se o voo atrasar ou se a estrada demorar. Tem café incluído, é o mais bem avaliado da cidade e fica a duas quadras do zócalo. O perfil é executivo e discreto, sem ostentação, e custa só R$ 57,09 a mais por quarto do que o Casa Real (que não inclui café).</div>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 05 · ALTERNATIVAS ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Hotelaria</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Tehuacán · 1 noite · 27/12 → 28/12</div>
+    <h2 class="h2">Outras opções de hotel</h2>
+    <div class="mini">
+      <div class="ph" style="background-image:url('img/hotel-casa-real.jpg')"></div>
+      <div class="in">
+        <div class="name">Hotel Casa Real Tehuacán</div><div class="stars">★★★</div>
+        <div class="rows">
+          <div><div class="k">Quarto</div><div class="v">Quarto com cama king (20 m²)</div></div>
+          <div><div class="k">Plano</div><div class="v">Somente hospedagem</div></div>
+          <div><div class="k">Endereço</div><div class="v">Av. Reforma Sur 206 · Centro</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">13h–<b>18h</b> → até 13h</div></div>
+          <div><div class="k">Avaliação</div><div class="v">9,2 / 10 · 389 avaliações</div></div>
+          <div><div class="k">Valor</div><div class="v"><b>R$ 405,36</b>/quarto · <b>R$ 810,72</b> (2)</div></div>
+        </div>
+        <div class="note">Casarão colonial na rua principal do centro — exatamente o perfil "bom, sem luxo". <b>Atenção:</b> o check-in vai só até 18h; para chegada à noite, é preciso avisar o hotel e garantir a reserva. Cancelamento grátis até 27/12.</div>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="ph" style="background-image:url('img/hotel-paraiso.jpg')"></div>
+      <div class="in">
+        <div class="name">Hotel Paraíso Inn</div><div class="stars">★★★★</div>
+        <div class="rows">
+          <div><div class="k">Quarto</div><div class="v">Deluxe com cama king</div></div>
+          <div><div class="k">Plano</div><div class="v">Café da manhã incluído</div></div>
+          <div><div class="k">Endereço</div><div class="v">Calle 7 Poniente 620 · ≈1 km do centro</div></div>
+          <div><div class="k">Check-in / out</div><div class="v">15h–<b>21h</b> → até 13h30</div></div>
+          <div><div class="k">Avaliação</div><div class="v">7,6 / 10 · 383 avaliações</div></div>
+          <div><div class="k">Valor</div><div class="v"><b>R$ 340,05</b>/quarto · <b>R$ 680,10</b> (2)</div></div>
+        </div>
+        <div class="note">Opção mais econômica. Pontos fracos: nota mais baixa, um pouco fora do centro, check-in só até 21h e <b>pré-pagamento por transferência bancária</b> exigido pelo hotel. Cancelamento grátis até 26/12.</div>
+      </div>
+    </div>
+    <h3 class="h3" style="margin-top:4mm">Comparativo rápido</h3>
+    <table class="cmp">
+      <tr><th>Hotel</th><th>Centro</th><th>Café</th><th>Check-in até</th><th>Nota</th><th class="r">2 quartos</th></tr>
+      <tr class="hl"><td><b>Zenith</b> · recomendado</td><td>Sim</td><td>Sim</td><td><b>00h</b></td><td>9,6</td><td class="r num">R$ 924,90</td></tr>
+      <tr><td><b>Casa Real</b></td><td>Sim</td><td>Não</td><td>18h</td><td>9,2</td><td class="r num">R$ 810,72</td></tr>
+      <tr><td><b>Paraíso Inn</b></td><td>≈1 km</td><td>Sim</td><td>21h</td><td>7,6</td><td class="r num">R$ 680,10</td></tr>
+    </table>
+    <div class="fn">Valores para 1 noite (27/12 → 28/12), 1 hóspede por quarto, já com ISS (16%) e imposto municipal (3%). Tarifas consultadas em 17/12/2026, sujeitas a disponibilidade. *Nada reservado, apenas cotado.</div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 06 · DESLOCAMENTO ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Serviços</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Serviços adicionais</div>
+    <h2 class="h2">Carro e ônibus</h2>
+    <h3 class="h3">Aluguel de carro · retirada e devolução no Aeroporto da Cidade do México</h3>
+    <p class="t" style="margin-bottom:5mm">No México, o Nissan é mesmo "arroz de festa" — e a diferença entre categorias é grande. A armadilha clássica: as diárias baratas dos sites <b>não incluem o seguro obrigatório de responsabilidade civil</b>, cobrado no balcão e que pode dobrar o valor. Os valores abaixo já consideram esse seguro e as taxas de aeroporto.</p>
+    <table class="cmp">
+      <tr><th style="width:62mm">Categoria</th><th>Perfil</th><th class="r">Diária</th><th class="r">1 semana</th><th class="r">2 semanas</th></tr>
+      <tr><td><b>Nissan March</b> ou similar<br>Econômico</td><td>4 lugares, porta-malas pequeno. Ok para cidade; fraco na serra.</td><td class="r num">US$ 35–50</td><td class="r num">R$ 1.392–1.988</td><td class="r num">R$ 2.783–3.976</td></tr>
+      <tr><td><b>Nissan Versa</b> ou similar<br>Sedã compacto, automático</td><td>Confortável, porta-malas bom para mala + equipamentos.</td><td class="r num">US$ 45–65</td><td class="r num">R$ 1.789–2.584</td><td class="r num">R$ 3.578–5.169</td></tr>
+      <tr class="hl"><td><b>Nissan Kicks</b> ou similar<br>SUV compacto</td><td><b>Recomendado para a Sierra Mazateca:</b> mais altura do solo e posição de dirigir melhor para a perna.</td><td class="r num">US$ 60–85</td><td class="r num">R$ 2.386–3.380</td><td class="r num">R$ 4.771–6.759</td></tr>
+    </table>
+    <div class="fn">Estimativas de referência para alta temporada (fim de ano), com seguro de responsabilidade civil e taxa de aeroporto, sem proteção total (franquia zero ≈ US$ 40/dia a mais). Valor final só na reserva. Câmbio US$ 1 = R$ 5,68.</div>
+    <div class="box" style="margin-top:6mm">
+      <div class="bh">Bom saber</div>
+      <ul>
+        <li><b>Retire e devolva no aeroporto da Cidade do México.</b> Tehuacán não tem locadoras das grandes redes (a mais próxima fica em Puebla, a ≈120 km), e devolver em outra cidade gera taxa de retorno.</li>
+        <li><b>Caução no cartão de crédito</b>: bloqueio típico de US$ 1.000 a 2.500, conforme locadora e cobertura. Levar cartão com limite.</li>
+        <li><b>CNH brasileira válida + passaporte</b> são aceitos; a Permissão Internacional para Dirigir (PID) é recomendada.</li>
+        <li><b>Pedágios</b> (casetas) Cidade do México → Tehuacán: estimativa de MXN 400–550 por trecho, mais combustível.</li>
+        <li>Evitar dirigir à noite nas estradas de serra.</li>
+      </ul>
+    </div>
+    <h3 class="h3" style="margin-top:8mm">Alternativa: ônibus ADO / Autobuses Unidos</h3>
+    <table class="cmp">
+      <tr><th style="width:85mm">Trecho</th><th>Duração</th><th>Frequência</th><th class="r">Por pessoa</th><th class="r">2 pessoas</th></tr>
+      <tr><td><b>Cidade do México (TAPO) → Tehuacán</b><br>táxi do aeroporto à rodoviária TAPO ≈ 15 min</td><td>3h30–4h</td><td>Várias saídas diárias</td><td class="r num">≈ R$ 133,86</td><td class="r num">≈ R$ 267,71</td></tr>
+    </table>
+    <div class="fn">Referência MXN 470 por pessoa (classe econômica/executiva varia). A rodoviária de Tehuacán fica na região central, perto dos três hotéis. Combinação possível: ir de ônibus no dia da chegada e alugar o carro depois, quando o roteiro da serra estiver fechado.</div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 07 · VALORES ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Valores</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Investimento</div>
+    <h2 class="h2">Valores</h2>
+    <div class="val-note">*Valores em R$ para 2 viajantes · versão 1 (sem aéreo)</div>
+
+    <div class="val-sec">Hotelaria · tarifa consultada</div>
+    <div class="val-row"><span class="lbl">Hotel Zenith · Tehuacán · 1 noite · 2 quartos com café<small>Recomendado · cancelamento grátis até 27/12</small></span><span class="amt">R$ 924,90</span></div>
+    <div class="val-row"><span class="lbl">Alternativa: Hotel Casa Real · 2 quartos sem café</span><span class="amt">R$ 810,72</span></div>
+    <div class="val-row"><span class="lbl">Alternativa: Hotel Paraíso Inn · 2 quartos com café</span><span class="amt">R$ 680,10</span></div>
+
+    <div class="val-sec">Aéreo</div>
+    <div class="val-row"><span class="lbl">Sr. Claudio · Curitiba ⇄ Cidade do México · tarifa flexível · 1 mala</span><span class="amt pend">em cotação</span></div>
+    <div class="val-row"><span class="lbl">Acompanhante · Cusco → Lima → Cidade do México ⇄ · econômica · mochila</span><span class="amt pend">em cotação</span></div>
+
+    <div class="val-sec">Deslocamento · estimativas</div>
+    <div class="val-row"><span class="lbl">Carro Nissan Versa ou similar · 1 semana<small>Kicks (recomendado para a serra): R$ 2.386–3.380 por semana</small></span><span class="amt">R$ 1.789–2.584</span></div>
+    <div class="val-row"><span class="lbl">Ou ônibus Cidade do México → Tehuacán · 2 pessoas</span><span class="amt">≈ R$ 267,71</span></div>
+
+    <div class="val-sec">Seguro viagem</div>
+    <div class="val-row"><span class="lbl">Contratado à parte pelo cliente (Negrelli)</span><span class="amt pend">não incluso</span></div>
+
+    <div class="val-total"><span class="lbl">TOTAL HOTELARIA COTADA<small>Opção recomendada · aéreo e carro serão somados na versão 2</small></span><span class="amt">R$ 924,90</span></div>
+    <div class="val-fx">Cotação <b>17/12/2026</b> · <b>US$ 1 = R$ 5,68</b> · <b>MXN 1 = R$ 0,2848</b> (US$ 1 = MXN 19,94)<br>Hotéis: valores em R$ conforme tarifa pública consultada em 17/12, já com impostos locais. Carro e ônibus: estimativas de referência.<br><b>*Nada reservado, apenas cotado</b></div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+<!-- ══════════ 08 · CONDIÇÕES ══════════ -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Condições</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Importante</div>
+    <h2 class="h2">Condições e Observações</h2>
+    <div class="cond"><div class="cond-h">Parcelamento</div><div class="cond-t">Hotelaria: até 10x sem acréscimos · Aéreo: até 6x sem acréscimos · PIX: desconto de 5–13%</div></div>
+    <div class="cond"><div class="cond-h">Não inclui</div><div class="cond-t">· Seguro viagem (contratado à parte)<br>· Vistos e documentação de entrada<br>· Combustível, pedágios e caução do carro<br>· Refeições não mencionadas e despesas pessoais</div></div>
+    <div class="cond"><div class="cond-h">Prazo</div><div class="cond-t">A saída é em alta temporada e a menos de 10 dias: tarifas aéreas e de carro sobem a cada dia. Os hotéis têm <b>cancelamento grátis</b>, então podemos garantir o quarto já, sem risco, enquanto o aéreo é fechado.</div></div>
+    <div class="cond"><div class="cond-h">Lembre-se</div><div class="cond-t">Valores sujeitos a confirmação e disponibilidade no momento da reserva. Tarifas de carro são estimativas até a reserva com a locadora.</div></div>
+    <div class="box">
+      <div class="bh">Para fecharmos a versão 2, precisamos de</div>
+      <ul>
+        <li>Data de ida escolhida (27/12 ou outra até 03/01) — ela define voo, hotel e carro.</li>
+        <li>Nome completo do acompanhante como no passaporte, nacionalidade e data exata de volta.</li>
+        <li>Situação do visto: o Sr. Claudio tem visto americano (ou outro da lista de isenção) válido?</li>
+        <li>Carro desde a chegada ou só depois de Tehuacán? E por quantas semanas, aproximadamente?</li>
+        <li>Preferência entre econômica com assento de mais espaço e Premium Economy.</li>
+        <li>Quando o roteiro da serra e de Oaxaca estiver pronto: datas da volta à Cidade do México, para cotarmos a hospedagem lá (bem localizada, com saída fácil para cidades vizinhas e Guadalajara).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+</section>
+
+</body>
+</html>
