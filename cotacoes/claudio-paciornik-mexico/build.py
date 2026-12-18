@@ -6,6 +6,7 @@ Valores em BRL. Voos por passageiro (1 adulto cada). Hotéis: valor para 2 quart
 Nenhum fornecedor aparece na página. Fotos: Booking.com (cf.bstatic.com) e Tripadvisor.
 """
 import pathlib
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape as esc
 
 ROOT = pathlib.Path(__file__).parent
@@ -27,6 +28,14 @@ CAPA = dict(url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cated
 
 def brl(x):
     return "R$ " + f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+# Valores cotados + 5% (pedido da agência em 18/12/2026). As taxas do carro pagas no balcão ficam como estão.
+MARGEM = Decimal("1.05")
+
+
+def up(x):
+    return float((Decimal(str(x)) * MARGEM).quantize(Decimal("0.01"), ROUND_HALF_UP))
 
 
 def parc(x, n):
@@ -86,6 +95,8 @@ PAX = [
     ]),
 ]
 for p in PAX:
+    for o in p["ops"]:
+        o["total"] = up(o["total"])
     tots = [o["total"] for o in p["ops"]]
     assert tots == sorted(tots), p["nome"]
 
@@ -155,6 +166,8 @@ HOTEIS = [
                 TA.format("14/e5/ed/2f/photo0jpg.jpg"),
                 TA.format("06/a8/43/cf/hotel-zenith.jpg")]),
 ]
+for h in HOTEIS:
+    h["v"] = up(h["v"])
 assert [h["v"] for h in HOTEIS] == sorted(h["v"] for h in HOTEIS)
 
 
@@ -185,7 +198,7 @@ CARROS = [
          ret="Aeroporto Internacional da Cidade do México (MEX) · quarta, 30/12 às 15:00 · atendimento no desembarque (Meet &amp; Greet)",
          dev="Aeroporto de Oaxaca (OAX) · quarta, 06/01 às 10:00", per="7 diárias · 30/12 a 06/01",
          itens=["Câmbio automático, ar-condicionado, 5 portas, 5 lugares",
-                "Tarifa de <b>R$ 7.698,19</b> paga antecipadamente no cartão",
+                "Tarifa de <b>{ANT}</b> paga antecipadamente no cartão",
                 "Taxas e impostos de cerca de <b>R$ 2.539,17 (USD 445)</b>, pagos no balcão na retirada; o valor final segue o câmbio do dia"],
          fine="Devolução em Oaxaca, a cerca de 460 km da Cidade do México: a volta de Oaxaca para a Cidade do México, de onde saem os voos, não está incluída. "
               "A retirada está marcada para 15:00, dez minutos depois do pouso do Claudio; o número do voo vai na reserva."),
@@ -197,13 +210,16 @@ CARROS = [
                 "<b>Sem proteção contra danos e roubo do carro</b>",
                 "Caução de <b>MXN 40.000</b> bloqueada no cartão de crédito do motorista na retirada",
                 "Cancelamento sem custo até 28/12/2026"],
-         fine="Tarifa em dólar: USD 2.072,31, que equivalem a R$ 11.753,06 no câmbio da cotação. Devolução no mesmo aeroporto, duas horas antes do voo do Claudio."),
+         fine="Tarifa em dólar, convertida em reais no câmbio da cotação. Devolução no mesmo aeroporto, duas horas antes do voo do Claudio."),
 ]
+for c in CARROS:
+    c["antecipado"] = up(c["antecipado"])
+    c["total"] = round(c["antecipado"] + c["local"], 2)
 assert [c["total"] for c in CARROS] == sorted(c["total"] for c in CARROS)
 
 
 def car(i, c):
-    li = "".join(f"<li>{x}</li>" for x in c["itens"])
+    li = "".join(f"<li>{x}</li>".replace("{ANT}", brl(c["antecipado"])) for x in c["itens"])
     pg = f'até {parc(c["antecipado"], 5)}' + (" na parte antecipada" if c["local"] else "")
     return f'''    <div class="svc">
       <div class="ic">{CAR_SVG}</div>
@@ -224,7 +240,7 @@ C, D = PAX[0]["ops"], PAX[1]["ops"]
 MIN_T = round(C[0]["total"] + D[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
 MAX_T = round(C[-1]["total"] + D[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
 JUNTOS = round(C[0]["total"] + D[1]["total"] + HOTEIS[0]["v"] + CARROS[1]["total"], 2)
-assert (MIN_T, MAX_T, JUNTOS) == (28042.85, 58681.88, 31140.40), (MIN_T, MAX_T, JUNTOS)
+assert (MIN_T, MAX_T, JUNTOS) == (29318.03, 61615.97, 32697.41), (MIN_T, MAX_T, JUNTOS)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
