@@ -8,7 +8,11 @@
 - **Voos:** Claudio · LATAM econômica R$ 10.375,26 (1 mala) e LATAM Premium Business nos internacionais R$ 37.832,74
   (2 malas). Taki · Avianca R$ 6.500,23 (via Bogotá, volta 00:30 de 10/01) e LATAM R$ 8.082,08 (via Lima, chega 15:00
   de 30/12 junto com o Claudio; volta 10/01 com pouso em Cusco 11/01 06:30), ambas sem mala despachada.
-- **Faixa:** R$ 17.805,49 a R$ 46.928,82. Juntos (Claudio Opção 1 + Taki Opção 2 + City Express): R$ 19.387,34.
+- **Carro** (imagem enviada em 18/12/2026, 2 locadoras): Thrifty SUV intermediário, MEX 30/12 15:00 → Oaxaca (OAX) 06/01
+  10:00, 7 diárias, R$ 7.698,19 antecipado + cerca de R$ 2.539,17 (USD 445) no balcão = R$ 10.237,36; Avis Compacto, MEX
+  30/12 16:00 → MEX 13/01 14:00, USD 2.072,31 = R$ 11.753,06, sem proteção contra danos e roubo, caução MXN 40.000,
+  cancelamento grátis até 28/12. O nome do consolidador não aparece na página.
+- **Faixa:** R$ 28.042,85 a R$ 58.681,88. Juntos (Claudio Opção 1 + Taki Opção 2 + City Express + Avis): R$ 31.140,40.
 - **Fotos:** Booking.com e Tripadvisor. Zenith sem foto de café da manhã (entra o terraço); City Express sem foto de
   banheiro (entra outra foto de quarto).
 - **Gerador:** `python3 build.py` → `src/index.html` (CSS copiado da cotação Geovane completa).

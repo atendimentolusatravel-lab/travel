@@ -178,12 +178,53 @@ hoteis = f'''    <div class="city-block">
       </div>
     </div>'''
 
+# ---------------------------------------------------------------- carro
+CAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 17v-4l2-5h14l2 5v4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>'
+CARROS = [
+    dict(loc="Thrifty", cat="SUV intermediário", mod="Chevrolet Trax ou similar", total=10237.36, antecipado=7698.19, local=2539.17,
+         ret="Aeroporto Internacional da Cidade do México (MEX) · quarta, 30/12 às 15:00 · atendimento no desembarque (Meet &amp; Greet)",
+         dev="Aeroporto de Oaxaca (OAX) · quarta, 06/01 às 10:00", per="7 diárias · 30/12 a 06/01",
+         itens=["Câmbio automático, ar-condicionado, 5 portas, 5 lugares",
+                "Tarifa de <b>R$ 7.698,19</b> paga antecipadamente no cartão",
+                "Taxas e impostos de cerca de <b>R$ 2.539,17 (USD 445)</b>, pagos no balcão na retirada; o valor final segue o câmbio do dia"],
+         fine="Devolução em Oaxaca, a cerca de 460 km da Cidade do México: a volta de Oaxaca para a Cidade do México, de onde saem os voos, não está incluída. "
+              "A retirada está marcada para 15:00, dez minutos depois do pouso do Claudio; o número do voo vai na reserva."),
+    dict(loc="Avis", cat="Compacto", mod="Nissan Kicks ou similar", total=11753.06, antecipado=11753.06, local=0,
+         ret="Aeroporto Internacional da Cidade do México (MEX) · quarta, 30/12 às 16:00 · balcão fora do terminal, com transporte gratuito",
+         dev="Aeroporto Internacional da Cidade do México (MEX) · quarta, 13/01 às 14:00", per="30/12 a 13/01",
+         itens=["Câmbio automático, ar-condicionado, 4 portas, espaço para 3 malas",
+                "Quilometragem livre, seguro básico de responsabilidade civil e IVA incluídos",
+                "<b>Sem proteção contra danos e roubo do carro</b>",
+                "Caução de <b>MXN 40.000</b> bloqueada no cartão de crédito do motorista na retirada",
+                "Cancelamento sem custo até 28/12/2026"],
+         fine="Tarifa em dólar: USD 2.072,31, que equivalem a R$ 11.753,06 no câmbio da cotação. Devolução no mesmo aeroporto, duas horas antes do voo do Claudio."),
+]
+assert [c["total"] for c in CARROS] == sorted(c["total"] for c in CARROS)
+
+
+def car(i, c):
+    li = "".join(f"<li>{x}</li>" for x in c["itens"])
+    pg = f'até {parc(c["antecipado"], 5)}' + (" na parte antecipada" if c["local"] else "")
+    return f'''    <div class="svc">
+      <div class="ic">{CAR_SVG}</div>
+      <div class="d"><div class="t">Opção {i} · {c["loc"]} · {c["cat"]}</div>
+        <div class="sub">{c["mod"]} · {c["per"]}</div>
+        <p><b>Retirada:</b> {c["ret"]}<br><b>Devolução:</b> {c["dev"]}</p>
+        <ul class="incl">{li}</ul>
+        <div class="fine">{c["fine"]}</div>
+      </div>
+      <div class="dt"><div style="font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">total</div><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:var(--green-dark)">{brl(c["total"])}</div><div style="font-weight:400;font-size:.74rem;color:var(--muted)">{pg}</div></div>
+    </div>'''
+
+
+carros = "\n".join(car(i, c) for i, c in enumerate(CARROS, 1))
+
 # ---------------------------------------------------------------- resumo
 C, D = PAX[0]["ops"], PAX[1]["ops"]
-MIN_T = round(C[0]["total"] + D[0]["total"] + HOTEIS[0]["v"], 2)
-MAX_T = round(C[-1]["total"] + D[-1]["total"] + HOTEIS[-1]["v"], 2)
-JUNTOS = round(C[0]["total"] + D[1]["total"] + HOTEIS[0]["v"], 2)
-assert (MIN_T, MAX_T, JUNTOS) == (17805.49, 46928.82, 19387.34), (MIN_T, MAX_T, JUNTOS)
+MIN_T = round(C[0]["total"] + D[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
+MAX_T = round(C[-1]["total"] + D[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
+JUNTOS = round(C[0]["total"] + D[1]["total"] + HOTEIS[0]["v"] + CARROS[1]["total"], 2)
+assert (MIN_T, MAX_T, JUNTOS) == (28042.85, 58681.88, 31140.40), (MIN_T, MAX_T, JUNTOS)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
@@ -195,7 +236,10 @@ for p in PAX:
 R.append('      <tr class="sec-row"><td colspan="3">Hospedagem · Tehuacán <span>· 30 a 31/12 · 1 noite · 2 quartos · escolher 1</span></td></tr>')
 for h in HOTEIS:
     R.append(f'      <tr><td><b>{h["nome"]}</b><div class="rm">{h["quarto"]} · com café da manhã</div></td><td>30 a 31/12</td><td class="v">{brl(h["v"])}</td></tr>')
-R.append(f'      <tr class="total-row"><td colspan="2">Total da viagem · aéreo dos 2 + hospedagem</td><td class="v">{brl(MIN_T)} – {brl(MAX_T)[3:]}</td></tr>')
+R.append('      <tr class="sec-row"><td colspan="3">Aluguel de carro <span>· retirada no aeroporto da Cidade do México · escolher 1</span></td></tr>')
+for i, c in enumerate(CARROS, 1):
+    R.append(f'      <tr><td><b>Opção {i} · {c["loc"]}</b><div class="rm">{c["cat"]} · {c["mod"]}</div></td><td>{c["per"]} · devolução em {"Oaxaca" if c["local"] else "Cidade do México"}</td><td class="v">{brl(c["total"])}</td></tr>')
+R.append(f'      <tr class="total-row"><td colspan="2">Total da viagem · aéreo dos 2 + hospedagem + carro</td><td class="v">{brl(MIN_T)} – {brl(MAX_T)[3:]}</td></tr>')
 rows = "\n".join(R)
 
 # ---------------------------------------------------------------- roteiro
@@ -206,17 +250,22 @@ DIAS = [
     ("30", "Dez", "quarta", "Cidade do México · Tehuacán", "Chegada ao México", [
         f"Claudio: saída de Curitiba às 05:00, conexão em São Paulo e chegada à Cidade do México às 14:50 {Q}",
         f"Taki: chegada à Cidade do México às 05:15 (Opção 1) ou às 15:00 (Opção 2, saída de Cusco às 00:15) {Q}",
-        f"Cidade do México → Tehuacán, cerca de 250 km de estrada (transporte a cotar) {S}",
+        f"Retirada do carro no aeroporto da Cidade do México: 15:00 (Opção 1 · Thrifty) ou 16:00 (Opção 2 · Avis) {Q}",
+        f"Cidade do México → Tehuacán de carro, cerca de 250 km pela autoestrada, 3 a 4 horas {S}",
         f"Check-in no hotel em Tehuacán, 2 quartos com café da manhã {Q}"]),
     ("31", "Dez", "quinta", "Tehuacán", "Tehuacán", [
         f"Café da manhã no hotel e check-out {Q}",
         f"Centro de Tehuacán: catedral, Parque Juárez e os portais {S}"]),
+    ("06", "Jan", "quarta", "Oaxaca", "Devolução do carro (Opção 1)", [
+        f"Opção 1 · Thrifty: devolução do carro no aeroporto de Oaxaca às 10:00 {Q}",
+        f"Volta de Oaxaca para a Cidade do México, cerca de 460 km (não incluída) {S}"]),
     ("10", "Jan", "domingo", "Cidade do México", "Volta do Taki", [
         f"Opção 1 · Avianca: saída da Cidade do México à 00:30 (noite de sábado, 09/01), via Bogotá, e pouso em Cusco às 11:25 {Q}",
         f"Opção 2 · LATAM: saída da Cidade do México às 16:00 e chegada a Lima às 23:00 {Q}"]),
     ("11", "Jan", "segunda", "Cusco", "Taki chega a Cusco (Opção 2)", [
         f"Voo Lima → Cusco às 05:10, com pouso às 06:30 {Q}"]),
     ("13", "Jan", "quarta", "Cidade do México", "Volta do Claudio", [
+        f"Opção 2 · Avis: devolução do carro no aeroporto da Cidade do México às 14:00 {Q}",
         f"Saída da Cidade do México às 16:00 via Lima (Opção 1) ou às 17:15 via São Paulo (Opção 2) {Q}"]),
     ("14", "Jan", "quinta", "Curitiba", "Claudio chega a Curitiba", [
         f"Pouso em Curitiba às 06:45 (Opção 1) ou às 08:15 (Opção 2) {Q}"]),
@@ -235,6 +284,7 @@ chips = "\n      ".join(CHIP.format(**c) for c in [
     dict(svg='<circle cx="9" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 .8-3.4 2-4"/>', n="2", t="Viajantes"),
     dict(svg='<path d="M2 16l20-6-2-3-7 2-5-6-2 1 3 7-5 2-2-2-1 1z"/>', n="4", t="Opções de voo"),
     dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="2", t="Opções de hotel"),
+    dict(svg='<path d="M5 17h14M3 17v-4l2-5h14l2 5v4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>', n="2", t="Opções de carro"),
     dict(svg='<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', n="1", t="Noite em Tehuacán"),
 ])
 
@@ -267,7 +317,7 @@ html = f"""<!DOCTYPE html>
     <div class="hero-info">
       <div>
         <div class="lbl">Roteiro</div>
-        <p><b>Claudio:</b> Curitiba → Cidade do México (30/12) · volta em 13/01<br><b>Taki:</b> Cusco → Cidade do México (30/12) · volta em 10/01<br>Os dois: Tehuacán, 1 noite (30 a 31/12)</p>
+        <p><b>Claudio:</b> Curitiba → Cidade do México (30/12) · volta em 13/01<br><b>Taki:</b> Cusco → Cidade do México (30/12) · volta em 10/01<br>Os dois: carro alugado a partir de 30/12 e Tehuacán, 1 noite (30 a 31/12)</p>
         <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em <b>reais</b> · aéreo por passageiro</p>
       </div>
       <div class="r"><div class="lbl">Contato</div><p>+55 41 99189-6076<br>Curitiba - PR</p></div>
@@ -293,10 +343,19 @@ html = f"""<!DOCTYPE html>
   </section>
 
   <section class="section sh">
+    <span class="eyebrow">Transporte</span>
+    <h2>Aluguel de carro</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Carro retirado no aeroporto da Cidade do México no dia da chegada, para a estrada até Tehuacán (cerca de 250 km). As duas opções têm prazos e locais de devolução diferentes. Valores totais em reais, do mais em conta para o mais caro. Carro em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
+{carros}
+    <p class="note" style="margin-top:14px">O motorista precisa apresentar CNH válida, passaporte e cartão de crédito no próprio nome para a caução. Recomendamos a Permissão Internacional para Dirigir (PID), emitida pelo Detran.</p>
+  </section>
+
+  <section class="section sh">
     <span class="eyebrow">Dia a dia</span>
     <h2>Roteiro</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">O que está nesta cotação aparece como <span class="tag-q">cotado</span>. As ideias são <span class="tag-s">sugestão</span> nossa e não estão incluídas. Entre 31/12 e as datas de volta não há serviços cotados.</p>
+    <p class="note" style="margin-top:16px">O que está nesta cotação aparece como <span class="tag-q">cotado</span>. As ideias são <span class="tag-s">sugestão</span> nossa e não estão incluídas. Entre 31/12 e as datas de volta, só o carro está cotado.</p>
 {roteiro}
   </section>
 
@@ -304,22 +363,22 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Investimento</span>
     <h2>Resumo de valores</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">*Valores em reais. Aéreo por passageiro; hotel para os 2 quartos. Escolher 1 voo para o Claudio, 1 voo para o Taki e 1 hotel. Nada reservado, apenas cotado.</p>
+    <p class="note" style="margin-top:16px">*Valores em reais. Aéreo por passageiro; hotel para os 2 quartos; carro com o valor total. Escolher 1 voo para o Claudio, 1 voo para o Taki, 1 hotel e 1 carro. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
 {rows}
     </table></div>
-    <div class="flval"><span class="lbl">Total da viagem · 2 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme os voos e o hotel escolhidos</div></div></div>
-    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio (LATAM econômica), a Opção 1 do Taki (Avianca) e o City Express. O maior soma a Opção 2 do Claudio (Premium Business), a Opção 2 do Taki e o Hotel Zenith. Com o Taki na Opção 2, chegando junto com o Claudio, e o Claudio na Opção 1, o total fica em <b>{brl(JUNTOS)}</b> (com o City Express).</p>
+    <div class="flval"><span class="lbl">Total da viagem · 2 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme os voos, o hotel e o carro escolhidos</div></div></div>
+    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio (LATAM econômica), a Opção 1 do Taki (Avianca), o City Express e o carro da Thrifty. O maior soma a Opção 2 do Claudio (Premium Business), a Opção 2 do Taki, o Hotel Zenith e o carro da Avis. Com o Claudio na Opção 1, o Taki na Opção 2 (chegando junto com o Claudio), o City Express e o carro da Avis, devolvido na Cidade do México no dia do voo do Claudio, o total fica em <b>{brl(JUNTOS)}</b>.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p>Hotéis em <b>até 10x</b> · aéreo em <b>até 5x</b></p>
+        <p>Hotéis em <b>até 10x</b> · aéreo e carro em <b>até 5x</b></p>
         <p class="sm">Os valores são confirmados na data do fechamento, sujeitos à disponibilidade.</p>
       </div>
       <div class="box">
         <h4>Referência</h4>
         <p>Cotação emitida em {EMISSAO} · valores em <b>reais (BRL)</b></p>
-        <p class="sm">O aéreo é tarifado em reais pela companhia. Os valores podem mudar até o fechamento.</p>
+        <p class="sm">O aéreo é tarifado em reais pela companhia. O carro é tarifado em dólar e convertido no câmbio da cotação. Os valores podem mudar até o fechamento.</p>
       </div>
     </div>
     <div class="obs">
@@ -328,10 +387,12 @@ html = f"""<!DOCTYPE html>
         <li>Aéreo do Claudio, Curitiba ⇄ Cidade do México, na opção escolhida</li>
         <li>Aéreo do Taki, Cusco ⇄ Cidade do México, na opção escolhida</li>
         <li>1 noite em Tehuacán (30 a 31/12), 2 quartos individuais com café da manhã, no hotel escolhido</li>
+        <li>Aluguel de carro na opção escolhida, nas condições descritas em cada opção</li>
       </ul>
       <h4>Não inclui</h4>
       <ul>
-        <li>Transporte Cidade do México ⇄ Tehuacán (cerca de 250 km) e traslados de aeroporto</li>
+        <li>Combustível, pedágios, estacionamentos e motorista adicional</li>
+        <li>Proteção contra danos e roubo do carro na opção da Avis; volta de Oaxaca para a Cidade do México na opção da Thrifty</li>
         <li>Hospedagem nas demais noites</li>
         <li>Mala despachada nas opções do Taki</li>
         <li>Seguro viagem, taxa de hospedagem local cobrada pelo hotel, refeições não descritas e despesas pessoais</li>
