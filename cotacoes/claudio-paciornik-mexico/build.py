@@ -30,7 +30,8 @@ def brl(x):
     return "R$ " + f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-# Valores cotados + 5% (pedido da agência em 18/12/2026). As taxas do carro pagas no balcão ficam como estão.
+# Valores cotados + 5% (pedido da agência em 18/12/2026). No carro, os 5% vão sobre o preço total; as taxas pagas
+# no balcão ficam no valor da locadora e o acréscimo entra na parte paga antecipadamente.
 MARGEM = Decimal("1.05")
 
 
@@ -194,7 +195,7 @@ hoteis = f'''    <div class="city-block">
 # ---------------------------------------------------------------- carro
 CAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 17v-4l2-5h14l2 5v4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>'
 CARROS = [
-    dict(loc="Thrifty", cat="SUV intermediário", mod="Chevrolet Trax ou similar", total=10237.36, antecipado=7698.19, local=2539.17,
+    dict(loc="Thrifty", cat="SUV intermediário", mod="Chevrolet Trax ou similar", total=8012.25, antecipado=5473.08, local=2539.17,
          ret="Aeroporto Internacional da Cidade do México (MEX) · quarta, 30/12 às 15:00 · atendimento no desembarque (Meet &amp; Greet)",
          dev="Aeroporto de Oaxaca (OAX) · quarta, 06/01 às 10:00", per="7 diárias · 30/12 a 06/01",
          itens=["Câmbio automático, ar-condicionado, 5 portas, 5 lugares",
@@ -213,8 +214,8 @@ CARROS = [
          fine="Tarifa em dólar, convertida em reais no câmbio da cotação. Devolução no mesmo aeroporto, duas horas antes do voo do Claudio."),
 ]
 for c in CARROS:
-    c["antecipado"] = up(c["antecipado"])
-    c["total"] = round(c["antecipado"] + c["local"], 2)
+    c["total"] = up(c["total"])
+    c["antecipado"] = round(c["total"] - c["local"], 2)
 assert [c["total"] for c in CARROS] == sorted(c["total"] for c in CARROS)
 
 
@@ -240,7 +241,7 @@ C, D = PAX[0]["ops"], PAX[1]["ops"]
 MIN_T = round(C[0]["total"] + D[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
 MAX_T = round(C[-1]["total"] + D[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
 JUNTOS = round(C[0]["total"] + D[1]["total"] + HOTEIS[0]["v"] + CARROS[1]["total"], 2)
-assert (MIN_T, MAX_T, JUNTOS) == (29318.03, 61615.97, 32697.41), (MIN_T, MAX_T, JUNTOS)
+assert (MIN_T, MAX_T, JUNTOS) == (27108.62, 61615.97, 32697.41), (MIN_T, MAX_T, JUNTOS)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
