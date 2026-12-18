@@ -11,7 +11,7 @@
 - **Carro** (imagem enviada em 18/12/2026, 2 locadoras): Thrifty SUV intermediário, MEX 30/12 15:00 → Oaxaca (OAX) 06/01
   10:00, 7 diárias, R$ 7.698,19 antecipado + cerca de R$ 2.539,17 (USD 445) no balcão = R$ 10.237,36; Avis Compacto, MEX
   30/12 16:00 → MEX 13/01 14:00, USD 2.072,31 = R$ 11.753,06, sem proteção contra danos e roubo, caução MXN 40.000,
-  cancelamento grátis até 28/12. O nome do consolidador não aparece na página.
+  cancelamento grátis até 28/12. A agência confirmou a devolução da Thrifty em Oaxaca (18/12/2026). O nome do consolidador não aparece na página.
 - **Faixa:** R$ 28.042,85 a R$ 58.681,88. Juntos (Claudio Opção 1 + Taki Opção 2 + City Express + Avis): R$ 31.140,40.
 - **Fotos:** Booking.com e Tripadvisor. Zenith sem foto de café da manhã (entra o terraço); City Express sem foto de
   banheiro (entra outra foto de quarto).
