@@ -1,7 +1,7 @@
 # Claudio Paciornik e Taki · Cidade do México e Tehuacán · 29/12/2026 a 14/01/2027
 
 - **Fontes:** 3 imagens enviadas pela agência em 18/12/2026: hotéis em Tehuacán (30/12 a 31/12, 1 noite; a planilha
-  traz "31/12/2027", tratado como erro de digitação) e voos separados para Claudio (Curitiba) e o segundo passageiro (Cusco).
+  traz "31/12/2027"; a agência confirmou em 18/12/2026 que é 1 noite, 30 para 31/12) e voos separados para Claudio (Curitiba) e o segundo passageiro (Cusco).
   Em 18/12/2026 o segundo passageiro passou a ser Taki, com 2 novas opções de voo (4ª imagem).
 - **Hotéis:** valor para 2 quartos individuais (cabeçalho da planilha "02 quartos single"; os preços públicos do
   Booking para 2 quartos batem). City Express R$ 930; Zenith R$ 1.014.
