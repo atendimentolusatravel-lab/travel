@@ -1,13 +1,14 @@
-# Claudio Paciornik e Davi · Cidade do México e Tehuacán · 29/12/2026 a 14/01/2027
+# Claudio Paciornik e Taki · Cidade do México e Tehuacán · 29/12/2026 a 14/01/2027
 
 - **Fontes:** 3 imagens enviadas pela agência em 18/12/2026: hotéis em Tehuacán (30/12 a 31/12, 1 noite; a planilha
-  traz "31/12/2027", tratado como erro de digitação) e voos separados para Claudio (Curitiba) e Davi (Cusco).
+  traz "31/12/2027", tratado como erro de digitação) e voos separados para Claudio (Curitiba) e o segundo passageiro (Cusco).
+  Em 18/12/2026 o segundo passageiro passou a ser Taki, com 2 novas opções de voo (4ª imagem).
 - **Hotéis:** valor para 2 quartos individuais (cabeçalho da planilha "02 quartos single"; os preços públicos do
   Booking para 2 quartos batem). City Express R$ 930; Zenith R$ 1.014.
 - **Voos:** Claudio · LATAM econômica R$ 10.375,26 (1 mala) e LATAM Premium Business nos internacionais R$ 37.832,74
-  (2 malas). Davi · Avianca R$ 6.500,23, LATAM R$ 13.570,94 (chega 15:00 de 30/12, junto com o Claudio) e LATAM
-  R$ 13.585,26 (chega 29/12), todas sem mala despachada.
-- **Faixa:** R$ 17.805,49 a R$ 52.432,00.
+  (2 malas). Taki · Avianca R$ 6.500,23 (via Bogotá, volta 00:30 de 10/01) e LATAM R$ 8.082,08 (via Lima, chega 15:00
+  de 30/12 junto com o Claudio; volta 10/01 com pouso em Cusco 11/01 06:30), ambas sem mala despachada.
+- **Faixa:** R$ 17.805,49 a R$ 46.928,82. Juntos (Claudio Opção 1 + Taki Opção 2 + City Express): R$ 19.387,34.
 - **Fotos:** Booking.com e Tripadvisor. Zenith sem foto de café da manhã (entra o terraço); City Express sem foto de
   banheiro (entra outra foto de quarto).
 - **Gerador:** `python3 build.py` → `src/index.html` (CSS copiado da cotação Geovane completa).
