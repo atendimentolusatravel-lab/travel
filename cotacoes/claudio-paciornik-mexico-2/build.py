@@ -209,12 +209,11 @@ CARRO_COMUM = dict(
     itens=["Câmbio automático, ar-condicionado, 5 lugares, 5 portas, espaço para 3 malas",
            "Quilometragem livre",
            "Combustível: retirada e devolução com o tanque cheio",
-           "Cancelamento sem custo até 05/01/2027"])
+           "Cancelamento sem custo até 03/01/2027",
+           "Caução de USD 371 no cartão de crédito, na retirada"])
 CARROS = [
-    dict(CARRO_COMUM, loc="Europcar", mod="Volkswagen Virtus 1.6 automático", total=3414.51,
-         itens=CARRO_COMUM["itens"][:3] + ["Cancelamento sem custo até 03/01/2027",
-                                           "Caução de USD 371 no cartão de crédito, na retirada"]),
-    dict(CARRO_COMUM, loc="Europcar", mod="Toyota Corolla 2.0 automático", total=3419.72),
+    dict(CARRO_COMUM, loc="Europcar", mod="Volkswagen Virtus 1.6 automático", total=3414.51),
+    dict(CARRO_COMUM, loc="Europcar", mod="Toyota Corolla 2.0 automático", total=3796.69),
 ]
 for c in CARROS:
     c["total"] = up(c["total"])
@@ -242,7 +241,7 @@ C, T = PAX[0]["ops"], PAX[1]["ops"]
 MIN_T = round(C[0]["total"] + T[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
 MAX_T = round(C[-1]["total"] + T[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
 REC = MIN_T
-assert (MIN_T, MAX_T) == (21599.27, 57509.9), (MIN_T, MAX_T)
+assert (MIN_T, MAX_T) == (21599.27, 57905.71), (MIN_T, MAX_T)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
