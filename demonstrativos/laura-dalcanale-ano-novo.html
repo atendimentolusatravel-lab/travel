@@ -7,7 +7,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
 
 :root{
-  --gold:#da8d00;      /* ouro LusaTravel — fixo */
+  --gold:#c9a24a;      /* dourado claro (barras, total, fundos verdes) */
+  --gold-txt:#a8843a;  /* dourado para texto pequeno sobre fundo claro */
   --green:#144230;     /* verde do logo */
   --green-2:#1e5a42;
   --ink:#1a1510;
@@ -29,13 +30,13 @@ html,body{ font-family:var(--sans); color:var(--char); background:#e9e4dc; }
 .hd{ background:var(--cream); padding:11mm 16mm 9mm; display:flex; align-items:center; justify-content:space-between; }
 .hd img{ height:23mm; width:auto; display:block; }
 .hd-r{ text-align:right; }
-.hd-r .doc{ font-size:7.5pt; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); }
+.hd-r .doc{ font-size:7.5pt; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-txt); }
 .hd-r .ttl{ font-size:17pt; font-weight:700; color:var(--green); line-height:1.15; margin-top:1.5mm; }
 .hd-r .meta{ font-size:7.5pt; color:var(--mut); margin-top:2mm; letter-spacing:.02em; }
 .goldbar{ height:2.4mm; background:var(--gold); }
 
 .body{ padding:10mm 16mm 0; flex:1; }
-.eyebrow{ font-size:7pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+.eyebrow{ font-size:7pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-txt); }
 
 /* Cliente */
 .client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:8mm; border-bottom:1px solid var(--line); }
