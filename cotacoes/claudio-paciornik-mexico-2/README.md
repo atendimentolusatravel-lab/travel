@@ -4,12 +4,14 @@
   `cotacao-claudio-mexico`) continua no ar sem mudanças.
 - **Claudio (substituído duas vezes em 21/12/2026; vale a 6ª imagem, saindo de Curitiba às 05:00 de 29/12, chegada à
   Cidade do México 29/12 14:50, volta 13/01):** Standard (LA 4505 + LA 8112, volta LA 2471/2462 via Lima) R$ 8.605,04 ·
-  Full, mesmos voos, R$ 10.294,83. Premium Economy (7ª imagem, a pedido: o Claudio quer voltar por Lima; LA 4569 29/12 20:35 + LA 8004 + LA 2472, pousa MEX 30/12 15:00, volta LA 2471/2462) R$ 12.841,66, entra como Opção 3. A Premium Business (R$ 37.537,26) saiu a pedido, porque volta por São Paulo e o Claudio quer voltar por Lima. As opções saindo de São Paulo saíram da página.
+  Full, mesmos voos, R$ 10.294,83 · Premium Business nos internacionais (LA 4505 + LA 8112, volta LA 8113 + LA 3284, pousa
+  CWB 14/01 08:15, 2 malas) R$ 37.537,26. As opções anteriores (São Paulo; Curitiba à noite com espera em GRU) saíram da página. Na sequência entrou e saiu uma Premium Economy com volta por Lima (R$ 12.841,66); por fim a agência mandou de novo
+  estas 3 opções ("troque todos os voos do Claudio"), que são as que valem.
 - **Taki (Cusco, ida 29/12, volta 07/01):** LATAM Light via Lima R$ 7.628,18 · Light com volta via Santiago R$ 12.818,35.
   Sem mala.
 - **Hotéis em Tehuacán (30–31/12, 2 quartos):** City Express R$ 923 · Zenith R$ 996.
 - **Carro Europcar, Oaxaca 09/01 10:00 → aeroporto MEX 13/01 10:00:** Toyota Corolla USD 602,32 = R$ 3.419,72 ·
   VW Virtus USD 601,40 = R$ 3.423,78. Cancelamento grátis até 05/01/2027.
 - **Margem:** +5% sobre cada valor (mesma regra da cotação anterior do Claudio), arredondado ao centavo em `build.py`.
-- **Faixa na página (com os 5%):** R$ 21.604,74 a R$ 31.583,78 (o menor já é a combinação recomendada).
+- **Faixa na página (com os 5%):** R$ 21.604,74 a R$ 57.514,16 (o menor já é a combinação recomendada).
 - **Gerador:** `python3 build.py` → `src/index.html`. **Publicação:** projeto Vercel `cotacao-claudio-mexico-2`.
