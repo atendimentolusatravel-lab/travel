@@ -10,8 +10,9 @@
 - **Taki (Cusco, ida 29/12, volta 07/01):** LATAM Light via Lima R$ 7.628,18 · Light com volta via Santiago R$ 12.818,35.
   Sem mala.
 - **Hotéis em Tehuacán (30–31/12, 2 quartos):** City Express R$ 923 · Zenith R$ 996.
-- **Carro Europcar, Oaxaca 09/01 10:00 → aeroporto MEX 13/01 10:00:** Toyota Corolla USD 602,32 = R$ 3.419,72 ·
-  VW Virtus USD 601,40 = R$ 3.423,78. Cancelamento grátis até 05/01/2027.
+- **Carro Europcar, Oaxaca 09/01 10:00 → aeroporto MEX 13/01 10:00:** Toyota Corolla USD 602,32 = R$ 3.419,72
+  (cancelamento grátis até 05/01/2027) · VW Virtus substituído em 21/12 por nova cotação: USD 601,40 = R$ 3.414,51, cancelamento
+  grátis até 03/01/2027, caução USD 371 (passa a ser a Opção 1, mais em conta).
 - **Margem:** +5% sobre cada valor (mesma regra da cotação anterior do Claudio), arredondado ao centavo em `build.py`.
-- **Faixa na página (com os 5%):** R$ 21.604,74 a R$ 57.514,16 (o menor já é a combinação recomendada).
+- **Faixa na página (com os 5%):** R$ 21.599,27 a R$ 57.509,90 (o menor já é a combinação recomendada).
 - **Gerador:** `python3 build.py` → `src/index.html`. **Publicação:** projeto Vercel `cotacao-claudio-mexico-2`.

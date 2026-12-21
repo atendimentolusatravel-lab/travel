@@ -211,8 +211,10 @@ CARRO_COMUM = dict(
            "Combustível: retirada e devolução com o tanque cheio",
            "Cancelamento sem custo até 05/01/2027"])
 CARROS = [
+    dict(CARRO_COMUM, loc="Europcar", mod="Volkswagen Virtus 1.6 automático", total=3414.51,
+         itens=CARRO_COMUM["itens"][:3] + ["Cancelamento sem custo até 03/01/2027",
+                                           "Caução de USD 371 no cartão de crédito, na retirada"]),
     dict(CARRO_COMUM, loc="Europcar", mod="Toyota Corolla 2.0 automático", total=3419.72),
-    dict(CARRO_COMUM, loc="Europcar", mod="Volkswagen Virtus 1.6 automático", total=3423.78),
 ]
 for c in CARROS:
     c["total"] = up(c["total"])
@@ -239,7 +241,7 @@ C, T = PAX[0]["ops"], PAX[1]["ops"]
 MIN_T = round(C[0]["total"] + T[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
 MAX_T = round(C[-1]["total"] + T[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
 REC = MIN_T
-assert (MIN_T, MAX_T) == (21604.74, 57514.16), (MIN_T, MAX_T)
+assert (MIN_T, MAX_T) == (21599.27, 57509.9), (MIN_T, MAX_T)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
@@ -380,7 +382,7 @@ html = f"""<!DOCTYPE html>
 {rows}
     </table></div>
     <div class="flval"><span class="lbl">Total da viagem · 2 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme os voos, o hotel e o carro escolhidos</div></div></div>
-    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Toyota Corolla. O maior soma a Opção 3 do Claudio (Premium Business, tarifa Full), a Opção 2 do Taki, o Hotel Zenith e o Volkswagen Virtus.</p>
+    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Volkswagen Virtus. O maior soma a Opção 3 do Claudio (Premium Business, tarifa Full), a Opção 2 do Taki, o Hotel Zenith e o Toyota Corolla.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
