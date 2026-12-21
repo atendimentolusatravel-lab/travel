@@ -139,7 +139,7 @@ NOTA_PAX = {
     "Claudio": "As três opções saem de <b>Curitiba às 05:00 de 29/12</b>, com conexão de 2h15 em Guarulhos e voo direto até a Cidade do México, onde pousam às <b>14:50 de 29/12</b>, uma hora depois do Taki. "
                "Todas voltam em <b>13/01</b>, no dia da devolução do carro no aeroporto. "
                "As Opções 1 e 2 têm os mesmos voos, em econômica com 1 mala; a tarifa Full tem regras de alteração e reembolso mais flexíveis que a Standard. A volta é via Lima, com pouso em Curitiba às 06:45 de 14/01. "
-               "A Opção 3 é em Premium Business (a classe executiva da LATAM) na <b>tarifa Full</b>, a mais flexível para alteração e reembolso, nos voos entre São Paulo e a Cidade do México, com 2 malas; os trechos entre Curitiba e São Paulo são em Premium Economy. A volta é direta para Guarulhos, com pouso em Curitiba às 08:15 de 14/01.",
+               "A Opção 3 é em Premium Business (a classe executiva da LATAM) na <b>tarifa Full</b>, a mais flexível para alteração e reembolso, nos voos entre São Paulo e a Cidade do México, com 2 malas; os trechos entre Curitiba e São Paulo são em Premium Economy. <b>A passagem executiva não tem volta por Lima</b>: a volta é direta da Cidade do México para Guarulhos, com pouso em Curitiba às 08:15 de 14/01.",
     "Taki": "As duas opções são <b>sem mala despachada</b>; a mala pode ser incluída à parte. A ida é a mesma: saída de Cusco à 00:15 de 29/12, espera de 7h05 em Lima e pouso na Cidade do México às 13:50 de 29/12. "
             "A volta é em <b>07/01</b>, saindo da Cidade do México: às 16:00 via Lima (Opção 1) ou às 19:50 via Santiago (Opção 2).",
 }
