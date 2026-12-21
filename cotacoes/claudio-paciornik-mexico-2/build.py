@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera src/index.html — nova cotação Claudio Paciornik e Taki · México · 29/12/2026 a 14/01/2027.
 
-Fonte: 4 imagens enviadas pela agência em 21/12/2026: voos do Claudio (substituídos no mesmo dia por 4 opções saindo de Curitiba, chegada em torno de 30/12 às 15:00), voos do Taki
+Fonte: 4 imagens enviadas pela agência em 21/12/2026: voos do Claudio (substituídos no mesmo dia, duas vezes; valem as 3 opções da última imagem, saindo de Curitiba às 05:00 de 29/12), voos do Taki
 (2 opções, saindo de Cusco), hotéis em Tehuacán (30 a 31/12) e 2 carros (Oaxaca → aeroporto da Cidade do México).
 Valores em BRL + 5% sobre cada valor cotado (mesma regra aplicada à cotação anterior do Claudio).
 Nenhum fornecedor aparece na página. Fotos dos hotéis: Booking.com e Tripadvisor.
@@ -44,7 +44,7 @@ def parc(x, n):
 # ---------------------------------------------------------------- aéreo
 ARROW = '<svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h32M27 1l5 5-5 5"/></svg>'
 AP = {"CWB": "Curitiba", "GRU": "São Paulo (Guarulhos)", "MEX": "Cidade do México", "LIM": "Lima", "CUZ": "Cusco", "SCL": "Santiago do Chile"}
-EQ = {"295": "Embraer 195-E2", "789": "Boeing 787-9", "788": "Boeing 787-8", "320": "Airbus A320", "319": "Airbus A319"}
+EQ = {"295": "Embraer 195-E2", "789": "Boeing 787-9", "788": "Boeing 787-8", "320": "Airbus A320", "319": "Airbus A319", "321": "Airbus A321"}
 ECO, PE, PB = ("eco", "Econômica"), ("prem", "Premium Economy"), ("prem", "Premium Business")
 
 
@@ -52,8 +52,8 @@ def L(num, a, b, s, c, d, eq, cls, tf):
     return dict(num=num, a=a, b=b, s=s, c=c, d=d, eq=eq, cls=cls, tf=tf)
 
 
-IDA_C = [L("LA 4569", "CWB", "GRU", "29 dez · 20:35", "29 dez · 21:45", "1h10", "295", ECO, "L"),
-         L("LA 8112", "GRU", "MEX", "30 dez · 08:30", "30 dez · 14:50", "9h20", "789", ECO, "L")]
+IDA_C = [L("LA 4505", "CWB", "GRU", "29 dez · 05:00", "29 dez · 06:15", "1h15", "295", ECO, "L"),
+         L("LA 8112", "GRU", "MEX", "29 dez · 08:30", "29 dez · 14:50", "9h20", "789", ECO, "L")]
 VOLTA_C = [L("LA 2471", "MEX", "LIM", "13 jan · 16:00", "13 jan · 23:00", "6h00", "320", ECO, "X"),
            L("LA 2462", "LIM", "CWB", "14 jan · 00:10", "14 jan · 06:45", "4h35", "320", ECO, "X")]
 IDA_T = [L("LA 2222", "CUZ", "LIM", "29 dez · 00:15", "29 dez · 01:40", "1h25", "320", ECO, None),
@@ -64,32 +64,24 @@ def fare(legs, tf):
     return [dict(l, tf=tf) if l["tf"] is None else l for l in legs]
 
 
-IDA_GRU = ("terça, 29 de dezembro (noite)", "espera de 10h45 em São Paulo, durante a noite", "21h15")
+IDA_GRU = ("terça, 29 de dezembro", "conexão de 2h15 em São Paulo", "12h50")
 VOLTA_LIM = ("quarta, 13 de janeiro", "conexão de 1h10 em Lima", "11h45")
 PAX = [
     dict(nome="Claudio", rota="Curitiba ⇄ Cidade do México", ops=[
         dict(t="LATAM · econômica · tarifa Standard", classe=ECO, total=8605.04, bag="1 mala despachada", bag_ok=True,
-             ida=IDA_GRU, volta=VOLTA_LIM, chega="30/12 às 14:50", pousa="14/01 às 06:45", volta_dia="13/01",
+             ida=IDA_GRU, volta=VOLTA_LIM, chega="29/12 às 14:50", pousa="14/01 às 06:45", volta_dia="13/01",
              legs=IDA_C + VOLTA_C),
         dict(t="LATAM · econômica · tarifa Full", classe=ECO, total=10294.83, bag="1 mala despachada", bag_ok=True,
-             ida=IDA_GRU, volta=VOLTA_LIM, chega="30/12 às 14:50", pousa="14/01 às 06:45", volta_dia="13/01",
+             ida=IDA_GRU, volta=VOLTA_LIM, chega="29/12 às 14:50", pousa="14/01 às 06:45", volta_dia="13/01",
              legs=IDA_C + VOLTA_C),
-        dict(t="LATAM · Premium Economy", classe=PE, total=12841.66, bag="1 mala despachada", bag_ok=True,
-             ida=("terça, 29 de dezembro (noite)", "conexões em São Paulo (5h50, de madrugada) e Lima (3h10)", "21h25"),
-             volta=VOLTA_LIM, chega="30/12 às 15:00", pousa="14/01 às 06:45", volta_dia="13/01",
-             legs=[L("LA 4569", "CWB", "GRU", "29 dez · 20:35", "29 dez · 21:45", "1h10", "295", PE, "W"),
-                   L("LA 8004", "GRU", "LIM", "30 dez · 03:35", "30 dez · 06:45", "5h10", "320", PE, "W"),
-                   L("LA 2472", "LIM", "MEX", "30 dez · 09:55", "30 dez · 15:00", "6h05", "320", PE, "W"),
-                   L("LA 2471", "MEX", "LIM", "13 jan · 16:00", "13 jan · 23:00", "6h00", "320", PE, "W"),
-                   L("LA 2462", "LIM", "CWB", "14 jan · 00:10", "14 jan · 06:45", "4h35", "320", PE, "W")]),
-        dict(t="LATAM · Premium Business nos voos internacionais", classe=PB, total=40509.57, bag="2 malas despachadas", bag_ok=True,
-             ida=("terça, 29 de dezembro", "conexão de 2h15 em São Paulo", "12h50"),
-             volta=("quarta, 13 de janeiro", "conexão de 5h55 em São Paulo", "16h05"),
-             chega="29/12 às 14:50", pousa="14/01 às 12:20", volta_dia="13/01",
+        dict(t="LATAM · Premium Business nos voos internacionais", classe=PB, total=37537.26, bag="2 malas despachadas", bag_ok=True,
+             ida=IDA_GRU,
+             volta=("quarta, 13 de janeiro", "conexão de 1h55 em São Paulo", "12h00"),
+             chega="29/12 às 14:50", pousa="14/01 às 08:15", volta_dia="13/01",
              legs=[L("LA 4505", "CWB", "GRU", "29 dez · 05:00", "29 dez · 06:15", "1h15", "295", PE, "W"),
                    L("LA 8112", "GRU", "MEX", "29 dez · 08:30", "29 dez · 14:50", "9h20", "789", PB, "W"),
                    L("LA 8113", "MEX", "GRU", "13 jan · 17:15", "14 jan · 05:20", "9h05", "789", PB, "D"),
-                   L("LA 4512", "GRU", "CWB", "14 jan · 11:15", "14 jan · 12:20", "1h05", "295", ECO, "D")]),
+                   L("LA 3284", "GRU", "CWB", "14 jan · 07:15", "14 jan · 08:15", "1h00", "321", PE, "D")]),
     ]),
     dict(nome="Taki", rota="Cusco ⇄ Cidade do México", ops=[
         dict(t="LATAM · econômica · tarifa Light", classe=ECO, total=7628.18, bag="sem mala despachada", bag_ok=False,
@@ -141,11 +133,10 @@ def air(p, i, o):
 
 
 NOTA_PAX = {
-    "Claudio": "Todas as opções saem de <b>Curitiba</b> e voltam em <b>13/01</b>, no dia da devolução do carro no aeroporto. "
-               "Nas Opções 1 e 2, o voo para São Paulo sai na noite de 29/12 e a espera em Guarulhos é de 10h45, durante a noite, até o voo direto das 08:30; o pouso na Cidade do México é às 14:50 de 30/12. "
-               "A Opção 3 é em Premium Economy em todos os trechos, com espera de 5h50 de madrugada em Guarulhos e pouso às 15:00 de 30/12. "
-               "A Opção 4 chega <b>um dia antes</b>, em 29/12 às 14:50, junto com o Taki, em Premium Business (a classe executiva da LATAM) entre São Paulo e a Cidade do México, com 2 malas. "
-               "A tarifa Full tem regras de alteração e reembolso mais flexíveis que a Standard.",
+    "Claudio": "As três opções saem de <b>Curitiba às 05:00 de 29/12</b>, com conexão de 2h15 em Guarulhos e voo direto até a Cidade do México, onde pousam às <b>14:50 de 29/12</b>, uma hora depois do Taki. "
+               "Todas voltam em <b>13/01</b>, no dia da devolução do carro no aeroporto. "
+               "As Opções 1 e 2 têm os mesmos voos, em econômica com 1 mala; a tarifa Full tem regras de alteração e reembolso mais flexíveis que a Standard. A volta é via Lima, com pouso em Curitiba às 06:45 de 14/01. "
+               "A Opção 3 é em Premium Business (a classe executiva da LATAM) nos voos entre São Paulo e a Cidade do México, com 2 malas; os trechos entre Curitiba e São Paulo são em Premium Economy. A volta é direta para Guarulhos, com pouso em Curitiba às 08:15 de 14/01.",
     "Taki": "As duas opções são <b>sem mala despachada</b>; a mala pode ser incluída à parte. A ida é a mesma: saída de Cusco à 00:15 de 29/12, espera de 7h05 em Lima e pouso na Cidade do México às 13:50 de 29/12. "
             "A volta é em <b>07/01</b>, saindo da Cidade do México: às 16:00 via Lima (Opção 1) ou às 19:50 via Santiago (Opção 2).",
 }
@@ -245,7 +236,7 @@ C, T = PAX[0]["ops"], PAX[1]["ops"]
 MIN_T = round(C[0]["total"] + T[0]["total"] + HOTEIS[0]["v"] + CARROS[0]["total"], 2)
 MAX_T = round(C[-1]["total"] + T[-1]["total"] + HOTEIS[-1]["v"] + CARROS[-1]["total"], 2)
 REC = MIN_T
-assert (MIN_T, MAX_T) == (21604.74, 60635.09), (MIN_T, MAX_T)
+assert (MIN_T, MAX_T) == (21604.74, 57514.16), (MIN_T, MAX_T)
 
 R = ['      <tr class="head-row"><td>Opção</td><td>Detalhe</td><td class="v">Valor</td></tr>']
 for p in PAX:
@@ -267,11 +258,9 @@ Q, S = '<span class="tag-q">cotado</span>', '<span class="tag-s">sugestão</span
 DIAS = [
     ("29", "Dez", "terça", "Cidade do México", "Chegada ao México", [
         f"Taki: saída de Cusco à 00:15, conexão em Lima e chegada à Cidade do México às 13:50 {Q}",
-        f"Claudio: saída de Curitiba às 20:35 para São Paulo (Opções 1, 2 e 3) {Q}",
-        f"Opção 4 do Claudio: saída de Curitiba às 05:00 e chegada à Cidade do México às 14:50, junto com o Taki {Q}",
+        f"Claudio: saída de Curitiba às 05:00, conexão em São Paulo e chegada à Cidade do México às 14:50 {Q}",
         f"Noite na Cidade do México (hospedagem não cotada) {S}"]),
-    ("30", "Dez", "quarta", "Cidade do México · Tehuacán", "Chegada do Claudio e Tehuacán", [
-        f"Claudio: chegada à Cidade do México às 14:50 (Opções 1 e 2) ou às 15:00 (Opção 3) {Q}",
+    ("30", "Dez", "quarta", "Cidade do México · Tehuacán", "Estrada para Tehuacán", [
         f"Cidade do México → Tehuacán, cerca de 250 km de estrada (transporte não cotado) {S}",
         f"Check-in no hotel em Tehuacán, 2 quartos com café da manhã {Q}"]),
     ("31", "Dez", "quinta", "Tehuacán", "Tehuacán", [
@@ -286,9 +275,9 @@ DIAS = [
         f"Oaxaca → Cidade do México, cerca de 460 km de estrada {S}"]),
     ("13", "Jan", "quarta", "Cidade do México", "Devolução do carro e volta do Claudio", [
         f"Devolução do carro no aeroporto da Cidade do México às 10:00 {Q}",
-        f"Saída às 16:00 via Lima (Opções 1, 2 e 3) ou às 17:15, voo direto para São Paulo (Opção 4) {Q}"]),
+        f"Saída às 16:00 via Lima (Opções 1 e 2) ou às 17:15, voo direto para São Paulo (Opção 3) {Q}"]),
     ("14", "Jan", "quinta", "Curitiba", "Claudio chega a Curitiba", [
-        f"Pouso em Curitiba às 06:45 (Opções 1, 2 e 3) ou às 12:20, via São Paulo (Opção 4) {Q}"]),
+        f"Pouso em Curitiba às 06:45 (Opções 1 e 2) ou às 08:15, via São Paulo (Opção 3) {Q}"]),
 ]
 roteiro = "\n".join(f'''    <div class="dayrow">
       <div class="daynum"><div class="d">{d}</div><div class="m">{m}</div><div class="w">{w}</div></div>
@@ -302,7 +291,7 @@ CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none"
         'stroke-width="2">{svg}</svg></span><b>{n}</b>&nbsp;{t}</div>')
 chips = "\n      ".join(CHIP.format(**c) for c in [
     dict(svg='<circle cx="9" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 .8-3.4 2-4"/>', n="2", t="Viajantes"),
-    dict(svg='<path d="M2 16l20-6-2-3-7 2-5-6-2 1 3 7-5 2-2-2-1 1z"/>', n="6", t="Opções de voo"),
+    dict(svg='<path d="M2 16l20-6-2-3-7 2-5-6-2 1 3 7-5 2-2-2-1 1z"/>', n="5", t="Opções de voo"),
     dict(svg='<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', n="2", t="Opções de hotel"),
     dict(svg='<path d="M5 17h14M3 17v-4l2-5h14l2 5v4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>', n="2", t="Opções de carro"),
 ])
@@ -336,7 +325,7 @@ html = f"""<!DOCTYPE html>
     <div class="hero-info">
       <div>
         <div class="lbl">Roteiro</div>
-        <p><b>Claudio:</b> Curitiba → Cidade do México (30/12) · volta em 13/01<br><b>Taki:</b> Cusco → Cidade do México (29/12) · volta em 07/01<br>Os dois: Tehuacán, 1 noite (30 a 31/12) · carro de Oaxaca à Cidade do México (09 a 13/01)</p>
+        <p><b>Claudio:</b> Curitiba → Cidade do México (29/12) · volta em 13/01<br><b>Taki:</b> Cusco → Cidade do México (29/12) · volta em 07/01<br>Os dois: Tehuacán, 1 noite (30 a 31/12) · carro de Oaxaca à Cidade do México (09 a 13/01)</p>
         <p class="sm">Cotação emitida em <b>{EMISSAO}</b> · valores em <b>reais</b> · aéreo por passageiro</p>
       </div>
       <div class="r"><div class="lbl">Contato</div><p>+55 41 99189-6076<br>Curitiba - PR</p></div>
@@ -387,7 +376,7 @@ html = f"""<!DOCTYPE html>
 {rows}
     </table></div>
     <div class="flval"><span class="lbl">Total da viagem · 2 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme os voos, o hotel e o carro escolhidos</div></div></div>
-    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Toyota Corolla. O maior soma a Opção 4 do Claudio (Premium Business), a Opção 2 do Taki, o Hotel Zenith e o Volkswagen Virtus.</p>
+    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Toyota Corolla. O maior soma a Opção 3 do Claudio (Premium Business), a Opção 2 do Taki, o Hotel Zenith e o Volkswagen Virtus.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
@@ -410,8 +399,7 @@ html = f"""<!DOCTYPE html>
       </ul>
       <h4>Não inclui</h4>
       <ul>
-        <li>Hospedagem em São Paulo na espera entre voos (Opções 1, 2 e 3 do Claudio)</li>
-        <li>Hospedagem na noite de 29/12 e nas demais noites</li>
+        <li>Hospedagem na noite de 29/12 na Cidade do México e nas demais noites</li>
         <li>Transporte da Cidade do México a Tehuacán e de Tehuacán a Oaxaca, e traslados de aeroporto</li>
         <li>Combustível, pedágios, estacionamentos, motorista adicional e proteções do carro além das incluídas pela locadora</li>
         <li>Mala despachada nas opções do Taki</li>
