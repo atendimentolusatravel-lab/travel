@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Demonstrativo de Despesas · Laura Dalcanale · Ano Novo — LusaTravel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+
+:root{
+  --gold:#da8d00;      /* ouro LusaTravel — fixo */
+  --green:#144230;     /* verde do logo */
+  --green-2:#1e5a42;
+  --ink:#1a1510;
+  --char:#333131;
+  --mut:#8a8178;
+  --line:#e6dfd3;
+  --cream:#f7f3ec;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --con:'Montserrat',var(--sans);
+}
+@page{ size:A4 portrait; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ font-family:var(--sans); color:var(--char); background:#e9e4dc; }
+.page{ width:210mm; min-height:297mm; margin:0 auto; background:#fff; display:flex; flex-direction:column; position:relative; }
+@media screen{ .page{ margin:24px auto; box-shadow:0 8px 40px rgba(0,0,0,.12); } }
+@media print{ html,body{ background:#fff; } .page{ margin:0; height:297mm; overflow:hidden; } }
+
+/* Cabeçalho */
+.hd{ background:var(--cream); padding:11mm 16mm 9mm; display:flex; align-items:center; justify-content:space-between; }
+.hd img{ height:23mm; width:auto; display:block; }
+.hd-r{ text-align:right; }
+.hd-r .doc{ font-size:7.5pt; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); }
+.hd-r .ttl{ font-size:17pt; font-weight:700; color:var(--green); line-height:1.15; margin-top:1.5mm; }
+.hd-r .meta{ font-size:7.5pt; color:var(--mut); margin-top:2mm; letter-spacing:.02em; }
+.goldbar{ height:2.4mm; background:var(--gold); }
+
+.body{ padding:10mm 16mm 0; flex:1; }
+.eyebrow{ font-size:7pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+
+/* Cliente */
+.client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:8mm; border-bottom:1px solid var(--line); }
+.client .name{ font-size:17pt; font-weight:700; color:var(--ink); letter-spacing:.01em; margin-top:1.5mm; line-height:1.2; }
+.client .trip{ font-size:9.5pt; color:var(--green); font-weight:500; margin-top:1.5mm; }
+.kpis{ display:flex; gap:7mm; }
+.kpi{ text-align:right; }
+.kpi .v{ font-size:13pt; font-weight:700; color:var(--green); line-height:1.1; margin-top:1mm; white-space:nowrap; }
+
+/* Tabela */
+.sec{ margin-top:8mm; }
+.sec-hd{ display:flex; align-items:center; gap:3mm; margin-bottom:3mm; }
+.sec-hd .n{ width:6.5mm; height:6.5mm; border-radius:50%; background:var(--green); color:var(--gold); font-size:7.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.sec-hd .t{ font-size:10.5pt; font-weight:600; color:var(--green); letter-spacing:.02em; }
+table{ width:100%; border-collapse:collapse; font-size:8.5pt; }
+thead th{ background:var(--green); color:#fff; font-weight:500; font-size:6.8pt; letter-spacing:.14em; text-transform:uppercase; padding:2.6mm 3mm; text-align:left; }
+thead th.num{ text-align:right; }
+tbody td{ padding:3.2mm 3mm; border-bottom:1px solid var(--line); vertical-align:top; }
+tbody tr:nth-child(even) td{ background:#fcfaf6; }
+td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.qtd{ text-align:center; }
+td .svc{ font-weight:600; color:var(--ink); }
+td .det{ font-size:7.5pt; color:var(--mut); margin-top:.6mm; font-weight:300; }
+td.pax{ font-size:8pt; color:var(--char); }
+tfoot td{ padding:3mm; font-weight:600; color:var(--green); border-top:1.5px solid var(--green); }
+tfoot td.num{ color:var(--green); }
+
+/* Total */
+.total{ margin-top:9mm; background:var(--green); border-radius:2mm; padding:6mm 8mm; display:flex; align-items:center; justify-content:space-between; border-left:2.4mm solid var(--gold); }
+.total .l{ color:rgba(255,255,255,.75); font-size:7.5pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
+.total .s{ color:rgba(255,255,255,.5); font-size:7.5pt; margin-top:1mm; }
+.total .v{ color:var(--gold); font-size:21pt; font-weight:700; font-variant-numeric:tabular-nums; }
+
+.notes{ margin-top:7mm; font-size:7.5pt; color:var(--mut); line-height:1.6; }
+.notes b{ color:var(--char); font-weight:600; }
+
+/* Rodapé */
+.ft{ margin-top:auto; }
+.ft .bar{ height:1.2mm; background:var(--gold); }
+.ft .in{ background:var(--green); padding:4.5mm 16mm; display:flex; justify-content:space-between; align-items:center; }
+.ft a, .ft span{ font-family:var(--con); font-size:7.5pt; color:rgba(255,255,255,.8); text-decoration:none; }
+.ft .brand{ font-family:var(--con); font-size:7.5pt; font-weight:600; letter-spacing:.3em; color:var(--gold); }
+.ft .c{ text-align:right; line-height:1.7; }
+.ft .c div{ white-space:nowrap; }
+.ft .addr{ color:rgba(255,255,255,.55); }
+.ft .sep{ color:rgba(255,255,255,.3); margin:0 2.5mm; }
+</style>
+</head>
+<body>
+
+<!--
+  ══ COMO ADICIONAR SERVIÇOS ══
+  Edite apenas o array SERVICOS no <script> ao final.
+  Cada item: { cat, servico, detalhe, passageiros, qtd, valor }  (valor = TOTAL da linha, em reais)
+  Categorias novas (Hotelaria, Seguro, Transfer, Passeios...) viram seções automaticamente,
+  com subtotal próprio. O total geral e os indicadores do topo são recalculados sozinhos.
+-->
+
+<section class="page">
+  <header class="hd">
+    <img src="logo-lusatravel-verde-dourado.png" alt="LusaTravel — travel agency">
+    <div class="hd-r">
+      <div class="doc">Demonstrativo de despesas</div>
+      <div class="ttl">Viagem de Ano Novo</div>
+      <div class="meta">Emitido em <span id="emissao"></span></div>
+    </div>
+  </header>
+  <div class="goldbar"></div>
+
+  <main class="body">
+    <div class="client">
+      <div>
+        <div class="eyebrow">Cliente</div>
+        <div class="name">LAURA DALCANALE PEREIRA ALVES</div>
+        <div class="trip">Réveillon 2026 / 2027</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="eyebrow">Serviços</div><div class="v" id="k-itens"></div></div>
+        <div class="kpi"><div class="eyebrow">Total</div><div class="v" id="k-total"></div></div>
+      </div>
+    </div>
+
+    <div id="secoes"></div>
+
+    <div class="total">
+      <div>
+        <div class="l">Total geral</div>
+        <div class="s" id="t-sub"></div>
+      </div>
+      <div class="v" id="t-val"></div>
+    </div>
+
+    <div class="notes">
+      <b>Valores em reais (BRL).</b> Este demonstrativo reúne os serviços contratados para a viagem
+      de Ano Novo e será atualizado à medida que novos serviços forem incluídos.
+    </div>
+  </main>
+
+  <footer class="ft">
+    <div class="bar"></div>
+    <div class="in">
+      <div class="brand">LUSATRAVEL</div>
+      <div class="c">
+        <div><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">|</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+        <div><span class="addr">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span></div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script>
+const EMISSAO = '21/12/2026';
+
+const SERVICOS = [
+  { cat:'Aéreo', servico:'Bilhetes aéreos — Economy Premium', detalhe:'4 bilhetes · R$ 16.650,00 cada',
+    passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:66600.00 },
+  { cat:'Aéreo', servico:'Bilhete aéreo — Executiva', detalhe:'1 bilhete',
+    passageiros:'—', qtd:1, valor:26846.96 },
+  { cat:'Aéreo', servico:'Marcação de assentos — Economy Premium', detalhe:'Assento marcado',
+    passageiros:'Laura Dalcanale Pereira Alves', qtd:1, valor:3726.48 },
+];
+
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const cents = v => Math.round(v*100);
+const cats = [...new Set(SERVICOS.map(s=>s.cat))];
+const totalC = SERVICOS.reduce((a,s)=>a+cents(s.valor),0);
+
+document.getElementById('emissao').textContent = EMISSAO;
+document.getElementById('k-itens').textContent = SERVICOS.length;
+document.getElementById('k-total').textContent = brl(totalC/100);
+document.getElementById('t-val').textContent = brl(totalC/100);
+document.getElementById('t-sub').textContent =
+  cats.length === 1 ? `${SERVICOS.length} serviços · ${cats[0]}` : `${SERVICOS.length} serviços · ${cats.length} categorias`;
+
+document.getElementById('secoes').innerHTML = cats.map((c,i)=>{
+  const rows = SERVICOS.filter(s=>s.cat===c);
+  const sub = rows.reduce((a,s)=>a+cents(s.valor),0);
+  return `<div class="sec">
+    <div class="sec-hd"><div class="n">${String(i+1).padStart(2,'0')}</div><div class="t">${c}</div></div>
+    <table>
+      <thead><tr><th style="width:42%">Serviço</th><th>Passageiro(s)</th><th class="num" style="width:8%">Qtd</th><th class="num" style="width:19%">Valor</th></tr></thead>
+      <tbody>${rows.map(s=>`<tr>
+        <td><div class="svc">${s.servico}</div>${s.detalhe?`<div class="det">${s.detalhe}</div>`:''}</td>
+        <td class="pax">${s.passageiros}</td>
+        <td class="num qtd">${s.qtd}</td>
+        <td class="num">${brl(s.valor)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="3">Subtotal ${c}</td><td class="num">${brl(sub/100)}</td></tr></tfoot>
+    </table></div>`;
+}).join('');
+</script>
+</body>
+</html>
