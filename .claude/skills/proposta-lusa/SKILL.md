@@ -20,7 +20,7 @@ Design System oficial da LusaTravel. O documento de referência completo está e
    - Valores por categoria (hotelaria, aéreo, seguro, serviços) e câmbio de referência com data
    - Serviços adicionais (seguro, carro, passeios), se houver
 
-2. **Escolha a cor de destino** conforme a região (ver tabela abaixo). O ouro `#da8d00`
+2. **Escolha a cor de destino** conforme a região (ver tabela abaixo). O ouro `#c9a24a`
    é fixo e NUNCA muda; só a cor de destino varia.
 
 3. **Copie o template** `assets/template.html` para um novo arquivo e preencha os
@@ -34,9 +34,12 @@ Design System oficial da LusaTravel. O documento de referência completo está e
 
 - **Formato:** A3 Portrait — 297 × 420 mm (842 × 1190 pts), 300 DPI. Já configurado no
   `@page` do template. Não altere para A4.
-- **Ouro `#da8d00`** é o único accent constante: datas, badges, numeração, estrelas de
+- **Ouro `#c9a24a`** é o único accent constante: datas, badges, numeração, estrelas de
   categoria e a **barra de 2–3px** que separa cabeçalho de conteúdo em TODAS as páginas.
   Nunca aproxime com outro tom.
+  Para **texto pequeno sobre fundo claro** (eyebrows, datas, estrelas, títulos de condições)
+  use o ouro de texto `#a8843a` (`--gold-txt`), que mantém a leitura na impressão.
+  O antigo `#da8d00` foi aposentado em 12/2026 por parecer laranja.
 - **Cor de destino** aparece como fundo de cabeçalhos de página interna, badges numéricos
   (noites/etapas) e faixas. Luminosidade baixa (L < 35%) para contraste com texto branco.
 - **Preto quente `#1a1510`** no cabeçalho, nomes de cliente, títulos e rodapé de assinatura.
