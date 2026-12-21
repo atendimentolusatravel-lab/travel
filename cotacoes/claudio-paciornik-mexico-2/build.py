@@ -218,6 +218,7 @@ CARROS = [
 ]
 for c in CARROS:
     c["total"] = up(c["total"])
+    c["itens"] = c["itens"] + ["Sem taxa de devolução em outra cidade (retirada em Oaxaca, devolução na Cidade do México)"]
 assert [c["total"] for c in CARROS] == sorted(c["total"] for c in CARROS)
 
 
