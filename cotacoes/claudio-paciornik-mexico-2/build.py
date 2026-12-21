@@ -74,7 +74,7 @@ PAX = [
         dict(t="LATAM · econômica · tarifa Full", classe=ECO, total=10294.83, bag="1 mala despachada", bag_ok=True,
              ida=IDA_GRU, volta=VOLTA_LIM, chega="29/12 às 14:50", pousa="14/01 às 06:45", volta_dia="13/01",
              legs=IDA_C + VOLTA_C),
-        dict(t="LATAM · Premium Business nos voos internacionais", classe=PB, total=37537.26, bag="2 malas despachadas", bag_ok=True,
+        dict(t="LATAM · Premium Business · tarifa Full", classe=PB, total=37537.26, bag="2 malas despachadas", bag_ok=True, full=True,
              ida=IDA_GRU,
              volta=("quarta, 13 de janeiro", "conexão de 1h55 em São Paulo", "12h00"),
              chega="29/12 às 14:50", pousa="14/01 às 08:15", volta_dia="13/01",
@@ -117,13 +117,16 @@ def leg(l):
 def air(p, i, o):
     k, nome = o["classe"]
     bag = f'<span class="tg {"ok" if o["bag_ok"] else "no"}">{o["bag"].capitalize()}</span>'
+    if o.get("full"):
+        bag = ('<span class="tg" style="background:var(--green-dark);color:#fff;border-color:var(--green-dark);margin-right:8px">'
+               'Tarifa Full · alteração e reembolso flexíveis</span>' + bag)
     lg = o["legs"]
     n_ida = next(j for j, l in enumerate(lg) if l["a"] == "MEX")
     ida = "\n      ".join(leg(l) for l in lg[:n_ida])
     volta = "\n      ".join(leg(l) for l in lg[n_ida:])
     return f'''    <div class="air">
       <div class="air-head"><div class="dir">{p["nome"]} · Opção {i} · {o["t"]}</div><div class="route">chega à Cidade do México {o["chega"]}</div></div>
-      <div class="cias"><span class="k">Companhia</span><span class="cia big" style="background:#1b0088">LATAM</span><span class="k" style="margin-left:14px">Classe</span><span class="klass {k} big">{nome}</span><span style="margin-left:auto">{bag}</span></div>
+      <div class="cias"><span class="k">Companhia</span><span class="cia big" style="background:#1b0088">LATAM</span><span class="k" style="margin-left:14px">Classe</span><span class="klass {k} big">{nome}</span><span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">{bag}</span></div>
       <div class="cnx">IDA · {o["ida"][0]} · {o["ida"][1]} · {o["ida"][2]} no total</div>
       {ida}
       <div class="cnx">VOLTA · {o["volta"][0]} · {o["volta"][1]} · {o["volta"][2]} no total</div>
@@ -136,7 +139,7 @@ NOTA_PAX = {
     "Claudio": "As três opções saem de <b>Curitiba às 05:00 de 29/12</b>, com conexão de 2h15 em Guarulhos e voo direto até a Cidade do México, onde pousam às <b>14:50 de 29/12</b>, uma hora depois do Taki. "
                "Todas voltam em <b>13/01</b>, no dia da devolução do carro no aeroporto. "
                "As Opções 1 e 2 têm os mesmos voos, em econômica com 1 mala; a tarifa Full tem regras de alteração e reembolso mais flexíveis que a Standard. A volta é via Lima, com pouso em Curitiba às 06:45 de 14/01. "
-               "A Opção 3 é em Premium Business (a classe executiva da LATAM) nos voos entre São Paulo e a Cidade do México, com 2 malas; os trechos entre Curitiba e São Paulo são em Premium Economy. A volta é direta para Guarulhos, com pouso em Curitiba às 08:15 de 14/01.",
+               "A Opção 3 é em Premium Business (a classe executiva da LATAM) na <b>tarifa Full</b>, a mais flexível para alteração e reembolso, nos voos entre São Paulo e a Cidade do México, com 2 malas; os trechos entre Curitiba e São Paulo são em Premium Economy. A volta é direta para Guarulhos, com pouso em Curitiba às 08:15 de 14/01.",
     "Taki": "As duas opções são <b>sem mala despachada</b>; a mala pode ser incluída à parte. A ida é a mesma: saída de Cusco à 00:15 de 29/12, espera de 7h05 em Lima e pouso na Cidade do México às 13:50 de 29/12. "
             "A volta é em <b>07/01</b>, saindo da Cidade do México: às 16:00 via Lima (Opção 1) ou às 19:50 via Santiago (Opção 2).",
 }
@@ -376,7 +379,7 @@ html = f"""<!DOCTYPE html>
 {rows}
     </table></div>
     <div class="flval"><span class="lbl">Total da viagem · 2 passageiros</span><div class="amt"><div class="t">{brl(MIN_T)} a {brl(MAX_T)}</div><div class="p">conforme os voos, o hotel e o carro escolhidos</div></div></div>
-    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Toyota Corolla. O maior soma a Opção 3 do Claudio (Premium Business), a Opção 2 do Taki, o Hotel Zenith e o Volkswagen Virtus.</p>
+    <p class="note" style="margin-top:12px"><b>Como é calculado:</b> o menor valor soma a Opção 1 do Claudio, a Opção 1 do Taki, o City Express e o Toyota Corolla. O maior soma a Opção 3 do Claudio (Premium Business, tarifa Full), a Opção 2 do Taki, o Hotel Zenith e o Volkswagen Virtus.</p>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
