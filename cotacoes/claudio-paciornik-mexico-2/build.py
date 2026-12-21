@@ -360,6 +360,7 @@ html = f"""<!DOCTYPE html>
     <p class="note" style="margin-top:16px">Carro retirado no aeroporto de Oaxaca em 09/01 e devolvido no aeroporto da Cidade do México em 13/01, no dia do voo de volta do Claudio. Valores totais em reais, do mais em conta para o mais caro. Carro em até <b>5x</b>. <b>Escolher 1 opção.</b></p>
 {carros}
     <p class="note" style="margin-top:14px">O motorista precisa apresentar CNH válida, passaporte e cartão de crédito no próprio nome para a caução. Recomendamos a Permissão Internacional para Dirigir (PID), emitida pelo Detran.</p>
+    <p class="note" style="margin-top:10px"><b>Há poucas opções de locação por causa da faixa etária:</b> a maioria das locadoras tem restrição para motoristas acima de 75 anos.</p>
   </section>
 
   <section class="section sh" style="background:var(--cream)">
