@@ -96,7 +96,7 @@ tfoot td.num{ color:var(--green); }
 
 <section class="page">
   <header class="hd">
-    <img src="logo-lusatravel-verde-dourado.png" alt="LusaTravel — travel agency">
+    <img src="logo-lusatravel-verde.png" alt="LusaTravel — travel agency">
     <div class="hd-r">
       <div class="doc">Demonstrativo de despesas</div>
       <div class="ttl">Viagem de Ano Novo</div>
@@ -150,12 +150,12 @@ tfoot td.num{ color:var(--green); }
 const EMISSAO = '21/12/2026';
 
 const SERVICOS = [
+  { cat:'Aéreo', servico:'Bilhete aéreo — Executiva', detalhe:'1 bilhete',
+    passageiros:'Laura Dalcanale Pereira Alves', qtd:1, valor:26846.96 },
   { cat:'Aéreo', servico:'Bilhetes aéreos — Economy Premium', detalhe:'4 bilhetes · R$ 16.650,00 cada',
     passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:66600.00 },
-  { cat:'Aéreo', servico:'Bilhete aéreo — Executiva', detalhe:'1 bilhete',
-    passageiros:'—', qtd:1, valor:26846.96 },
-  { cat:'Aéreo', servico:'Marcação de assentos — Economy Premium', detalhe:'Assento marcado',
-    passageiros:'Laura Dalcanale Pereira Alves', qtd:1, valor:3726.48 },
+  { cat:'Aéreo', servico:'Marcação de assentos — Economy Premium', detalhe:'4 passageiros · R$ 931,62 cada',
+    passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:3726.48 },
 ];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
