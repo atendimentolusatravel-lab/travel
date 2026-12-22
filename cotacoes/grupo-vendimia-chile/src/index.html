@@ -251,6 +251,15 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .incl{columns:2;column-gap:34px;margin-top:18px;font-size:.88rem}
 .incl li{margin:0 0 8px 18px;break-inside:avoid}
 @media(max-width:720px){.incl{columns:1}}
+.partial{background:#fbf3e6;border:1px solid #e9d7b3;border-left:4px solid #c9a227;border-radius:8px;padding:14px 18px;margin-top:16px;font-size:.92rem;color:#6b5a2e}
+.partial b{color:#5a4a1f}
+.pend-h{margin-top:26px;font-size:.95rem;color:var(--green-dark)}
+.pend{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.pend .pr{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:.88rem}
+.pend .pr:last-child{border-bottom:none}
+.pend .pd{font-weight:600;color:var(--green-soft);font-size:.8rem;white-space:nowrap}
+.pend .tag-c{margin-left:0}
+@media(max-width:720px){.pend .pr{grid-template-columns:1fr auto;gap:4px 10px}.pend .pd{grid-column:1/-1}}
 
 </style>
 </head>
@@ -277,7 +286,7 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div>
         <div class="lbl">Detalhes</div>
         <p>7 dias e 6 noites, com aéreo direto de São Paulo, 3 hotéis, 6 vinícolas e micro-ônibus privativo em todos os trajetos.</p>
-        <p class="muted" style="margin-top:8px;font-size:.86rem">Proposta emitida em <b>22/12/2026</b> · valores em <b>BRL por pessoa</b></p>
+        <p class="muted" style="margin-top:8px;font-size:.86rem">Proposta emitida em <b>22/12/2026</b> · valores em <b>BRL por pessoa</b> · <b>valor parcial</b>, ainda faltam itens a cotar</p>
       </div>
       <div class="r">
         <div class="lbl">Contato</div>
@@ -402,9 +411,24 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <h2>Valor do pacote</h2>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">*Valor em <b>BRL por pessoa</b>, em apartamento duplo, para grupo mínimo de 10 pagantes. Nada reservado, apenas cotado.</p>
-    <div class="flval"><span class="lbl">Pacote completo com aéreo · por pessoa</span><div class="amt"><div class="t">R$ 36.456,12</div><div class="p">em até 8x</div></div></div>
-    <div class="flag-note"><b>Ainda em definição, fora do valor acima:</b> almoços no Fuegos de Apalta, no Rayuela, no Doña Paula e no Ocean Pacific's; jantar leve de 22/04 e jantar de despedida; ingresso da Festa Vendimia VIK 2027; guia acompanhante bilíngue; curadoria e acompanhamento do enólogo Boris; gorjetas. O valor final é atualizado quando esses itens forem confirmados.</div>
-    <p class="note"><b>Como é calculado:</b> valor fechado por pessoa em apartamento duplo, com aéreo, hospedagem, experiências, transporte e seguro, para grupo mínimo de 10 pagantes.</p>
+    <div class="partial"><b>Atenção: este ainda não é o valor final.</b> O valor abaixo é parcial. Ainda faltam cotar alguns itens do roteiro, listados logo abaixo, e o valor final por pessoa será maior.</div>
+    <div class="flval"><span class="lbl">Valor parcial com aéreo · por pessoa</span><div class="amt"><div class="t">R$ 36.456,12</div><div class="p">em até 8x · ainda sem os itens a cotar</div></div></div>
+
+    <h4 class="pend-h">Itens que faltam cotar para chegar ao valor final</h4>
+    <div class="pend">
+      <div class="pr"><span class="pd">22/04</span><span class="pi">Almoço “Wine &amp; Dine” no Fuegos de Apalta</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">22/04</span><span class="pi">Jantar leve no hotel</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">23/04</span><span class="pi">Almoço no Rayuela Wine &amp; Grill, na Viu Manent</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">24/04</span><span class="pi">Ingresso da Festa Vendimia VIK 2027 (data ainda não anunciada)</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">25/04</span><span class="pi">Almoço no Doña Paula, no Alto Maipo</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">26/04</span><span class="pi">Almoço de frutos do mar no Ocean Pacific's</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">26/04</span><span class="pi">Jantar de despedida com vinhos selecionados pelo Boris</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">21 a 27/04</span><span class="pi">Guia acompanhante bilíngue (português e espanhol) em todos os serviços</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">21 a 27/04</span><span class="pi">Curadoria e acompanhamento do enólogo Boris</span><span class="tag-c">a cotar</span></div>
+      <div class="pr"><span class="pd">21 a 27/04</span><span class="pi">Gorjetas de guias, motoristas e restaurantes</span><span class="tag-c">a cotar</span></div>
+    </div>
+    <p class="note">Assim que esses itens forem cotados, eles são somados ao valor parcial e a proposta é atualizada com o <b>valor final por pessoa</b>.</p>
+    <p class="note"><b>Como é calculado:</b> valor por pessoa em apartamento duplo, com aéreo, hospedagem, experiências, transporte e seguro, para grupo mínimo de 10 pagantes. <b>Valor final = valor parcial + itens a cotar.</b></p>
 
     <h4 style="margin-top:26px;font-size:.9rem">O pacote inclui</h4>
     <ul class="incl">
