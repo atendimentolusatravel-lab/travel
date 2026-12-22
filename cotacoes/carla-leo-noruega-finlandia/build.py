@@ -3,7 +3,9 @@
 
 Fonte: nova cotação publicada pela agência em 22/12/2026 (https://cotacao-carla-leo-laponia.vercel.app, modelo antigo),
 refeita no padrão LusaTravel num link novo. Os links antigos não são alterados.
-Valores da fonte, por pessoa: pacote terrestre R$ 56.248,51 · aéreo R$ 20.196,62 · "em até 6x" (terrestre + aéreo).
+Valores da fonte, por pessoa: pacote terrestre R$ 56.248,51 · aéreo R$ 20.196,62 · "em até 6x".
+Pagamento (usuário, 22/12/2026): aéreo em até 6x; seguro em até 6x; terrestre a confirmar (o "6x" do terrestre veio da
+página antiga e o usuário vai rever).
 Seguro (PDF enviado em 22/12/2026, plano "em dobro", 10 dias, Europa, 2 passageiros): R$ 540,74 o casal (US$ 95,20; dólar R$ 5,68).
 Sem acréscimo. Nome da seguradora e do plano não aparecem na página.
 Fotos de hotel: Tripadvisor e Booking.com; experiências: as da cotação anterior.
@@ -290,8 +292,9 @@ html = f"""<!DOCTYPE html>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p><b>Pacote terrestre e aéreo</b> — em até <b>6x</b></p>
-        <p><b>Seguro viagem</b> — {brl(SEG)}</p>
+        <p><b>Pacote terrestre</b> — condição de pagamento a confirmar</p>
+        <p><b>Aéreo</b> — em até <b>6x</b></p>
+        <p><b>Seguro viagem</b> — em até <b>6x</b></p>
         <p class="muted" style="margin-top:8px;font-size:.82rem">Embarque em menos de 30 dias: o operador local exige <b>pagamento integral na confirmação</b>, sem reembolso em caso de cancelamento.</p>
       </div>
       <div class="box">
