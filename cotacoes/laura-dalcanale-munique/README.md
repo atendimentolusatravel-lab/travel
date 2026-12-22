@@ -1,4 +1,4 @@
-# Laura Dalcanale · Munique (rascunho de dados, página ainda não montada)
+# Laura Dalcanale · Munique · 28 a 30/12/2026 (viagem nova, só hospedagem)
 
 Hospedagem 28/12 → 30/12 (2 noites), sem café (room only), 2 quartos: duplo + triplo (5 pessoas). Valores em BRL, por quarto, para as 2 noites.
 
@@ -12,4 +12,5 @@ Arthotel Munich (é da Laura, confirmado pelo usuário em 22/12/2026; valor atua
 duplo = Standard Quadruple Room, 2 camas de solteiro + 1 sofá-cama de casal; triplo = Standard Triple Room,
 2 camas de solteiro + 1 sofá-cama de casal. Room only.
 
-Pendente: forma de pagamento; se é viagem nova ou parte da Grécia/Turquia; demais imagens. Publicar em link novo.
+Gerar: `IMG_COMMIT=<sha das imagens> python3 build.py`. Publicação: projeto Vercel `cotacao-laura-munique`.
+Pendente: forma de pagamento (perguntada, sem resposta; a página diz "a confirmar").
