@@ -73,6 +73,13 @@ T1, T2 = R["exp1"] + R["noite"] + R["aereo"], R["exp2"] + R["noite"]
 assert (T1, T2) == (D("298760.78"), D("303083.00")), (T1, T2)
 assert q(PP1 * 2 * CAMBIO) == T1 and q(PP2 * 2 * CAMBIO) == T2
 CAIAQUE, RAQUETE = D("995"), D("85")
+# terrestre da opção 1 (expedição + noite de chegada) parcelado: valor informado pela agência em 22/12/2026
+TERR1 = R["exp1"] + R["noite"]
+assert TERR1 == D("283023.00")
+TERR1_PARC = D("333000.00")
+TERR1_N = 10
+TERR1_PARCELA = q(TERR1_PARC / TERR1_N)
+T1_PARC = TERR1_PARC + R["aereo"]
 
 ARROW = '<div class="arrow"><svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h32M27 1l5 5-5 5"/></svg></div>'
 CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
@@ -283,7 +290,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Expedição</span>
     <h2>Classic Antarctica Air-Cruise</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Operadora <b>Antarctica21</b> · 8 dias e 7 noites · 5 noites a bordo em <b>pensão completa</b>. Valores em <b>BRL para o casal</b> e por pessoa, cabine dupla. Pagamento <b>à vista via PIX</b>. <b>Escolher 1 opção.</b></p>
+    <p class="note" style="margin-top:16px">Operadora <b>Antarctica21</b> · 8 dias e 7 noites · 5 noites a bordo em <b>pensão completa</b>. Valores em <b>BRL para o casal</b> e por pessoa, cabine dupla. <b>Escolher 1 opção.</b> Pagamento <b>à vista via PIX</b>; na opção 1, a expedição com a noite de chegada também pode ser parcelada em <b>até 10x</b> (valor no resumo).</p>
 
     <div class="shipbox">
       <div class="shipname">Antártida · Península Antártica</div>
@@ -314,7 +321,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Acomodação</span>
     <h2>Hotel em Punta Arenas</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">O hotel é o da operadora, o mesmo nas duas opções. Das 3 noites, <b>2 já estão incluídas na expedição</b> (dia 1 e volta da Antártida); a <b>noite de chegada</b> é cotada à parte, com traslado. Valor em <b>BRL para 2 adultos</b>, pagamento à vista via PIX.</p>
+    <p class="note" style="margin-top:16px">O hotel é o da operadora, o mesmo nas duas opções. Das 3 noites, <b>2 já estão incluídas na expedição</b> (dia 1 e volta da Antártida); a <b>noite de chegada</b> é cotada à parte, com traslado. Valor em <b>BRL para 2 adultos</b>, pago junto com a expedição.</p>
     <div class="city-block">
       <div class="city-head"><h3>Punta Arenas</h3><span class="dates">3 NOITES · chegada, dia 1 e retorno</span></div>
       <div class="hgrid" style="grid-template-columns:1fr">
@@ -380,15 +387,17 @@ html = f"""<!DOCTYPE html>
       <tr class="tot"><td>Total do casal</td><td class="v">{brl(T1)}</td><td class="v">{brl(T2)}</td></tr>
       <tr class="brl"><td>Por pessoa</td><td class="v">{brl(q(T1 / 2))}<div class="rm">{usd(PP1)}</div></td><td class="v">{brl(q(T2 / 2))}<div class="rm">{usd(PP2)}</div></td></tr>
       <tr><td>Em dólar, o casal</td><td class="v">{usd(PP1 * 2)}</td><td class="v">{usd(PP2 * 2)}</td></tr>
+      <tr><td><b>Terrestre parcelado</b><div class="rm">expedição + noite de chegada, sem o aéreo</div></td><td class="v">{brl(TERR1_PARC)}<div class="rm">em até {TERR1_N}x de {brl(TERR1_PARCELA)}</div></td><td class="v">Consulte-nos<div class="rm">só à vista via PIX</div></td></tr>
     </table></div>
 
-    <div class="flval"><span class="lbl">Total do casal (2 adultos)</span><div class="amt"><div class="t">{brl(T1)} <small>opção 1, com aéreo</small></div><div class="p">opção 2: {brl(T2)}, sem aéreo</div></div></div>
-    <p class="note"><b>Como é calculado:</b> opção 1 = expedição ({brl(R["exp1"])}) + noite de chegada com traslado ({brl(R["noite"])}) + aéreo LATAM ({brl(R["aereo"])}) = {brl(T1)}. Opção 2 = expedição ({brl(R["exp2"])}) + noite de chegada ({brl(R["noite"])}) = {brl(T2)}; o aéreo até Punta Arenas fica à parte. Opcionais fora do total.</p>
+    <div class="flval"><span class="lbl">Total do casal (2 adultos)</span><div class="amt"><div class="t">{brl(T1)} <small>opção 1, com aéreo</small></div><div class="p">à vista · parcelado: {brl(T1_PARC)} · opção 2: {brl(T2)}, sem aéreo</div></div></div>
+    <p class="note"><b>Como é calculado:</b> opção 1 = expedição ({brl(R["exp1"])}) + noite de chegada com traslado ({brl(R["noite"])}) + aéreo LATAM ({brl(R["aereo"])}) = {brl(T1)}. Opção 2 = expedição ({brl(R["exp2"])}) + noite de chegada ({brl(R["noite"])}) = {brl(T2)}; o aéreo até Punta Arenas fica à parte. <b>Opção 1 parcelada:</b> o terrestre (expedição + noite de chegada) passa de {brl(TERR1)} à vista para {brl(TERR1_PARC)} em até {TERR1_N}x de {brl(TERR1_PARCELA)}; com o aéreo em até 4x ({brl(R["aereo"])}), o total fica {brl(T1_PARC)}. Opcionais fora do total.</p>
 
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p><b>Expedição e noite de chegada</b> — <b>à vista via PIX</b>; para parcelamento, consulte-nos</p>
+        <p><b>Terrestre da opção 1</b> (expedição + noite de chegada) — {brl(TERR1)} <b>à vista via PIX</b> ou {brl(TERR1_PARC)} em até <b>{TERR1_N}x</b> de {brl(TERR1_PARCELA)}</p>
+        <p><b>Terrestre da opção 2</b> — <b>à vista via PIX</b>; para parcelamento, consulte-nos</p>
         <p><b>Aéreo LATAM</b> (opção 1) — em até <b>4x</b></p>
         <p class="muted" style="margin-top:8px;font-size:.82rem">Faltando menos de 120 dias para o embarque, a reserva exige <b>pagamento integral</b>.</p>
       </div>
