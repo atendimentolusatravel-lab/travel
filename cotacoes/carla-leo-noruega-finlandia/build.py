@@ -3,7 +3,7 @@
 
 Fonte: nova cotação publicada pela agência em 22/12/2026 (https://cotacao-carla-leo-laponia.vercel.app, modelo antigo),
 refeita no padrão LusaTravel num link novo. Os links antigos não são alterados.
-Valores da fonte, por pessoa: pacote terrestre R$ 56.248,51 · aéreo R$ 20.196,62 · "em até 6x".
+Valores da fonte, por pessoa: pacote terrestre R$ 56.248,51 (reajustado, ver TERR_PP) · aéreo R$ 20.196,62 · "em até 6x".
 Pagamento (usuário, 22/12/2026): aéreo em até 4x; seguro em até 6x; terrestre a confirmar (o "6x" do terrestre veio da
 página antiga e o usuário vai rever).
 Seguro (PDF enviado em 22/12/2026, plano "em dobro", 10 dias, Europa, 2 passageiros): R$ 540,74 o casal (US$ 95,20; dólar R$ 5,68).
@@ -29,14 +29,19 @@ def brl(x):
     return "R$ " + f"{q(x):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-TERR_PP, AER_PP = D("56248.51"), D("20196.62")
-assert TERR_PP + AER_PP == D("76445.13")  # subtotal por pessoa da fonte
+FONTE_TERR_PP, AER_PP = D("56248.51"), D("20196.62")
+assert FONTE_TERR_PP + AER_PP == D("76445.13")  # subtotal por pessoa da fonte
+# Terrestre (usuário, 22/12/2026): valor da fonte + 1,5% e depois + 15% = à vista; parcelado em até 6x informado pelo usuário.
+TERR_PP = q(q(FONTE_TERR_PP * D("1.015")) * D("1.15"))
+assert TERR_PP == D("65656.08")
+TERR_PARC_PP, TERR_N = D("72685.00"), 6
 TERR, AER = TERR_PP * 2, AER_PP * 2
-assert TERR + AER == D("152890.26")  # subtotal do casal da fonte
+TERR_PARC = TERR_PARC_PP * 2
 SEG = D("540.74")
 assert D("318.08") + D("222.66") == SEG
 TOTAL = TERR + AER + SEG
-assert TOTAL == D("153431.00")
+TOTAL_PARC = TERR_PARC + AER + SEG
+assert TOTAL == D("172246.14") and TOTAL_PARC == D("186303.98")
 
 CSS = (ROOT / "style.part.css").read_text() + """
 .hero-img{height:360px}
@@ -282,17 +287,18 @@ html = f"""<!DOCTYPE html>
     <p class="note" style="margin-top:16px">*Valores em <b>BRL</b> para os <b>2 adultos</b>. Nada reservado, apenas cotado.</p>
     <div class="tbl-wrap"><table>
       <tr class="head-row"><td>Item</td><td>Detalhe</td><td class="v">Valor · 2 ad</td></tr>
-      <tr><td><b>Pacote terrestre</b><div class="rm">{brl(TERR_PP)} por pessoa</div></td><td>3 hotéis (7 noites) · experiências · transfers · roupa de inverno</td><td class="v">{brl(TERR)}</td></tr>
+      <tr><td><b>Pacote terrestre</b><div class="rm">{brl(TERR_PP)} por pessoa</div></td><td>3 hotéis (7 noites) · experiências · transfers · roupa de inverno · <b>à vista</b></td><td class="v">{brl(TERR)}</td></tr>
+      <tr><td><b>Pacote terrestre parcelado</b><div class="rm">{brl(TERR_PARC_PP)} por pessoa</div></td><td>mesmo pacote, em até {TERR_N}x de {brl(q(TERR_PARC_PP / TERR_N))} por pessoa</td><td class="v">{brl(TERR_PARC)}</td></tr>
       <tr><td><b>Aéreo</b><div class="rm">{brl(AER_PP)} por pessoa</div></td><td>São Paulo → Tromsø · Tromsø → Rovaniemi · Rovaniemi → São Paulo · econômica, 1 mala</td><td class="v">{brl(AER)}</td></tr>
       <tr><td><b>Seguro viagem</b></td><td>10 dias · com cobertura de cancelamento</td><td class="v">{brl(SEG)}</td></tr>
     </table></div>
-    <div class="flval"><span class="lbl">Total do casal (2 adultos)</span><div class="amt"><div class="t">{brl(TOTAL)}</div><div class="p">{brl(q(TOTAL / 2))} por pessoa</div></div></div>
-    <p class="note"><b>Como é calculado:</b> pacote terrestre ({brl(TERR)}) + aéreo ({brl(AER)}) + seguro viagem ({brl(SEG)}) = {brl(TOTAL)}.</p>
+    <div class="flval"><span class="lbl">Total do casal (2 adultos)</span><div class="amt"><div class="t">{brl(TOTAL)}</div><div class="p">{brl(q(TOTAL / 2))} por pessoa · terrestre à vista<br>com terrestre em até {TERR_N}x: {brl(TOTAL_PARC)} ({brl(q(TOTAL_PARC / 2))} por pessoa)</div></div></div>
+    <p class="note"><b>Como é calculado:</b> pacote terrestre ({brl(TERR)}) + aéreo ({brl(AER)}) + seguro viagem ({brl(SEG)}) = {brl(TOTAL)}. Com o terrestre parcelado ({brl(TERR_PARC)}), o total fica {brl(TOTAL_PARC)}.</p>
 
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p><b>Pacote terrestre</b> — condição de pagamento a confirmar</p>
+        <p><b>Pacote terrestre</b> — à vista {brl(TERR_PP)} por pessoa, ou {brl(TERR_PARC_PP)} por pessoa em até <b>{TERR_N}x</b> de {brl(q(TERR_PARC_PP / TERR_N))}</p>
         <p><b>Aéreo</b> — em até <b>4x</b></p>
         <p><b>Seguro viagem</b> — em até <b>6x</b></p>
         <p class="muted" style="margin-top:8px;font-size:.82rem">Embarque em menos de 30 dias: o operador local exige <b>pagamento integral na confirmação</b>, sem reembolso em caso de cancelamento.</p>
