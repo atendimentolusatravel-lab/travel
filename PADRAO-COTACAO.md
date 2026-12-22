@@ -78,9 +78,10 @@ skill que o usa em `.claude/skills/cotacao-lusa/SKILL.md`.
    rodapé. Nunca omitir.
 5. **Câmbio datado** no hero e na caixa "Referência": `Dólar: USD 1 = R$ 5,04 · 06/10/2026`
    (ou Euro). Data de emissão da cotação no hero.
-6. **Parcelamento por categoria**, informado na `note` da seção e repetido em
-   "Condições de pagamento". Valores usados nas referências: Hotéis até 10x · Aéreo
-   até 5–6x · Passeios/ingressos até 6x · Trens, carro, transfers até 5–6x · Cruzeiro até 12x.
+6. **Forma de pagamento: sempre perguntar.** Não existe parcelamento padrão. Antes de
+   publicar, perguntar ao usuário como cada parte é paga (à vista, PIX, em quantas vezes,
+   por categoria) e usar exatamente o que ele disser — nunca assumir nem copiar de outra
+   cotação. A condição informada vai na `note` da seção e é repetida em "Condições de pagamento".
 7. **Roteiro = só o que existe.** Itens com horário vêm do que foi cotado e levam
    `cotado`; o resto leva `sugestão`. Nunca inventar reserva. Dica prática no fim
    (`.pkg-note`) quando houver algo que o cliente precisa saber (balsa, trocas de trem,

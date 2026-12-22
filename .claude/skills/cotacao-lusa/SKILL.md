@@ -27,7 +27,7 @@ Peça o que faltar. Sem isso a cotação sai errada:
 - Transporte entre cidades (trem/carro/transfer) com datas, horários, valor
 - Passeios/ingressos com data, horário, o que inclui, valor
 - Câmbio de referência com data; data de emissão
-- Parcelamento por categoria (padrão: hotéis 10x · aéreo 5x · passeios 6x · trens/carro 5x · cruzeiro 12x)
+- Forma de pagamento de cada parte — **sempre perguntar ao usuário**. Não há parcelamento padrão; nunca assumir nem copiar de outra cotação
 
 ## 2. Montagem
 
