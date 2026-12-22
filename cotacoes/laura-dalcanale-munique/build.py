@@ -2,9 +2,9 @@
 """Gera src/index.html — Munique · Laura Dalcanale · 5 pessoas (quarto duplo + quarto triplo) · 28 a 30/12/2026.
 
 Fonte: tabela de hotéis enviada pela agência em 22/12/2026 (valores em BRL por quarto, estadia de 2 noites, sem café).
-Viagem nova, só hospedagem (usuário, 22/12/2026). Arthotel é da Laura (confirmado; R$ 2.910 por quarto).
+Viagem nova, só hospedagem (usuário, 22/12/2026). Arthotel é da Laura (confirmado; R$ 2.910 por quarto). AdvaStay acrescentado em 22/12/2026 (1.570 + 3.273).
 Forma de pagamento: perguntada e não respondida — a página diz "a confirmar".
-Fotos: Tripadvisor e Booking.com. Bayers: só 5 fotos disponíveis (sem banheiro e sem café).
+Fotos: Tripadvisor e Booking.com. Bayers: só 5 fotos disponíveis (sem banheiro e sem café). Arthotel: sem foto de banheiro.
 """
 import os
 import pathlib
@@ -37,6 +37,11 @@ HOTEIS = [
      "Standard One Bedroom Apartment · 1 cama king", "Standard Apartment · 1 cama queen + sofá-cama",
      "Apartamentos com cozinha completa, a cerca de 260 m da estação central e 10 minutos a pé da Marienplatz. "
      "Boa opção para a família ter mais espaço e preparar refeições.", 5),
+    ("adva", "AdvaStay by KING's", "apart-hotel", "Dachauer Straße 12 · Maxvorstadt", "8,5 no Booking",
+     D("1570"), D("3273"),
+     "Comfort Double Room", "Superior Triple · 1 cama king + 1 cama de solteiro",
+     "Apart-hotel a 150 m da estação central, com quartos de kitchenette (o uso da cozinha é cobrado à parte) e terraço na cobertura. "
+     "O check-in é feito em totens de autoatendimento no lobby, sem recepção tradicional. Há uma obra em andamento perto do hotel.", 6),
     ("art", "Arthotel Munich", "3★ superior", "Paul-Heyse-Straße 10 · Ludwigsvorstadt", "8,4 no Booking",
      D("2910"), D("2910"),
      "Standard Quadruple Room · 2 camas de solteiro + 1 sofá-cama de casal",
@@ -45,7 +50,7 @@ HOTEIS = [
      "Quartos amplos, bar no térreo e lobby com grandes janelas em arco.", 6),
 ]
 for h in HOTEIS:
-    assert h[5] + h[6] == {"euro": D("4501"), "bayers": D("5542"), "art": D("5820")}[h[0]]
+    assert h[5] + h[6] == {"euro": D("4501"), "bayers": D("5542"), "art": D("5820"), "adva": D("4843")}[h[0]]
 HOTEIS.sort(key=lambda h: h[5] + h[6])  # mais barato primeiro
 
 CSS = (ROOT / "style.part.css").read_text() + """
@@ -115,7 +120,7 @@ html = f"""<!DOCTYPE html>
       <img src="{IMG}capa.jpg" alt="Marienplatz, Munique" onerror="this.style.display='none'">
       <div class="cap">
         <div class="k">Munique · Alemanha</div>
-        <div class="t">3 opções de hotel perto da estação central</div>
+        <div class="t">4 opções de hotel perto da estação central</div>
       </div>
     </div>
 
@@ -135,7 +140,7 @@ html = f"""<!DOCTYPE html>
       <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 .8-3.4 2-4"/></svg></span><b>5</b>&nbsp;Pessoas</div>
       <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M7 10V7h10v3"/></svg></span><b>2</b>&nbsp;Quartos</div>
       <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3"/><path d="M21 3v5h-5"/></svg></span><b>2</b>&nbsp;Noites</div>
-      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><b>3</b>&nbsp;Opções</div>
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><b>4</b>&nbsp;Opções</div>
     </div>
   </header>
 
@@ -143,7 +148,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Onde vocês ficam</span>
     <h2>Hotéis</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Três opções, da mais em conta para a mais cara. Todas ficam a poucos minutos a pé da <b>estação central (Hauptbahnhof)</b>. Os valores são do <b>quarto duplo + quarto triplo</b>, pelas 2 noites, sem café da manhã.</p>
+    <p class="note" style="margin-top:16px">Quatro opções, da mais em conta para a mais cara. Todas ficam a poucos minutos a pé da <b>estação central (Hauptbahnhof)</b>. Os valores são do <b>quarto duplo + quarto triplo</b>, pelas 2 noites, sem café da manhã.</p>
 {cards}
   </section>
 
