@@ -273,7 +273,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Passagens aéreas · opção 1</span>
     <h2>Aéreo · LATAM</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">LATAM em <b>Premium Economy</b>, ida e volta via Santiago. Incluído <b>só na opção 1</b>. Valor em <b>BRL para 2 adultos</b>, convertido de dólar. Pagamento <b>à vista via PIX</b>.</p>
+    <p class="note" style="margin-top:16px">LATAM em <b>Premium Economy</b>, ida e volta via Santiago. Incluído <b>só na opção 1</b>. Valor em <b>BRL para 2 adultos</b>, convertido de dólar. Parcelável em <b>até 4x</b>.</p>
 {aereo}
     <p class="note"><b>Bagagem:</b> 1 mala despachada por pessoa nos voos LATAM. No voo fretado para a Antártida, o limite é de <b>25 kg por pessoa</b> (20 kg despachados + 5 kg de mão). Na opção 2, o aéreo até Punta Arenas não está cotado.</p>
   </section>
@@ -388,8 +388,8 @@ html = f"""<!DOCTYPE html>
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p>Preços válidos para pagamento <b>à vista via PIX</b>.</p>
-        <p>Para <b>parcelamento</b>, consulte-nos.</p>
+        <p><b>Expedição e noite de chegada</b> — <b>à vista via PIX</b>; para parcelamento, consulte-nos</p>
+        <p><b>Aéreo LATAM</b> (opção 1) — em até <b>4x</b></p>
         <p class="muted" style="margin-top:8px;font-size:.82rem">Faltando menos de 120 dias para o embarque, a reserva exige <b>pagamento integral</b>.</p>
       </div>
       <div class="box">
