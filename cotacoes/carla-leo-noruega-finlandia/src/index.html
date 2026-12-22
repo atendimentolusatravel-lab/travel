@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lusa Travel · Noruega e Finlândia — Carla e Leo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#404626; --green-dark:#363b1f; --green-soft:#5a6238;
+  --sage:#d9ead3; --sage-head:#c6d8b0;
+  --ink:#333131; --muted:#6f6f68; --line:#e7e7e0; --bg:#ffffff; --cream:#faf9f5;
+  --terra:#b4622f;
+  --shadow:0 10px 30px rgba(64,70,38,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.06)}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{line-height:1.15}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--green-soft)}
+.accent-line{width:64px;height:4px;background:var(--green);margin:14px 0 0;border-radius:2px}
+.section{padding:60px 56px}
+.section h2{font-size:2.1rem;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+
+.brandbar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:38px 0 6px}
+.brandbar .brandlogo{width:210px;height:auto;display:block}
+.footlogo{width:190px;height:auto;display:block;margin-bottom:14px}
+
+/* HERO */
+.hero{padding:56px 56px 40px}
+.hero .eyebrow{margin-bottom:14px}
+.hero h1{font-size:3.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.hero h1 .amp{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:1.02rem}
+.hero-img{margin:34px 0 0;height:330px;border-radius:14px;overflow:hidden;position:relative;
+  display:flex;align-items:flex-end;box-shadow:var(--shadow);
+  background:
+    radial-gradient(120% 130% at 12% 8%, rgba(70,120,150,.55), rgba(40,80,110,.15) 42%, transparent 60%),
+    radial-gradient(120% 130% at 92% 96%, rgba(150,170,120,.55), rgba(90,110,70,.2) 44%, transparent 64%),
+    linear-gradient(120deg, #3a5f80 0%, #5a7d92 30%, #8aa0a2 55%, #b0a878 80%, #7a6a3a 100%);}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top, rgba(20,26,32,.6), rgba(20,26,32,.05) 55%, transparent)}
+.hero-img .cap{position:relative;z-index:2;padding:22px 26px;color:#fff}
+.hero-img .cap .k{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.92}
+.hero-img .cap .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:600;line-height:1.15;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-info{display:grid;grid-template-columns:1fr auto;gap:24px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-info .lbl{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--green-soft);margin-bottom:6px}
+.hero-info .r{text-align:right}
+.hero-info p{font-size:.95rem}
+.gloss{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.9rem;font-weight:500}
+.chip b{font-size:1.15rem;font-weight:700}
+.chip .ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--green);color:#fff}
+.chip .ic svg{width:18px;height:18px}
+
+/* AEREO */
+.air{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px;background:#fff;box-shadow:var(--shadow)}
+.air-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#fff;padding:14px 22px}
+.air-head .dir{font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+.air-head .route{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600}
+.leg{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.leg .fl{font-size:.78rem;color:var(--muted)}
+.leg .fl b{display:block;color:var(--ink);font-size:.92rem;font-weight:600}
+.leg .rt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.leg .pt .code{font-weight:700;font-size:1.05rem}
+.leg .pt .tm{font-size:.82rem;color:var(--muted)}
+.leg .arrow{color:var(--green-soft);flex:none}
+.leg .cls{text-align:right;font-size:.78rem}
+.leg .cls b{display:block;color:var(--green);font-size:.86rem}
+.cnx{display:flex;align-items:center;gap:8px;padding:9px 22px;background:#f4f5ef;font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.cnx svg{width:14px;height:14px;flex:none;color:var(--green-soft)}
+.air-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:#f4f5ef}
+.air-foot .lbl{font-size:.78rem;color:var(--muted)}
+.air-foot .val{font-weight:700;font-size:1.3rem;color:var(--green)}
+
+/* HOTELS */
+.city-block{margin-top:34px}
+.city-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:22px}
+.city-head h3{font-size:1.4rem;font-weight:700}
+.city-head .dates{color:var(--green-soft);font-weight:600;font-size:.9rem;letter-spacing:.04em}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hgrid>.hotel{min-width:0}
+@media(max-width:720px){.hgrid{grid-template-columns:1fr}}
+.hotel{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);padding:20px 22px}
+.hotel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hotel-name{font-size:1.06rem;font-weight:600;display:flex;align-items:center;gap:12px}
+.hotel-name .bldg{width:34px;height:34px;flex:none;border:1.6px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.hotel-name .bldg svg{width:17px;height:17px}
+.hotel-price{text-align:right;flex:none}
+.hotel-price .v{font-size:1.3rem;font-weight:700;color:var(--green);white-space:nowrap}
+.hotel-price .u{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hotel-room{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.hotel-room b{color:var(--green-dark);font-weight:600}
+.bf{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-soft);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3px 9px;margin-top:10px}
+.hgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:14px}
+.hgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;display:block;background:#eceadf}
+
+/* experience card */
+.svc{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:14px;background:#fff;box-shadow:var(--shadow)}
+.svc .ic{width:52px;height:52px;background:var(--green);border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.svc .ic svg{width:24px;height:24px}
+.svc .t{font-weight:600;font-size:1.02rem}
+.svc .d{color:var(--muted);font-size:.86rem;margin-top:2px}
+.svc .dt{text-align:right;font-weight:700;font-size:.9rem;color:var(--green-soft);white-space:nowrap}
+.dayrow{display:grid;grid-template-columns:92px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dayrow:last-of-type{border-bottom:none}
+.daynum{text-align:right}
+.daynum .d{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:700;color:var(--green);line-height:1}
+.daynum .m{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green-soft);font-weight:700;margin-top:2px}
+.daynum .w{font-size:.7rem;color:var(--muted);margin-top:2px}
+.daybody .city{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--green);border-radius:12px;padding:3px 11px;display:inline-block;margin-bottom:9px}
+.daybody h4{font-size:1.06rem;font-weight:600;margin-bottom:5px;color:var(--green-dark)}
+.daybody p{font-size:.88rem;color:var(--muted)}
+.daybody ul{margin:9px 0 0 18px;font-size:.88rem;color:var(--muted)}
+.daybody li{margin:5px 0}
+.tag-q,.tag-s{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:2px 8px;margin-left:5px;white-space:nowrap}
+.tag-q{color:var(--terra);background:#fdf3ec;border:1px solid #f0dccd}
+.tag-s{color:var(--green-dark);background:#eef2e6;border:1px solid #dde5cf}
+@media(max-width:720px){.dayrow{grid-template-columns:64px 1fr;gap:14px}.daynum .d{font-size:1.5rem}}
+
+.svc .d ul.incl{margin:8px 0 0 18px;padding:0}
+.svc .d ul.incl li{margin:5px 0;font-size:.86rem;line-height:1.55}
+.svc .d .fine{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.55}
+.svc .d .upg{margin-top:9px;background:var(--sage);border-radius:8px;padding:9px 12px;font-size:.8rem;color:var(--green-dark)}
+
+.svc .d .sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:600;color:var(--green-dark);margin:6px 0 8px;line-height:1.3}
+.svc .d p{margin-bottom:8px;font-size:.86rem;line-height:1.6}
+
+
+.svc .d .carimg{margin-top:12px;max-width:320px}
+.svc .d .carimg img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:#eceadf}
+
+.subh{font-size:1.15rem;font-weight:700;color:var(--green-dark);margin:30px 0 4px}
+.shipbox{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px 26px;margin-top:20px}
+.shipbox .shipname{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:var(--green-dark)}
+.shipstats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.shipstats div{text-align:center}
+.shipstats b{display:block;font-size:1.15rem;font-weight:700;color:var(--green)}
+.shipstats span{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.cabgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.cab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.cabhd{background:var(--green);color:#fff;padding:16px 22px}
+.cabcat{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.8}
+.cabname{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:700;margin-top:2px}
+.shipgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.shipgal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#eceadf}
+.cabimg img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#eceadf}
+@media(max-width:720px){.shipgal{grid-template-columns:1fr}}
+
+.cabbody{padding:20px 22px}
+.cabprice .v{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--green-dark);line-height:1}
+.cabprice .u{font-size:.76rem;color:var(--muted);margin-top:3px}
+.cabinc{margin:14px 0 0 18px;font-size:.86rem;color:var(--muted)}
+.cabinc li{margin:5px 0}
+@media(max-width:720px){.shipstats{grid-template-columns:repeat(3,1fr)}.cabgrid{grid-template-columns:1fr}}
+.pkg-note{background:var(--sage);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:.9rem;color:var(--green-dark)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+.sec-row td{background:var(--sage);font-weight:700;text-align:center;letter-spacing:.04em;color:var(--green-dark)}
+.head-row td{background:#efeee7;font-weight:600;color:#4a4a44}
+.total-row td{background:#eef2e6;font-weight:700}
+td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+/* PAY */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.pay .box{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.pay h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green-soft);margin-bottom:10px}
+.pay p{font-size:.9rem;margin-bottom:4px}
+.obs{margin-top:26px;font-size:.82rem;color:var(--muted)}
+.obs li{margin:6px 0 6px 18px}
+.obs h4{color:var(--ink);font-size:.9rem;margin:14px 0 6px}
+.flval{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:#fff;border-radius:12px;padding:16px 24px;margin-top:16px;flex-wrap:wrap;gap:12px}
+.flval .lbl{font-weight:600;font-size:.9rem}
+.flval .amt{text-align:right}
+.flval .amt .t{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;line-height:1}
+.flval .amt .p{font-size:.74rem;opacity:.9;margin-top:3px}
+
+/* FOOTER */
+.footer{background:var(--green);color:#fff;padding:44px 56px}
+.footer .contact{margin-top:4px;font-size:.86rem;opacity:.9;line-height:1.9}
+.footer .fnote{font-size:.8rem;opacity:.7;margin-top:16px}
+.sh .eyebrow{margin-bottom:10px;display:block}
+
+/* ---------- COMPONENTES OPCIONAIS (herdados da cotação Canadá & NY) ---------- */
+/* Timeline-resumo do roteiro (1 linha por cidade) */
+.tl{margin-top:34px;border-left:2px solid var(--line);padding-left:0}
+.tl-item{display:grid;grid-template-columns:56px 1fr auto;gap:20px;padding:22px 0 22px 26px;position:relative;border-bottom:1px solid var(--line)}
+.tl-item:last-child{border-bottom:none}
+.tl-num{width:40px;height:40px;background:var(--green);color:#fff;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;margin-left:-27px}
+.tl-city{font-weight:600;font-size:1.12rem}
+.tl-country{color:var(--muted);font-size:.9rem}
+.tl-meta{color:var(--muted);font-size:.9rem;margin-top:4px}
+.tl-nights{text-align:right;font-weight:700;font-size:1.4rem;line-height:1}
+.tl-nights span{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+
+/* Cabeçalho de opção dentro de uma seção (ex.: 2 blocos de aéreo) */
+.opt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;margin-bottom:2px}
+.opt-head h3{font-size:1.25rem;font-weight:700}
+.opt-head .badge{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--sage);color:var(--green-dark);padding:5px 12px;border-radius:20px}
+
+/* Etiqueta de rede/bandeira ao lado do nome do hotel */
+.opt-tag{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:4px 9px;border-radius:20px;margin-left:2px;vertical-align:middle;background:#efe7d6;color:#8a6d2f}
+
+/* Hotel com mais de uma tarifa: linhas .rate dentro do card */
+.rate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.rate .rt{font-size:.88rem}
+.rate .rt b{font-weight:600;color:var(--green-dark)}
+.rate .rv{font-weight:700;font-size:1rem;color:var(--green);white-space:nowrap}
+
+/* Aviso âmbar (ex.: item fora da cotação) */
+.flag-note{background:#fbf3e6;border:1px solid #e9d7b3;border-left:4px solid #c9a227;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:.85rem;color:#6b5a2e}
+
+/* Destaque verde dentro de um dia do roteiro (data especial, aviso) */
+.daybody .hl{background:var(--sage);border-radius:9px;padding:10px 13px;margin-top:10px;font-size:.85rem;color:var(--green-dark)}
+
+/* Localidade do hotel na tabela de valores (usado nas cotações, faltava no CSS) */
+.rm{font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* Fallback de marca em texto, quando img/logo-*.png não existir */
+.brandtext{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:.3em;color:var(--green);text-transform:uppercase}
+.footer .brandtext{color:#fff;margin-bottom:14px}
+
+@media(max-width:720px){
+  .section,.hero,.footer,.brandbar{padding-left:24px;padding-right:24px}
+  .hero h1{font-size:2.2rem}
+  .hero-info{grid-template-columns:1fr}.hero-info .r{text-align:left}
+  .leg{grid-template-columns:1fr;gap:8px}
+  .air-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .pay{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr;text-align:left}.svc .dt{text-align:left}
+  .tl-item{grid-template-columns:40px 1fr auto;gap:12px}
+  .hotel-top{flex-direction:column}.hotel-price{text-align:left}
+}
+
+.hero-img{height:360px}
+.exp{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.exp img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#eceadf}
+.exp .m{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green-soft);font-weight:700}
+.exp .t{font-weight:600;font-size:1.06rem;margin-top:3px;color:var(--green-dark)}
+.exp .d{color:var(--muted);font-size:.88rem;margin-top:6px;line-height:1.6}
+.covg{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:16px}
+.covg div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.covg div b{color:var(--green-dark);white-space:nowrap}
+.hgrid.one{grid-template-columns:1fr}
+@media(max-width:720px){.exp{grid-template-columns:1fr}.covg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="brandbar"><img class="brandlogo" src="img/logo-green.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'"></div>
+
+  <header class="hero">
+    <div class="eyebrow">Cotação para sua viagem</div>
+    <h1>NORUEGA <span class="amp">&amp;</span> FINLÂNDIA</h1>
+    <div class="accent-line"></div>
+    <p class="hero-sub"><b>Carla e Leo</b> · 2 adultos · aurora boreal no Ártico — <b>04 a 13 de janeiro de 2027</b></p>
+
+    <div class="hero-img">
+      <img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/capa.jpg" alt="Iglus de vidro sob a aurora" onerror="this.style.display='none'">
+      <div class="cap">
+        <div class="k">Rota da viagem</div>
+        <div class="t">São Paulo → Paris → Tromsø → Rovaniemi → Helsinque → Amsterdã → São Paulo</div>
+      </div>
+    </div>
+
+    <div class="hero-info">
+      <div>
+        <div class="lbl">Detalhes da viagem</div>
+        <p>7 noites no Ártico: 3 em Tromsø, no norte da Noruega, e 4 na Lapônia finlandesa, as 2 últimas em iglu de vidro</p>
+        <p class="muted" style="margin-top:8px;font-size:.86rem">Cotação emitida em <b>22/12/2026</b> · valores em <b>BRL para os 2 adultos</b> · Euro: <b>EUR 1 = R$ 6,32 · 22/12/2026</b></p>
+      </div>
+      <div class="r">
+        <div class="lbl">Contato</div>
+        <p>+55 41 99189-6076</p>
+      </div>
+    </div>
+
+    <div class="gloss">
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 .8-3.4 2-4"/></svg></span><b>2</b>&nbsp;Adultos</div>
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span><b>2</b>&nbsp;Países</div>
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3"/><path d="M21 3v5h-5"/></svg></span><b>7</b>&nbsp;Noites</div>
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><b>3</b>&nbsp;Hotéis</div>
+      <div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18c3-8 6-12 9-12s6 4 9 12"/></svg></span><b>2</b>&nbsp;Caçadas à aurora</div>
+    </div>
+  </header>
+
+  <section class="section sh">
+    <span class="eyebrow">Resumo</span>
+    <h2>Itinerário</h2>
+    <div class="accent-line"></div>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-num">1</div><div>
+        <div class="tl-city">Tromsø</div><div class="tl-country">Noruega</div>
+        <div class="tl-meta">05 a 08/01 · The Dock 69°39 · ilhas de Kvaløya e Sommarøy e caçada à aurora</div></div>
+        <div class="tl-nights">3<span>Noites</span></div></div>
+      <div class="tl-item"><div class="tl-num">2</div><div>
+        <div class="tl-city">Rovaniemi</div><div class="tl-country">Finlândia</div>
+        <div class="tl-meta">08 a 10/01 · Lapland Hotels Sky Ounasvaara · snowmobile e aurora com churrasco na fogueira</div></div>
+        <div class="tl-nights">2<span>Noites</span></div></div>
+      <div class="tl-item"><div class="tl-num">3</div><div>
+        <div class="tl-city">Aito · iglu de vidro</div><div class="tl-country">Finlândia</div>
+        <div class="tl-meta">10 a 12/01 · Aito Igloo &amp; Spa Resort · quebra-gelo, husky e spa</div></div>
+        <div class="tl-nights">2<span>Noites</span></div></div>
+    </div>
+  </section>
+
+  <section class="section sh" style="background:var(--cream)">
+    <span class="eyebrow">Passagens aéreas</span>
+    <h2>Aéreo</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Classe econômica, com <b>1 mala despachada por pessoa</b>. Ida pela Air France, trecho entre os dois países pela Finnair e volta pela Finnair e LATAM. Valor em <b>BRL para 2 adultos</b>.</p>
+    <div class="air">
+      <div class="air-head"><div class="dir">Ida · segunda, 4 jan · chega terça, 5 jan</div><div class="route">São Paulo → Tromsø</div></div>
+      <div class="leg"><div class="fl">Air France<b>GRU → TOS</b>conexão em Paris</div><div class="rt"><div class="pt"><div class="code">GRU</div><div class="tm">São Paulo · 4 jan 14:40</div></div><div class="arrow"><svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h32M27 1l5 5-5 5"/></svg></div><div class="pt"><div class="code">TOS</div><div class="tm">Tromsø · 5 jan 14:10</div></div></div><div class="cls"><b>Econômica</b>1 mala</div></div>
+    </div>
+    <div class="air">
+      <div class="air-head"><div class="dir">Entre os países · sexta, 8 jan · voo direto</div><div class="route">Tromsø → Rovaniemi</div></div>
+      <div class="leg"><div class="fl">Finnair<b>TOS → RVN</b>voo direto</div><div class="rt"><div class="pt"><div class="code">TOS</div><div class="tm">Tromsø · 8 jan 10:25</div></div><div class="arrow"><svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h32M27 1l5 5-5 5"/></svg></div><div class="pt"><div class="code">RVN</div><div class="tm">Rovaniemi · 8 jan 12:35</div></div></div><div class="cls"><b>Econômica</b>1 mala</div></div>
+    </div>
+    <div class="air">
+      <div class="air-head"><div class="dir">Volta · terça, 12 jan · chega quarta, 13 jan</div><div class="route">Rovaniemi → São Paulo</div></div>
+      <div class="leg"><div class="fl">Finnair · LATAM<b>RVN → GRU</b>conexões em Helsinque e Amsterdã</div><div class="rt"><div class="pt"><div class="code">RVN</div><div class="tm">Rovaniemi · 12 jan 14:00</div></div><div class="arrow"><svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h32M27 1l5 5-5 5"/></svg></div><div class="pt"><div class="code">GRU</div><div class="tm">São Paulo · 13 jan 04:45</div></div></div><div class="cls"><b>Econômica</b>1 mala</div></div>
+      <div class="air-foot"><span class="lbl">Os 3 trechos · econômica · 1 mala por pessoa · 2 adultos · R$ 20.196,62 por pessoa</span><span class="val">R$ 40.393,24</span></div>
+    </div>
+    <p class="note">Horários locais de cada aeroporto. Tarifas e disponibilidade sujeitas a confirmação no momento da emissão.</p>
+  </section>
+
+  <section class="section sh">
+    <span class="eyebrow">Onde vocês ficam</span>
+    <h2>Hotéis</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Três hotéis, todos já incluídos no <b>pacote terrestre</b>.</p>
+    <div class="city-block">
+      <div class="city-head"><h3>Tromsø · Noruega</h3><span class="dates">05 – 08 JAN · 3 noites</span></div>
+      <div class="hgrid one">
+        <div class="hotel"><div class="hotel-top"><div class="hotel-name"><span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><span>The Dock 69°39 by Scandic <span style="color:var(--muted);font-weight:400;font-size:.82rem">· 4★ · no porto</span></span></div><div class="hotel-price"><div class="v" style="font-size:1rem">no pacote</div><div class="u">terrestre</div></div></div><div class="hgal"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/1.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/2.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/3.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/4.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/5.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/dock/6.jpg" alt="The Dock 69°39 by Scandic" loading="lazy"></div><div class="hotel-room"><b>Quarto duplo com cama de casal</b> · café da manhã</div></div>
+      </div>
+      <p class="note">No porto de Tromsø, a poucos passos do centro histórico e a cerca de 5 km do aeroporto, com restaurante, bar e terraço com vista para o porto. Check-in 05/01 a partir das 16h · check-out 08/01 às 12h.</p>
+    </div>
+    <div class="city-block">
+      <div class="city-head"><h3>Rovaniemi · Finlândia</h3><span class="dates">08 – 10 JAN · 2 noites</span></div>
+      <div class="hgrid one">
+        <div class="hotel"><div class="hotel-top"><div class="hotel-name"><span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><span>Lapland Hotels Sky Ounasvaara <span style="color:var(--muted);font-weight:400;font-size:.82rem">· 4★ · colina de Ounasvaara</span></span></div><div class="hotel-price"><div class="v" style="font-size:1rem">no pacote</div><div class="u">terrestre</div></div></div><div class="hgal"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/1.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/2.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/3.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/4.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/5.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/sky/6.jpg" alt="Lapland Hotels Sky Ounasvaara" loading="lazy"></div><div class="hotel-room"><b>Quarto com sauna privativa</b> · café da manhã</div></div>
+      </div>
+      <p class="note">No alto da colina de Ounasvaara, a 3 km do centro e a cerca de 15 minutos do aeroporto, com vista para o vale do rio Kemijoki. O restaurante panorâmico serve cozinha lapã, e do terraço é possível ver a aurora em noites de céu limpo. Check-in 08/01 a partir das 16h · check-out 10/01 às 12h.</p>
+    </div>
+    <div class="city-block">
+      <div class="city-head"><h3>Aito · Rovaniemi</h3><span class="dates">10 – 12 JAN · 2 noites</span></div>
+      <div class="hgrid one">
+        <div class="hotel"><div class="hotel-top"><div class="hotel-name"><span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span><span>Aito Igloo &amp; Spa Resort <span style="color:var(--muted);font-weight:400;font-size:.82rem">· 5★ · iglu de vidro</span></span></div><div class="hotel-price"><div class="v" style="font-size:1rem">no pacote</div><div class="u">terrestre</div></div></div><div class="hgal"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/1.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/2.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/3.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/4.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/5.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/hotel/aito/6.jpg" alt="Aito Igloo &amp; Spa Resort" loading="lazy"></div><div class="hotel-room"><b>Aurora Glass Suite (41 m²)</b> · meia pensão (café da manhã e jantar) e acesso ao spa</div></div>
+      </div>
+      <p class="note">No meio da floresta, à beira de um lago e longe das luzes da cidade, a cerca de 45 km do aeroporto. A suíte tem paredes e teto de vidro: em noites de aurora, o espetáculo acontece sobre a cama. Spa com sauna, jacuzzi e piscinas coberta e ao ar livre. Check-in 10/01 a partir das 16h · check-out 12/01 às 11h.</p>
+    </div>
+  </section>
+
+  <section class="section sh" style="background:var(--cream)">
+    <span class="eyebrow">Incluído na viagem</span>
+    <h2>Experiências e transfers</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Tudo abaixo está no <b>pacote terrestre</b>. Atividades em pequenos grupos, com guias que falam inglês.</p>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/tromso.jpg" alt="Kvaløya e Sommarøy · costa ártica da Noruega" loading="lazy"><div><div class="m">Cerca de 5h30 · pequeno grupo · 06/01</div><div class="t">Kvaløya e Sommarøy · costa ártica da Noruega</div><div class="d">Passeio pelas ilhas a oeste de Tromsø, com caminhadas leves, guia fotógrafo, bebidas quentes e almoço em restaurante com vista. Macacão e botas de inverno incluídos.</div></div></div>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/aurora2.jpg" alt="Duas caçadas à aurora com fotógrafo" loading="lazy"><div><div class="m">Tromsø 07/01 · Rovaniemi 09/01 · pequeno grupo</div><div class="t">Duas caçadas à aurora com fotógrafo</div><div class="d">Em Tromsø, cerca de 6 horas seguindo a previsão para longe das luzes da cidade. Em Rovaniemi, de 3 a 4 horas na floresta, com churrasco lapão na fogueira. Nas duas, um fotógrafo profissional registra o casal sob a aurora, e as fotos são enviadas sem custo adicional.</div></div></div>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/snowmobile.jpg" alt="Safári de snowmobile" loading="lazy"><div><div class="m">Cerca de 2 horas · pilotagem em dupla · 09/01</div><div class="t">Safári de snowmobile</div><div class="d">Busca no hotel, instruções de segurança e pilotagem pela floresta e por lagos congelados. Roupa de inverno completa, com capacete. É obrigatório levar a carteira de motorista física.</div></div></div>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/floating.jpg" alt="Quebra-gelo no Golfo de Bótnia" loading="lazy"><div><div class="m">Cerca de 9h30 · saída de Kalix, Suécia · 10/01</div><div class="t">Quebra-gelo no Golfo de Bótnia</div><div class="d">Navegação pelo mar congelado, caminhada sobre o gelo quando a espessura permite e flutuação na água gelada com roupa térmica de sobrevivência. Almoço de almôndegas suecas em Haparanda.</div></div></div>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/huskies.jpg" alt="Safári de husky · 10 km" loading="lazy"><div><div class="m">3 a 4 horas · saída do Aito · 11/01</div><div class="t">Safári de husky · 10 km</div><div class="d">Visita à fazenda, instruções e trenó conduzido por vocês pela floresta ou sobre um lago congelado. Ao final, suco quente e biscoitos de gengibre.</div></div></div>
+    <div class="exp"><img src="https://cdn.jsdelivr.net/gh/atendimentolusatravel-lab/travel@b2cd199a08e49c8c4136ffee6b54152f39cf6476/cotacoes/carla-leo-noruega-finlandia/src/img/inverno.jpg" alt="Transfers e roupa de inverno" loading="lazy"><div><div class="m">Toda a viagem</div><div class="t">Transfers e roupa de inverno</div><div class="d">Transfer de chegada em Tromsø e transfers privativos do hotel ao aeroporto de Tromsø, do aeroporto de Rovaniemi ao Sky Ounasvaara e do Aito ao aeroporto. Roupa de inverno (macacão e botas) durante as atividades.</div></div></div>
+  </section>
+
+  <section class="section sh">
+    <span class="eyebrow">Dia a dia</span>
+    <h2>Roteiro</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px"><span class="tag-q" style="margin:0">cotado</span> faz parte desta cotação · <span class="tag-s" style="margin:0">sugestão</span> é ideia nossa, fora do valor. A ordem das atividades pode mudar conforme o clima, e a aurora boreal é um fenômeno natural, sem garantia de avistamento.</p>
+    <div class="dayrow"><div class="daynum"><div class="d">04</div><div class="m">JAN</div><div class="w">segunda</div></div><div class="daybody"><span class="city">São Paulo → Paris</span><h4>O embarque</h4><ul><li>14h40 · voo Air France de Guarulhos para Paris <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">05</div><div class="m">JAN</div><div class="w">terça</div></div><div class="daybody"><span class="city">Paris → Tromsø</span><h4>Chegada ao norte da Noruega</h4><ul><li>14h10 · chegada a Tromsø, vindo de Paris <span class="tag-q">cotado</span></li><li>Transfer até o The Dock 69°39, no porto, a cerca de 5 km <span class="tag-q">cotado</span></li><li>Check-in a partir das 16h e noite livre para descansar</li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">06</div><div class="m">JAN</div><div class="w">quarta</div></div><div class="daybody"><span class="city">Kvaløya e Sommarøy</span><h4>Fiordes e vilarejos de pescadores</h4><ul><li>Passeio de cerca de 5h30 pelas ilhas de Kvaløya e Sommarøy: montanhas, fiordes e praias de areia branca sob a neve <span class="tag-q">cotado</span></li><li>Caminhadas leves com guia fotógrafo e almoço em restaurante com vista · roupa de inverno incluída <span class="tag-q">cotado</span></li><li>Noite livre</li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">07</div><div class="m">JAN</div><div class="w">quinta</div></div><div class="daybody"><span class="city">Tromsø</span><h4>A primeira caçada à aurora</h4><ul><li>Dia livre: Catedral do Ártico e teleférico Fjellheisen <span class="tag-s">sugestão</span></li><li>À noite, caçada à aurora em pequeno grupo, cerca de 6 horas, longe das luzes da cidade, com fotos profissionais, roupa térmica e bebidas quentes <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">08</div><div class="m">JAN</div><div class="w">sexta</div></div><div class="daybody"><span class="city">Tromsø → Rovaniemi</span><h4>Da Noruega para a Lapônia finlandesa</h4><ul><li>Transfer privativo ao aeroporto de Tromsø <span class="tag-q">cotado</span></li><li>10h25 · voo direto da Finnair para Rovaniemi, chegada às 12h35 <span class="tag-q">cotado</span></li><li>Transfer privativo até o Lapland Hotels Sky Ounasvaara, no alto da colina <span class="tag-q">cotado</span></li><li>Jantar no restaurante do hotel, com vista para o vale <span class="tag-s">sugestão</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">09</div><div class="m">JAN</div><div class="w">sábado</div></div><div class="daybody"><span class="city">Rovaniemi</span><h4>Snowmobile e a segunda aurora</h4><ul><li>Safári de snowmobile de cerca de 2 horas pela floresta e por lagos congelados, pilotagem em dupla <span class="tag-q">cotado</span></li><li>À noite, caçada à aurora com fotógrafo profissional, a 20–40 km da cidade, com churrasco lapão na fogueira <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">10</div><div class="m">JAN</div><div class="w">domingo</div></div><div class="daybody"><span class="city">Golfo de Bótnia → Aito</span><h4>O quebra-gelo e o iglu de vidro</h4><ul><li>Dia inteiro (cerca de 9h30) no quebra-gelo, saindo de Kalix, no litoral sueco: caminhada sobre o mar congelado, quando o gelo permite, e flutuação na água gelada com roupa térmica <span class="tag-q">cotado</span></li><li>Almoço de almôndegas suecas em Haparanda <span class="tag-q">cotado</span></li><li>Check-in no Aito Igloo &amp; Spa Resort e jantar no restaurante do resort (meia pensão) <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">11</div><div class="m">JAN</div><div class="w">segunda</div></div><div class="daybody"><span class="city">Aito</span><h4>Husky e spa</h4><ul><li>Safári de husky de 10 km, saindo do próprio hotel: vocês conduzem o trenó pela floresta <span class="tag-q">cotado</span></li><li>Tarde livre para o spa e jantar no resort (meia pensão) <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">12</div><div class="m">JAN</div><div class="w">terça</div></div><div class="daybody"><span class="city">Rovaniemi → São Paulo</span><h4>A volta</h4><ul><li>Café da manhã e transfer privativo ao aeroporto de Rovaniemi <span class="tag-q">cotado</span></li><li>14h00 · voo Finnair, com conexões em Helsinque e Amsterdã <span class="tag-q">cotado</span></li></ul></div></div>
+    <div class="dayrow"><div class="daynum"><div class="d">13</div><div class="m">JAN</div><div class="w">quarta</div></div><div class="daybody"><span class="city">São Paulo</span><h4>Chegada</h4><ul><li>04h45 · pouso em Guarulhos <span class="tag-q">cotado</span></li></ul></div></div>
+  </section>
+
+  <section class="section sh" style="background:var(--cream)">
+    <span class="eyebrow">Proteção</span>
+    <h2>Seguro viagem</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">Plano com <b>cobertura de cancelamento</b>, <b>10 dias</b> (04 a 13/01/2027), Europa, 2 passageiros. Gravidez, prática de esportes e doenças preexistentes estão inclusas na cobertura médica e hospitalar. Coberturas válidas também para Ásia, África e Oceania.</p>
+    <div class="covg"><div><span>Despesas médicas e hospitalares por evento, inclui Covid-19</span><b>US$ 84.000</b></div><div><span>Regresso sanitário</span><b>US$ 30.000</b></div><div><span>Traslado de corpo</span><b>US$ 30.000</b></div><div><span>Traslado médico</span><b>US$ 15.000</b></div><div><span>Morte acidental em viagem</span><b>US$ 12.000</b></div><div><span>Invalidez permanente por acidente</span><b>US$ 12.000</b></div><div><span>Fiança e despesas legais</span><b>US$ 7.500</b></div><div><span>Acompanhante em hospitalização prolongada</span><b>US$ 2.000</b></div><div><span>Retorno de menores e/ou idosos</span><b>US$ 1.500</b></div><div><span>Prorrogação de estadia</span><b>US$ 1.500</b></div><div><span>Retorno antecipado</span><b>US$ 1.500</b></div><div><span>Perda de bagagem</span><b>US$ 1.200</b></div><div><span>Cancelamento de viagem (Plus Reason)</span><b>US$ 1.000</b></div><div><span>Interrupção de viagem</span><b>US$ 920</b></div><div><span>Despesas jurídicas</span><b>US$ 750</b></div><div><span>Atraso de voo, a partir de 6 horas</span><b>US$ 250</b></div><div><span>Atraso de bagagem, a partir de 6 horas</span><b>US$ 180</b></div><div><span>Despesas odontológicas</span><b>US$ 150</b></div><div><span>Despesas farmacêuticas</span><b>US$ 150</b></div><div><span>Danos à mala</span><b>US$ 130</b></div><div><span>Central 24 horas, telemedicina e concierge</span><b>incluídos</b></div></div>
+    <div class="air-foot" style="margin-top:18px;border-radius:12px"><span class="lbl">Seguro viagem · 10 dias · 2 adultos · US$ 95,20 a R$ 5,68</span><span class="val">R$ 540,74</span></div>
+    <p class="note">Limites de cobertura definidos em dólar pela seguradora; o valor pago é o da linha em reais. Limite de idade de 85 anos. Não atende Coreia do Norte, Cuba, Irã, Síria, Sudão, Rússia e Ucrânia (Crimeia, Donetsk e Lugansk).</p>
+  </section>
+
+  <section class="section sh">
+    <span class="eyebrow">Investimento</span>
+    <h2>Resumo de valores</h2>
+    <div class="accent-line"></div>
+    <p class="note" style="margin-top:16px">*Valores em <b>BRL</b> para os <b>2 adultos</b>. Nada reservado, apenas cotado.</p>
+    <div class="tbl-wrap"><table>
+      <tr class="head-row"><td>Item</td><td>Detalhe</td><td class="v">Valor · 2 ad</td></tr>
+      <tr><td><b>Pacote terrestre</b><div class="rm">R$ 56.248,51 por pessoa</div></td><td>3 hotéis (7 noites) · experiências · transfers · roupa de inverno</td><td class="v">R$ 112.497,02</td></tr>
+      <tr><td><b>Aéreo</b><div class="rm">R$ 20.196,62 por pessoa</div></td><td>São Paulo → Tromsø · Tromsø → Rovaniemi · Rovaniemi → São Paulo · econômica, 1 mala</td><td class="v">R$ 40.393,24</td></tr>
+      <tr><td><b>Seguro viagem</b></td><td>10 dias · com cobertura de cancelamento</td><td class="v">R$ 540,74</td></tr>
+    </table></div>
+    <div class="flval"><span class="lbl">Total do casal (2 adultos)</span><div class="amt"><div class="t">R$ 153.431,00</div><div class="p">R$ 76.715,50 por pessoa</div></div></div>
+    <p class="note"><b>Como é calculado:</b> pacote terrestre (R$ 112.497,02) + aéreo (R$ 40.393,24) + seguro viagem (R$ 540,74) = R$ 153.431,00.</p>
+
+    <div class="pay">
+      <div class="box">
+        <h4>Condições de pagamento</h4>
+        <p><b>Pacote terrestre e aéreo</b> — em até <b>6x</b></p>
+        <p><b>Seguro viagem</b> — R$ 540,74</p>
+        <p class="muted" style="margin-top:8px;font-size:.82rem">Embarque em menos de 30 dias: o operador local exige <b>pagamento integral na confirmação</b>, sem reembolso em caso de cancelamento.</p>
+      </div>
+      <div class="box">
+        <h4>Referência</h4>
+        <p>Euro: EUR 1 = R$ 6,32 · 22/12/2026</p>
+        <p>Dólar (seguro): USD 1 = R$ 5,68 · 22/12/2026</p>
+        <p class="muted" style="margin-top:8px;font-size:.82rem">Valores finais conforme disponibilidade e câmbio na data de fechamento.</p>
+      </div>
+    </div>
+
+    <div class="obs">
+      <h4>Inclui</h4>
+      <ul>
+        <li>3 noites no The Dock 69°39 by Scandic, em Tromsø, com café da manhã</li>
+        <li>2 noites no Lapland Hotels Sky Ounasvaara, em Rovaniemi, com café da manhã</li>
+        <li>2 noites no Aito Igloo &amp; Spa Resort, com meia pensão e acesso ao spa</li>
+        <li>Passeio por Kvaløya e Sommarøy com almoço · 2 caçadas à aurora com fotógrafo profissional</li>
+        <li>Snowmobile, quebra-gelo com flutuação e almoço, e safári de husky de 10 km</li>
+        <li>Transfers de chegada, entre cidades e de saída · roupa de inverno durante as atividades</li>
+        <li>Aéreo em classe econômica com 1 mala despachada por pessoa</li>
+        <li>Seguro viagem com cobertura de cancelamento · guias em inglês e assistência local</li>
+      </ul>
+      <h4>Não inclui</h4>
+      <ul>
+        <li>Refeições não mencionadas, incluindo as sugestões do roteiro</li>
+        <li>Bebidas, frigobar e despesas pessoais · gorjetas</li>
+      </ul>
+      <h4>Observações</h4>
+      <ul>
+        <li>A aurora boreal é um fenômeno natural; não há garantia de avistamento.</li>
+        <li>A ordem das atividades pode ser ajustada pelo operador local conforme o clima; a caminhada sobre o gelo depende da espessura do gelo no dia.</li>
+        <li>Para o snowmobile, é obrigatório levar a carteira de motorista física.</li>
+        <li>Noruega e Finlândia fazem parte do Espaço Schengen: brasileiros não precisam de visto para turismo de até 90 dias. Passaporte válido para a viagem.</li>
+        <li>Este documento não constitui confirmação ou reserva firme. Valores sujeitos a disponibilidade no momento da reserva.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img class="footlogo" src="img/logo-white.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'">
+    <div class="contact">
+      +55 41 99189-6076<br>
+      Rua Grã Nicco, 113 — Sala 102, Bloco 2 · Curitiba - PR
+    </div>
+    <div class="fnote">*Nada reservado, apenas cotado.</div>
+  </footer>
+
+</div>
+</body>
+</html>
