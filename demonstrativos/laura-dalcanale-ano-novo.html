@@ -24,10 +24,15 @@
 @page{ size:A4 portrait; margin:0; }
 *{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 html,body{ font-family:var(--sans); color:var(--char); background:#e9e4dc; }
-.page{ width:210mm; min-height:297mm; margin:0 auto; background:#fff; display:flex; flex-direction:column; position:relative; }
+.page{ width:210mm; min-height:296mm; break-after:page; margin:0 auto; background:#fff; display:flex; flex-direction:column; position:relative; }
 @media screen{ .page{ margin:24px auto; box-shadow:0 8px 40px rgba(0,0,0,.12); } }
 @media print{ html,body{ background:#fff; } .page{ margin:0; } }
 tr, .total, .sec-hd{ break-inside:avoid; }
+.page:last-of-type{ break-after:auto; }
+.hd-sm{ padding:6mm 16mm 5mm; }
+.hd img.sm{ height:13mm; }
+.hd-r .ttl.sm{ font-size:12pt; }
+.page .body > div:first-child .sec{ margin-top:0; }
 
 /* Cabeçalho */
 .hd{ background:var(--cream); padding:8mm 16mm 7mm; display:flex; align-items:center; justify-content:space-between; }
@@ -71,7 +76,12 @@ tfoot td.num{ color:var(--green); }
 .total{ margin-top:6mm; background:var(--green); border-radius:2mm; padding:4mm 8mm; display:flex; align-items:center; justify-content:space-between; border-left:2.4mm solid var(--gold); }
 .total .l{ color:rgba(255,255,255,.75); font-size:7.5pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
 .total .s{ color:rgba(255,255,255,.5); font-size:7.5pt; margin-top:1mm; }
-.total .v{ color:var(--gold); font-size:21pt; font-weight:700; font-variant-numeric:tabular-nums; }
+.total .v{ color:var(--gold); font-size:21pt; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; line-height:1.1; }
+.total .split{ color:rgba(255,255,255,.7); font-size:7.8pt; margin-top:1.2mm; text-align:right; font-variant-numeric:tabular-nums; }
+.total .split b{ color:#fff; font-weight:600; }
+.total .split b.due{ color:var(--gold); }
+.total .split .dot{ margin:0 2mm; color:rgba(255,255,255,.35); }
+tfoot.due td{ color:var(--ink); background:#f7f0e0; border-top:1.5px solid var(--gold); }
 
 .pay{ margin-top:6mm; }
 .pay td .card{ font-weight:600; color:var(--ink); }
@@ -133,10 +143,39 @@ tfoot td.num{ color:var(--green); }
         <div class="l">Total geral</div>
         <div class="s" id="t-sub"></div>
       </div>
-      <div class="v" id="t-val"></div>
+      <div class="tr">
+        <div class="v" id="t-val"></div>
+        <div class="split">Pago <b id="t-pago"></b><span class="dot">·</span>Saldo a pagar <b id="t-saldo" class="due"></b></div>
+      </div>
     </div>
 
+  </main>
+
+  <footer class="ft">
+    <div class="bar"></div>
+    <div class="in">
+      <div class="brand">LUSATRAVEL</div>
+      <div class="c">
+        <div><a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a><span class="sep">|</span><a href="https://wa.me/5541991896076">+55 41 99189-6076</a></div>
+        <div><span class="addr">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span></div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<section class="page">
+  <header class="hd hd-sm">
+    <img class="sm" src="logo-lusatravel-verde.png" alt="Lusatravel — travel agency">
+    <div class="hd-r">
+      <div class="doc">Demonstrativo de despesas · Pagamentos</div>
+      <div class="ttl sm">LAURA DALCANALE PEREIRA ALVES</div>
+    </div>
+  </header>
+  <div class="goldbar"></div>
+
+  <main class="body">
     <div id="pagamentos"></div>
+    <div id="saldo"></div>
 
     <div class="notes">
       <b>Valores em reais (BRL).</b> Este demonstrativo reúne os serviços contratados para a viagem
@@ -170,12 +209,20 @@ const SERVICOS = [
     passageiros:'—', qtd:1, valor:15512.60 },
 ];
 
-// Cada pagamento: { servico, cartao, titular, parcelas, valor }  (valor = total pago nesse cartão)
+// Cada pagamento: { servico, cartao, titular, parcelas, valor }  (valor = total pago; parcelas:null = não informado)
 const PAGAMENTOS = [
-  { servico:'Bilhetes aéreos — Economy Premium', cartao:'Mastercard final 4593', titular:'Artelux',
-    parcelas:10, valor:33330.00 },
+  { servico:'Bilhete aéreo — Executiva', cartao:'Mastercard', titular:'Artelux',
+    parcelas:null, valor:26846.96 },
+  { servico:'Bilhetes aéreos — Economy Premium', cartao:'Mastercard final 4593', titular:'Artelux · 50% do valor',
+    parcelas:10, valor:33300.00 },
   { servico:'Bilhete aéreo nacional — LATAM', cartao:'Visa Unique Santander final 5876', titular:'Laura Dalcanale',
     parcelas:4, valor:15512.60 },
+];
+
+// Saldo a pagar: { servico, detalhe, valor }
+const SALDO = [
+  { servico:'Bilhetes aéreos — Economy Premium', detalhe:'50% restante', valor:33300.00 },
+  { servico:'Marcação de assentos — Economy Premium', detalhe:'Valor integral', valor:3726.48 },
 ];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -206,20 +253,39 @@ document.getElementById('secoes').innerHTML = cats.map((c,i)=>{
     </table></div>`;
 }).join('');
 
+const payC = PAGAMENTOS.reduce((a,p)=>a+cents(p.valor),0);
+const saldoC = SALDO.reduce((a,p)=>a+cents(p.valor),0);
+let n = cats.length;
 if (PAGAMENTOS.length) {
-  const payC = PAGAMENTOS.reduce((a,p)=>a+cents(p.valor),0);
+  n++;
   document.getElementById('pagamentos').innerHTML = `<div class="sec pay">
-    <div class="sec-hd"><div class="n">${String(cats.length+1).padStart(2,'0')}</div><div class="t">Formas de pagamento</div></div>
+    <div class="sec-hd"><div class="n">${String(n).padStart(2,'0')}</div><div class="t">Pagamentos realizados</div></div>
     <table>
       <thead><tr><th style="width:34%">Serviço</th><th>Cartão</th><th class="num" style="width:20%">Parcelamento</th><th class="num" style="width:19%">Valor</th></tr></thead>
       <tbody>${PAGAMENTOS.map(p=>`<tr>
         <td><div class="svc">${p.servico}</div></td>
         <td><div class="card">${p.cartao}</div><div class="hold">${p.titular}</div></td>
-        <td class="num"><span class="parc">${p.parcelas}x de ${brl(Math.round(p.valor*100/p.parcelas)/100)}</span></td>
+        <td class="num">${p.parcelas?`<span class="parc">${p.parcelas}x de ${brl(Math.round(p.valor*100/p.parcelas)/100)}</span>`:'—'}</td>
         <td class="num">${brl(p.valor)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td colspan="3">Total no cartão</td><td class="num">${brl(payC/100)}</td></tr></tfoot>
+      <tfoot><tr><td colspan="3">Total pago</td><td class="num">${brl(payC/100)}</td></tr></tfoot>
     </table></div>`;
 }
+if (SALDO.length) {
+  n++;
+  document.getElementById('saldo').innerHTML = `<div class="sec pay">
+    <div class="sec-hd"><div class="n">${String(n).padStart(2,'0')}</div><div class="t">Saldo a pagar</div></div>
+    <table>
+      <thead><tr><th style="width:54%">Serviço</th><th>Observação</th><th class="num" style="width:19%">Valor</th></tr></thead>
+      <tbody>${SALDO.map(p=>`<tr>
+        <td><div class="svc">${p.servico}</div></td>
+        <td class="pax">${p.detalhe||''}</td>
+        <td class="num">${brl(p.valor)}</td></tr>`).join('')}</tbody>
+      <tfoot class="due"><tr><td colspan="2">Saldo a pagar</td><td class="num">${brl(saldoC/100)}</td></tr></tfoot>
+    </table></div>`;
+}
+document.getElementById('t-pago').textContent = brl(payC/100);
+document.getElementById('t-saldo').textContent = brl(saldoC/100);
+window.__check = { total: totalC, pago: payC, saldo: saldoC, fecha: totalC === payC + saldoC };
 </script>
 </body>
 </html>
