@@ -171,9 +171,9 @@ html = f"""<!DOCTYPE html>
     <p class="hero-sub">Experiência enogastronômica com curadoria do enólogo <b>Boris</b> · Colchagua, Apalta, Millahue, Alto Maipo e Santiago — <b>21 a 27 de abril de 2027</b></p>
 
     <div class="hero-img">
-      <img src="{IMG}capa.jpg" alt="Suíte do hotel VIK com vista para o vale" onerror="this.style.display='none'">
+      <img src="{IMG}capa.jpg" alt="Vinhedos do Vale de Millahue com as cores de outono da vendimia" onerror="this.style.display='none'">
       <div class="cap">
-        <div class="k">Viña VIK · Vale de Millahue · Chile</div>
+        <div class="k">Vale de Millahue · Viña VIK · Chile</div>
         <div class="t">A colheita do Carménère, a festa na VIK e o seu próprio vinho</div>
       </div>
     </div>
