@@ -24,22 +24,23 @@
 html,body{ font-family:var(--sans); color:var(--char); background:#e9e4dc; }
 .page{ width:210mm; min-height:297mm; margin:0 auto; background:#fff; display:flex; flex-direction:column; position:relative; }
 @media screen{ .page{ margin:24px auto; box-shadow:0 8px 40px rgba(0,0,0,.12); } }
-@media print{ html,body{ background:#fff; } .page{ margin:0; height:297mm; overflow:hidden; } }
+@media print{ html,body{ background:#fff; } .page{ margin:0; } }
+tr, .total, .sec-hd{ break-inside:avoid; }
 
 /* Cabeçalho */
-.hd{ background:var(--cream); padding:11mm 16mm 9mm; display:flex; align-items:center; justify-content:space-between; }
-.hd img{ height:23mm; width:auto; display:block; }
+.hd{ background:var(--cream); padding:8mm 16mm 7mm; display:flex; align-items:center; justify-content:space-between; }
+.hd img{ height:19mm; width:auto; display:block; }
 .hd-r{ text-align:right; }
 .hd-r .doc{ font-size:7.5pt; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-txt); }
 .hd-r .ttl{ font-size:17pt; font-weight:700; color:var(--green); line-height:1.15; margin-top:1.5mm; }
 .hd-r .meta{ font-size:7.5pt; color:var(--mut); margin-top:2mm; letter-spacing:.02em; }
 .goldbar{ height:2.4mm; background:var(--gold); }
 
-.body{ padding:10mm 16mm 0; flex:1; }
+.body{ padding:7mm 16mm 5mm; flex:1; }
 .eyebrow{ font-size:7pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-txt); }
 
 /* Cliente */
-.client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:8mm; border-bottom:1px solid var(--line); }
+.client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:6mm; border-bottom:1px solid var(--line); }
 .client .name{ font-size:17pt; font-weight:700; color:var(--ink); letter-spacing:.01em; margin-top:1.5mm; line-height:1.2; }
 .client .trip{ font-size:9.5pt; color:var(--green); font-weight:500; margin-top:1.5mm; }
 .kpis{ display:flex; gap:7mm; }
@@ -47,30 +48,34 @@ html,body{ font-family:var(--sans); color:var(--char); background:#e9e4dc; }
 .kpi .v{ font-size:13pt; font-weight:700; color:var(--green); line-height:1.1; margin-top:1mm; white-space:nowrap; }
 
 /* Tabela */
-.sec{ margin-top:8mm; }
+.sec{ margin-top:6mm; }
 .sec-hd{ display:flex; align-items:center; gap:3mm; margin-bottom:3mm; }
 .sec-hd .n{ width:6.5mm; height:6.5mm; border-radius:50%; background:var(--green); color:var(--gold); font-size:7.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
 .sec-hd .t{ font-size:10.5pt; font-weight:600; color:var(--green); letter-spacing:.02em; }
 table{ width:100%; border-collapse:collapse; font-size:8.5pt; }
 thead th{ background:var(--green); color:#fff; font-weight:500; font-size:6.8pt; letter-spacing:.14em; text-transform:uppercase; padding:2.6mm 3mm; text-align:left; }
 thead th.num{ text-align:right; }
-tbody td{ padding:3.2mm 3mm; border-bottom:1px solid var(--line); vertical-align:top; }
+tbody td{ padding:2.2mm 3mm; border-bottom:1px solid var(--line); vertical-align:top; }
 tbody tr:nth-child(even) td{ background:#fcfaf6; }
 td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 td.qtd{ text-align:center; }
 td .svc{ font-weight:600; color:var(--ink); }
 td .det{ font-size:7.5pt; color:var(--mut); margin-top:.6mm; font-weight:300; }
 td.pax{ font-size:8pt; color:var(--char); }
-tfoot td{ padding:3mm; font-weight:600; color:var(--green); border-top:1.5px solid var(--green); }
+tfoot td{ padding:2.4mm 3mm; font-weight:600; color:var(--green); border-top:1.5px solid var(--green); }
 tfoot td.num{ color:var(--green); }
 
 /* Total */
-.total{ margin-top:9mm; background:var(--green); border-radius:2mm; padding:6mm 8mm; display:flex; align-items:center; justify-content:space-between; border-left:2.4mm solid var(--gold); }
+.total{ margin-top:6mm; background:var(--green); border-radius:2mm; padding:4mm 8mm; display:flex; align-items:center; justify-content:space-between; border-left:2.4mm solid var(--gold); }
 .total .l{ color:rgba(255,255,255,.75); font-size:7.5pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
 .total .s{ color:rgba(255,255,255,.5); font-size:7.5pt; margin-top:1mm; }
 .total .v{ color:var(--gold); font-size:21pt; font-weight:700; font-variant-numeric:tabular-nums; }
 
-.notes{ margin-top:7mm; font-size:7.5pt; color:var(--mut); line-height:1.6; }
+.pay{ margin-top:6mm; }
+.pay td .card{ font-weight:600; color:var(--ink); }
+.pay td .hold{ font-size:7.5pt; color:var(--mut); margin-top:.6mm; font-weight:300; }
+.pay td .parc{ font-weight:600; color:var(--green); white-space:nowrap; }
+.notes{ margin-top:5mm; font-size:7.5pt; color:var(--mut); line-height:1.6; }
 .notes b{ color:var(--char); font-weight:600; }
 
 /* Rodapé */
@@ -129,6 +134,8 @@ tfoot td.num{ color:var(--green); }
       <div class="v" id="t-val"></div>
     </div>
 
+    <div id="pagamentos"></div>
+
     <div class="notes">
       <b>Valores em reais (BRL).</b> Este demonstrativo reúne os serviços contratados para a viagem
       de Ano Novo e será atualizado à medida que novos serviços forem incluídos.
@@ -148,7 +155,7 @@ tfoot td.num{ color:var(--green); }
 </section>
 
 <script>
-const EMISSAO = '21/12/2026';
+const EMISSAO = '22/12/2026';
 
 const SERVICOS = [
   { cat:'Aéreo', servico:'Bilhete aéreo — Executiva', detalhe:'1 bilhete',
@@ -157,6 +164,16 @@ const SERVICOS = [
     passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:66600.00 },
   { cat:'Aéreo', servico:'Marcação de assentos — Economy Premium', detalhe:'4 passageiros · R$ 931,62 cada',
     passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:3726.48 },
+  { cat:'Aéreo', servico:'Bilhete aéreo nacional — LATAM', detalhe:'Curitiba (CWB) ⇄ São Paulo (GRU) · ida e volta',
+    passageiros:'—', qtd:1, valor:15512.60 },
+];
+
+// Cada pagamento: { servico, cartao, titular, parcelas, valor }  (valor = total pago nesse cartão)
+const PAGAMENTOS = [
+  { servico:'Bilhetes aéreos — Economy Premium', cartao:'Mastercard final 4593', titular:'Artelux',
+    parcelas:10, valor:33330.00 },
+  { servico:'Bilhete aéreo nacional — LATAM', cartao:'Visa Unique Santander final 5876', titular:'Laura Dalcanale',
+    parcelas:4, valor:15512.60 },
 ];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -186,6 +203,21 @@ document.getElementById('secoes').innerHTML = cats.map((c,i)=>{
       <tfoot><tr><td colspan="3">Subtotal ${c}</td><td class="num">${brl(sub/100)}</td></tr></tfoot>
     </table></div>`;
 }).join('');
+
+if (PAGAMENTOS.length) {
+  const payC = PAGAMENTOS.reduce((a,p)=>a+cents(p.valor),0);
+  document.getElementById('pagamentos').innerHTML = `<div class="sec pay">
+    <div class="sec-hd"><div class="n">${String(cats.length+1).padStart(2,'0')}</div><div class="t">Formas de pagamento</div></div>
+    <table>
+      <thead><tr><th style="width:34%">Serviço</th><th>Cartão</th><th class="num" style="width:20%">Parcelamento</th><th class="num" style="width:19%">Valor</th></tr></thead>
+      <tbody>${PAGAMENTOS.map(p=>`<tr>
+        <td><div class="svc">${p.servico}</div></td>
+        <td><div class="card">${p.cartao}</div><div class="hold">${p.titular}</div></td>
+        <td class="num"><span class="parc">${p.parcelas}x de ${brl(Math.round(p.valor*100/p.parcelas)/100)}</span></td>
+        <td class="num">${brl(p.valor)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="3">Total no cartão</td><td class="num">${brl(payC/100)}</td></tr></tfoot>
+    </table></div>`;
+}
 </script>
 </body>
 </html>
