@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Daniela dos Santos | Antártida — Lusatravel</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   LUSATRAVEL — TEMPLATE DE PROPOSTA (A3 Portrait, print-ready)
+   Preencha os {{placeholders}}. Duplique <section class="page"> por cidade.
+   Troque --dest pela cor do destino (ver SKILL.md).
+   ══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap');
+
+:root{
+  --gold:#da8d00;        /* FIXO — nunca muda */
+  --dest:#0f3b52;        /* Azul Glacial — Antártida */
+  --ink:#1a1510;         /* preto quente */
+  --char:#333131;        /* carvão / texto */
+  --mut:#9a8d80;         /* texto discreto */
+  --line:#e4ddd2;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --con:'Montserrat',var(--sans);
+}
+@page{ size:A3 portrait; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ font-family:var(--sans); color:var(--char); }
+
+.page{
+  width:297mm; height:420mm; position:relative; overflow:hidden;
+  background:#fff; page-break-after:always; display:flex; flex-direction:column;
+}
+.page:last-child{ page-break-after:auto; }
+
+/* ── Cabeçalho padrão (todas as páginas internas) ── */
+.hd{ background:var(--ink); height:26mm; display:flex; align-items:center;
+     justify-content:space-between; padding:0 22mm; flex-shrink:0; }
+.hd .logo{ font-size:15pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.goldbar{ height:2.6mm; background:var(--gold); flex-shrink:0; } /* BARRA DOURADA — obrigatória */
+
+/* ── Rodapé de assinatura (todas as páginas internas) ── */
+.ft{ margin-top:auto; background:var(--ink); height:14mm; display:flex; align-items:center;
+     justify-content:center; gap:14px; flex-shrink:0; }
+.ft a{ font-family:var(--con); font-size:8.5pt; color:rgba(255,255,255,.45); text-decoration:none; }
+.ft .sep{ color:rgba(255,255,255,.2); }
+
+.body{ padding:16mm 22mm; flex:1; }
+.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.h2{ font-size:22pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:4mm 0 8mm; }
+
+/* ══ CAPA ══ */
+.cover{ position:relative; }
+.cover-hd{ position:absolute; top:0; left:0; right:0; height:26mm; background:var(--ink);
+  display:flex; align-items:center; justify-content:space-between; padding:0 22mm; z-index:3; }
+.cover-hd .logo{ font-size:16pt; font-weight:800; letter-spacing:.08em; color:var(--gold); }
+.cover-hd .tag{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.cover-bar{ position:absolute; top:26mm; left:0; right:0; height:2.6mm; background:var(--gold); z-index:3; }
+.cover-photo{ position:absolute; inset:0;
+  background:linear-gradient(160deg,#8a7060,#3a2820); /* SUBSTITUA por url('foto.jpg') center/cover */ }
+.cover-scrim{ position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(0,0,0,.35) 0%, transparent 30%, rgba(0,0,0,.78) 78%); z-index:2; }
+.cover-cnt{ position:absolute; left:22mm; right:22mm; bottom:34mm; z-index:3; color:#fff; }
+.cover-kicker{ font-size:9pt; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.cover-basis{ font-size:10pt; color:rgba(255,255,255,.6); margin:2mm 0 9mm; }
+.cover-to{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+.cover-name{ font-size:34pt; font-weight:800; letter-spacing:.02em; text-transform:uppercase; line-height:1.1; margin-top:1mm; }
+.cover-dest{ font-size:18pt; font-weight:600; color:var(--gold); margin-top:2mm; letter-spacing:.04em; }
+.stats{ display:flex; gap:14mm; margin-top:11mm; }
+.stat b{ display:block; font-size:26pt; font-weight:800; color:var(--gold); line-height:1; }
+.stat span{ font-size:8.5pt; color:rgba(255,255,255,.6); letter-spacing:.06em; }
+.cover-sig{ position:absolute; left:22mm; right:22mm; bottom:16mm; z-index:3;
+  font-family:var(--con); font-size:9pt; color:rgba(255,255,255,.55); line-height:1.7; }
+
+/* ══ ITINERÁRIO ══ */
+.tl{ display:flex; flex-direction:column; }
+.tl-item{ display:flex; align-items:flex-start; gap:6mm; }
+.tl-badge{ width:11mm; height:11mm; border-radius:50%; background:var(--dest); color:#fff;
+  font-weight:800; font-size:13pt; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tl-line{ width:2px; height:9mm; background:var(--line); margin-left:5.4mm; }
+.tl-city{ font-size:14pt; font-weight:700; color:var(--ink); }
+.tl-meta{ font-size:10pt; color:var(--mut); margin-top:1mm; }
+
+/* ══ DESTINO + HOTEL ══ */
+.dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center;
+  justify-content:space-between; flex-shrink:0; }
+.dest-hd .city{ font-size:12pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(218,141,0,.9);
+  color:var(--gold); font-weight:800; font-size:12pt; display:flex; align-items:center; justify-content:center; }
+.dest-photo{ height:120mm; background:linear-gradient(160deg,#9a8a7a,#4a3a2a); position:relative; flex-shrink:0; }
+.dest-photo .cap{ position:absolute; bottom:6mm; left:22mm; font-size:13pt; font-weight:800;
+  letter-spacing:.08em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.dest-text{ font-size:12pt; font-weight:400; line-height:1.7; color:var(--char); }
+.hotel-card{ margin-top:10mm; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.hotel-card .top{ background:#faf7f2; padding:6mm 8mm; border-bottom:1px solid var(--line); }
+.hotel-card .name{ font-size:15pt; font-weight:700; color:var(--ink); }
+.hotel-card .stars{ font-size:14pt; color:var(--gold); letter-spacing:2px; margin-top:1mm; }
+.hotel-card .rows{ padding:6mm 8mm; display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm; }
+.hotel-card .k{ font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); font-weight:700; }
+.hotel-card .v{ font-size:11pt; font-weight:300; color:var(--char); margin-top:1mm; } /* Poppins Light */
+
+/* ══ ROTEIRO DIA A DIA ══ */
+.day{ margin-bottom:8mm; }
+.day-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+.day-t{ font-size:11pt; line-height:1.7; color:var(--char); margin-top:2mm; }
+
+/* ══ VALORES ══ */
+.val-note{ font-size:9pt; color:var(--mut); margin-bottom:5mm; }
+.val-row{ display:flex; justify-content:space-between; padding:4mm 0; border-bottom:1px solid var(--line); }
+.val-row .lbl{ font-size:12pt; color:var(--char); }
+.val-row .amt{ font-size:12pt; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+.val-total{ display:flex; justify-content:space-between; align-items:center; background:var(--ink);
+  border-radius:5px; padding:6mm 8mm; margin-top:6mm; }
+.val-total .lbl{ font-size:11pt; font-weight:700; letter-spacing:.08em; color:rgba(255,255,255,.7); }
+.val-total .amt{ font-size:16pt; font-weight:800; color:var(--gold); }
+.val-fx{ font-size:9pt; color:var(--mut); margin-top:5mm; line-height:1.6; }
+
+/* ══ CONDIÇÕES ══ */
+.cond{ margin-bottom:7mm; }
+.cond-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm; }
+.cond-t{ font-size:11pt; line-height:1.8; color:var(--char); }
+</style>
+
+<style>
+.cover-photo{ background:url('img/capa.jpg') center/cover; }
+.ft-wrap{margin-top:auto}
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:10mm; }
+.lead{ font-size:12.5pt; line-height:1.75; color:var(--char); }
+.box{ background:#f4f7f9; border-left:3px solid var(--gold); border-radius:4px; padding:6mm 8mm; margin-top:8mm; }
+.box h4{ font-size:10pt; letter-spacing:.14em; text-transform:uppercase; color:var(--dest); margin-bottom:2mm; }
+.box p{ font-size:11pt; line-height:1.7; }
+.opt-tag{ display:inline-block; background:var(--gold); color:#fff; font-weight:800; font-size:9pt; letter-spacing:.16em; text-transform:uppercase; padding:1.5mm 4mm; border-radius:3px; }
+.tl-meta b{ color:var(--ink); font-weight:600; }
+.tl-sub{ font-size:10pt; color:var(--char); margin-top:1mm; }
+.dates{ display:grid; grid-template-columns:1fr 1fr; gap:8mm; margin-bottom:10mm; }
+.date-card{ border:1px solid var(--line); border-radius:6px; padding:6mm 7mm; }
+.date-card .d{ font-size:17pt; font-weight:800; color:var(--ink); margin-top:2mm; }
+.date-card .s{ font-size:10pt; color:var(--mut); margin-top:1mm; }
+.inline-photo{ height:62mm; border-radius:6px; background-size:cover; background-position:center; margin-top:8mm; }
+.fl{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:10.5pt; }
+.fl th{ text-align:left; font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:2.5mm 2mm; border-bottom:2px solid var(--ink); }
+.fl td{ padding:3mm 2mm; border-bottom:1px solid var(--line); color:var(--char); }
+.fl td.n{ font-weight:700; color:var(--ink); }
+.vt{ width:100%; border-collapse:collapse; margin-top:2mm; }
+.vt th{ font-size:9pt; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--dest); padding:4mm 4mm; text-align:right; }
+.vt th:first-child{ text-align:left; background:var(--ink); color:rgba(255,255,255,.7); }
+.vt th small{ display:block; font-size:8.5pt; letter-spacing:.04em; text-transform:none; color:rgba(255,255,255,.75); font-weight:400; margin-top:1mm; }
+.vt td{ padding:4mm 4mm; border-bottom:1px solid var(--line); font-size:11.5pt; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
+.vt td:first-child{ text-align:left; font-weight:400; color:var(--char); }
+.vt td small{ display:block; font-size:9pt; color:var(--mut); font-weight:400; }
+.vt tr.tot td{ background:var(--ink); color:var(--gold); font-weight:800; font-size:14pt; border-bottom:none; }
+.vt tr.tot td:first-child{ color:rgba(255,255,255,.8); font-size:11pt; letter-spacing:.08em; }
+.vt tr.brl td{ background:#faf7f2; font-size:13pt; font-weight:800; }
+.vt tr.brl td:first-child{ font-size:11pt; font-weight:700; color:var(--ink); }
+.pix{ margin-top:6mm; display:flex; gap:6mm; }
+.pix div{ flex:1; border:1px solid var(--gold); border-radius:5px; padding:4mm 6mm; font-size:10.5pt; color:var(--ink); }
+.pix b{ color:var(--gold); }
+.cond-t ul{ list-style:none; }
+.cond-t li{ padding-left:5mm; position:relative; }
+.cond-t li:before{ content:'·'; position:absolute; left:0; color:var(--gold); font-weight:800; }
+.ctab{ width:100%; border-collapse:collapse; font-size:10pt; margin-top:2mm; }
+.ctab td{ padding:1.8mm 2mm; border-bottom:1px solid var(--line); }
+.ctab td:last-child{ text-align:right; font-weight:600; color:var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- 01 CAPA -->
+<section class="page cover">
+  <div class="cover-hd"><div class="logo">LUSATRAVEL</div><div class="tag">Glossário</div></div>
+  <div class="cover-bar"></div>
+  <div class="cover-photo"></div>
+  <div class="cover-scrim"></div>
+  <div class="cover-cnt">
+    <div class="cover-kicker">Cotação para sua viagem</div>
+    <div class="cover-basis">Baseado em 2 adultos · Fevereiro / Março de 2027 · 2 datas</div>
+    <div class="cover-to">Sua viagem para:</div>
+    <div class="cover-name">Daniela dos Santos</div>
+    <div class="cover-dest">Antártida · Aéreo-Cruzeiro sem o Drake</div>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Destinos</span></div>
+      <div class="stat"><b>8</b><span>Noites</span></div>
+      <div class="stat"><b>5</b><span>Noites a bordo</span></div>
+      <div class="stat"><b>2</b><span>Datas</span></div>
+    </div>
+  </div>
+  <div class="cover-sig">
+    <a href="mailto:atendimentolusatravel@gmail.com" style="color:inherit;text-decoration:none">atendimentolusatravel@gmail.com</a><br>
+    <a href="https://wa.me/5541991896076" style="color:inherit;text-decoration:none">+55 41 99189-6076</a><br>
+    <span style="opacity:.7">Alameda Princesa Izabel, 1700 · Bigorrilho · Curitiba – PR</span>
+  </div>
+</section>
+
+<!-- 02 ITINERÁRIO -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Itinerário</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Sua rota</div>
+    <h2 class="h2">Itinerário</h2>
+    <div class="dates">
+      <div class="date-card"><span class="opt-tag">Opção 1</span><div class="d">26/02 → 07/03/2027</div><div class="s">Expedição DIS19 · 27/02 a 06/03 · Magellan Discoverer (navio novo)</div></div>
+      <div class="date-card"><span class="opt-tag">Opção 2</span><div class="d">19/02 → 27/02/2027</div><div class="s">Expedição MAG25 · 20/02 a 27/02 · Magellan Explorer</div></div>
+    </div>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-badge">1</div><div><div class="tl-city">São Paulo → Punta Arenas</div><div class="tl-meta"><b>26/02</b> (opção 1) · <b>19/02</b> (opção 2) · 1 noite</div><div class="tl-sub">Voo via Santiago e noite de chegada no Hotel Cabo de Hornos, com traslado.</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">2</div><div><div class="tl-city">Punta Arenas · Início da expedição</div><div class="tl-meta"><b>27/02</b> · <b>20/02</b> · 1 noite</div><div class="tl-sub">Briefing e jantar de boas-vindas na Explorers House. Noite no Hotel Cabo de Hornos.</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">3</div><div><div class="tl-city">Antártida · Península Antártica</div><div class="tl-meta"><b>28/02 a 05/03</b> · <b>21/02 a 26/02</b> · 5 noites a bordo</div><div class="tl-sub">Voo de cerca de 2 horas até a Ilha Rei George e embarque direto no navio. Desembarques diários de Zodiac.</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">4</div><div><div class="tl-city">Punta Arenas · Retorno</div><div class="tl-meta"><b>05/03</b> · <b>26/02</b> · 1 noite</div><div class="tl-sub">Voo de volta da Antártida e noite no Hotel Cabo de Hornos.</div></div></div>
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-badge">5</div><div><div class="tl-city">Punta Arenas → São Paulo</div><div class="tl-meta"><b>06/03</b> · <b>27/02</b></div><div class="tl-sub">Café da manhã, traslado ao aeroporto e voo via Santiago.</div></div></div>
+    </div>
+    <div class="box">
+      <h4>Por que o aéreo-cruzeiro</h4>
+      <p>Em vez de dois dias de navegação pela Passagem de Drake em cada sentido, vocês voam de Punta Arenas direto para a Ilha Rei George e embarcam no navio já na Antártida. Menos tempo em mar aberto, mais tempo no gelo e nenhuma travessia pelo trecho de mar mais temido do planeta.</p>
+    </div>
+    <div class="inline-photo" style="background-image:url('img/aviao.jpg');height:66mm;background-position:center 60%"></div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 03 ANTÁRTIDA -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Antártida · Península Antártica</div><div class="no">1</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo" style="background:url('img/baleia.jpg') center 40%/cover"><div class="cap">Antártida</div></div>
+  <div class="body">
+    <p class="dest-text">Há lugares que a gente visita e lugares que a gente atravessa por dentro. A Antártida é do segundo tipo. O silêncio é tão grande que o estalo de um iceberg se partindo vira acontecimento; a luz do fim do verão pinta o gelo de azul e rosa até tarde da noite. Entre fevereiro e março, a temporada está madura: os filhotes de pinguim já exploram as colônias, as baleias-jubarte se alimentam perto da costa e a neve recua o suficiente para caminhadas mais longas em terra.</p>
+    <p class="dest-text" style="margin-top:4mm">Todos os dias, se o tempo permitir, os botes Zodiac levam vocês ao gelo e às colônias, sempre com guias polares especialistas. Entre um desembarque e outro, palestras a bordo explicam o que vocês acabaram de ver. Com no máximo 88 hóspedes, todo mundo desembarca ao mesmo tempo, sem filas e sem pressa.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Classic Antarctica Air-Cruise · Antarctica21</div><div class="stars">8 dias · 7 noites</div></div>
+      <div class="rows">
+        <div><div class="k">A bordo</div><div class="v">5 noites, pensão completa</div></div>
+        <div><div class="k">Bebidas</div><div class="v">Vinho, cerveja e refrigerante no almoço e jantar</div></div>
+        <div><div class="k">Atividades</div><div class="v">Desembarques guiados de Zodiac e palestras</div></div>
+        <div><div class="k">Conectividade</div><div class="v">Internet premium Starlink (voucher de 20 GB)</div></div>
+      </div>
+    </div>
+    <div class="inline-photo" style="background-image:url('img/pinguins.jpg')"></div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 04 OPÇÃO 1 DISCOVERER -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Opção 1 · 27/02 a 06/03/2027</div><div class="no">2</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo" style="background:url('img/discoverer.jpg') center/cover"><div class="cap">Magellan Discoverer</div></div>
+  <div class="body">
+    <p class="dest-text">O navio mais novo da Antarctica21, construído no Chile especialmente para a Antártida e em operação desde 2026. Propulsão híbrida diesel-elétrica, lounge panorâmico de observação, sala de palestras, biblioteca, academia, sauna com vista e uma pista de caminhada de 360° no deck superior, perfeita para quem gosta de andar. São no máximo 88 hóspedes e 12 botes Zodiac, o que permite que todos desembarquem juntos.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Cabine Deluxe Veranda</div><div class="stars" style="font-size:11pt;letter-spacing:.06em">Navio boutique · até 88 hóspedes · 2026</div></div>
+      <div class="rows">
+        <div><div class="k">Cabine</div><div class="v">26 m² com varanda privativa e área de estar</div></div>
+        <div><div class="k">Cama</div><div class="v">King size (pode ser separada em duas de solteiro)</div></div>
+        <div><div class="k">Expedição</div><div class="v">DIS19 · 27/02 a 06/03/2027</div></div>
+        <div><div class="k">Disponibilidade</div><div class="v">Restam apenas 3 cabines nesta categoria</div></div>
+      </div>
+    </div>
+    <div class="inline-photo" style="background-image:url('img/discoverer-cabine.jpg');height:80mm"></div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 05 OPÇÃO 2 EXPLORER -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Opção 2 · 20/02 a 27/02/2027</div><div class="no">3</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo" style="background:url('img/explorer.jpg') center/cover"><div class="cap">Magellan Explorer</div></div>
+  <div class="body">
+    <p class="dest-text">O navio que consolidou o aéreo-cruzeiro da Antarctica21, também construído no Chile para a navegação polar e em operação desde 2019. Ambiente intimista, com no máximo 88 hóspedes, lounge de observação envidraçado, bar, biblioteca, academia, sauna e um deck de proa acessível para ficar perto das baleias e dos icebergs. A mesma expedição de 8 dias, uma semana antes.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Cabine Deluxe Veranda</div><div class="stars" style="font-size:11pt;letter-spacing:.06em">Navio boutique · até 88 hóspedes · 2019</div></div>
+      <div class="rows">
+        <div><div class="k">Cabine</div><div class="v">22 m² com varanda privativa e área de estar</div></div>
+        <div><div class="k">Cama</div><div class="v">Duas de solteiro que formam uma cama king size</div></div>
+        <div><div class="k">Expedição</div><div class="v">MAG25 · 20/02 a 27/02/2027</div></div>
+        <div><div class="k">Disponibilidade</div><div class="v">Cabines disponíveis nesta categoria</div></div>
+      </div>
+    </div>
+    <div class="inline-photo" style="background-image:url('img/explorer-cabine.jpg');height:80mm"></div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 06 PUNTA ARENAS -->
+<section class="page">
+  <div class="dest-hd"><div class="city">Punta Arenas · Chile</div><div class="no">4</div></div>
+  <div class="goldbar"></div>
+  <div class="dest-photo" style="background:url('img/explorers-house.jpg') center 60%/cover"><div class="cap">Explorers House</div></div>
+  <div class="body">
+    <p class="dest-text">Punta Arenas, à beira do Estreito de Magalhães, é a porta de entrada da expedição. Na chegada, vocês têm uma noite tranquila antes do início do programa. No dia 1, a Antarctica21 recebe o grupo na Explorers House, seu centro de expedições de mais de 2.000 m², com lounges, biblioteca e auditório. Ali acontecem o briefing, a entrega das botas impermeáveis e o jantar de boas-vindas. No dia seguinte, o voo para a Antártida.</p>
+    <div class="hotel-card">
+      <div class="top"><div class="name">Hotel Cabo de Hornos</div><div class="stars">★★★★</div></div>
+      <div class="rows">
+        <div><div class="k">Quarto</div><div class="v">Duplo</div></div>
+        <div><div class="k">Plano</div><div class="v">Café da manhã</div></div>
+        <div><div class="k">Endereço</div><div class="v">Plaza Muñoz Gamero, 1025 · Punta Arenas</div></div>
+        <div><div class="k">Noites</div><div class="v">3 noites: chegada, dia 1 e retorno da Antártida</div></div>
+      </div>
+    </div>
+    <div class="inline-photo" style="background-image:url('img/cabo-de-hornos.jpg');height:75mm"></div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 07 ROTEIRO -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Roteiro</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Dia a dia</div>
+    <h2 class="h2">Roteiro</h2>
+    <div class="day"><div class="day-h">Chegada | São Paulo → Punta Arenas | 26/02 · 19/02</div><div class="day-t">Voo de Guarulhos com conexão em Santiago. Chegada a Punta Arenas à noite, traslado e hospedagem no Hotel Cabo de Hornos. Chegar um dia antes garante folga para o prazo da expedição, que exige estar em Punta Arenas até as 14h do dia 1.</div></div>
+    <div class="day"><div class="day-h">Dia 01 | Punta Arenas | 27/02 · 20/02</div><div class="day-t">Manhã livre para conhecer a cidade e o Estreito de Magalhães. À tarde, briefing da expedição e jantar de boas-vindas com o grupo na Explorers House. Noite no Hotel Cabo de Hornos.</div></div>
+    <div class="day"><div class="day-h">Dia 02 | Punta Arenas → Antártida | 28/02 · 21/02</div><div class="day-t">Voo de cerca de 2 horas até a Ilha Rei George, nas Shetlands do Sul. Embarque no navio já na Antártida e primeiras horas de navegação entre icebergs.</div></div>
+    <div class="day"><div class="day-h">Dias 03 a 06 | Península Antártica | 01/03 a 04/03 · 22/02 a 25/02</div><div class="day-t">Navegação entre as Ilhas Shetland do Sul e a costa oeste da Península Antártica, por fiordes cobertos de gelo e entre icebergs. Desembarques diários de Zodiac com guias polares para visitar colônias de pinguins, observar focas e baleias e caminhar na neve. À noite, palestras a bordo e jantar com vista.</div></div>
+    <div class="day"><div class="day-h">Dia 07 | Antártida → Punta Arenas | 05/03 · 26/02</div><div class="day-t">Retorno à Ilha Rei George e voo de volta a Punta Arenas. Traslado e noite no Hotel Cabo de Hornos (jantar livre).</div></div>
+    <div class="day"><div class="day-h">Dia 08 | Punta Arenas → São Paulo | 06/03 · 27/02</div><div class="day-t">Café da manhã e traslado ao aeroporto. Voo via Santiago com destino a Guarulhos (na opção 1, chegada na madrugada de 07/03).</div></div>
+    <div class="eyebrow" style="margin-top:6mm">Aéreo · Opção 1 · Econômica Premium LATAM</div>
+    <table class="fl">
+      <tr><th>Voo</th><th>Data</th><th>Trecho</th><th>Saída</th><th>Chegada</th></tr>
+      <tr><td class="n">LA 8154</td><td>26/02</td><td>São Paulo (GRU) → Santiago (SCL)</td><td>10h40</td><td>14h55</td></tr>
+      <tr><td class="n">LA 93</td><td>26/02</td><td>Santiago (SCL) → Punta Arenas (PUQ)</td><td>19h25</td><td>22h50</td></tr>
+      <tr><td class="n">LA 312</td><td>06/03</td><td>Punta Arenas (PUQ) → Santiago (SCL), 1 parada</td><td>17h13</td><td>21h59</td></tr>
+      <tr><td class="n">LA 8055</td><td>07/03</td><td>Santiago (SCL) → São Paulo (GRU)</td><td>01h10</td><td>05h10</td></tr>
+    </table>
+    <div class="val-note" style="margin-top:3mm">Bagagem: 1 mala despachada por pessoa. No voo fretado para a Antártida o limite é de 25 kg por pessoa (20 kg despachados + 5 kg de mão).</div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 08 VALORES -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Valores</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Investimento</div>
+    <h2 class="h2">Valores</h2>
+    <div class="val-note">*Valores por pessoa, em dólares americanos (USD), para 2 adultos em cabine dupla</div>
+    <table class="vt">
+      <tr><th>Por pessoa</th><th>Opção 1<small>27/02 a 06/03 · Discoverer</small></th><th>Opção 2<small>20/02 a 27/02 · Explorer</small></th></tr>
+      <tr><td>Expedição Classic Antarctica Air-Cruise<small>8 dias · cabine Deluxe Veranda</small></td><td>USD 23.795,00</td><td>USD 25.495,00</td></tr>
+      <tr><td>Noite de chegada em Punta Arenas<small>Hotel Cabo de Hornos + traslado</small></td><td>USD 190,00</td><td>USD 190,00</td></tr>
+      <tr><td>Aéreo internacional LATAM<small>Econômica Premium · GRU–PUQ–GRU via Santiago</small></td><td>USD 1.333,71</td><td>Sob consulta</td></tr>
+      <tr class="tot"><td>TOTAL POR PESSOA</td><td>USD 25.318,71</td><td>USD 25.685,00 <small style="color:rgba(255,255,255,.6);font-size:8.5pt">+ aéreo</small></td></tr>
+      <tr><td>Total do casal</td><td>USD 50.637,42</td><td>USD 51.370,00 + aéreo</td></tr>
+      <tr class="brl"><td>Equivalente em reais por pessoa</td><td>R$ 149.380,39</td><td>R$ 151.541,50 + aéreo</td></tr>
+      <tr class="brl"><td>Equivalente em reais do casal</td><td>R$ 298.760,78</td><td>R$ 303.083,00 + aéreo</td></tr>
+    </table>
+    <div class="pix">
+      <div><b>Pagamento à vista via PIX</b><br>Preços válidos para pagamento à vista via PIX.</div>
+      <div><b>Parcelamento</b><br>Para parcelamento, consulte-nos.</div>
+    </div>
+    <div class="box">
+      <h4>Opcionais na Antártida</h4>
+      <p>Caiaque no mar: USD 995 por pessoa, sujeito a disponibilidade, com exigência de experiência prévia, saber nadar e entender inglês. Caminhada com raquetes de neve: USD 85 por pessoa por saída, reservada a bordo, sem necessidade de experiência.</p>
+    </div>
+    <div class="val-fx">Cotação 22/12 · Dólar = 5,90<br>*Nada reservado, apenas cotado. Valores e disponibilidade sujeitos a confirmação no momento da reserva.</div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+<!-- 09 CONDIÇÕES -->
+<section class="page">
+  <div class="hd"><div class="logo">LUSATRAVEL</div><div class="tag">Condições</div></div>
+  <div class="goldbar"></div>
+  <div class="body">
+    <div class="eyebrow">Importante</div>
+    <h2 class="h2">Condições e Observações</h2>
+    <div class="two">
+      <div>
+        <div class="cond"><div class="cond-h">Inclui</div><div class="cond-t"><ul>
+          <li>Expedição de 8 dias e 7 noites, 5 delas a bordo</li>
+          <li>Voo Punta Arenas ⇄ Ilha Rei George</li>
+          <li>3 noites no Hotel Cabo de Hornos com café da manhã</li>
+          <li>Jantar de boas-vindas na Explorers House</li>
+          <li>Traslados em Punta Arenas</li>
+          <li>Café, almoço e jantar a bordo, com vinho, cerveja e refrigerante nas refeições</li>
+          <li>Café, chá, água e snacks à vontade a bordo</li>
+          <li>Todos os desembarques guiados e palestras</li>
+          <li>Empréstimo de botas impermeáveis</li>
+          <li>Internet premium Starlink (voucher de 20 GB)</li>
+          <li>Taxa IAATO e plano de contingência climática</li>
+          <li>Aéreo LATAM em Econômica Premium (opção 1)</li>
+        </ul></div></div>
+        <div class="cond"><div class="cond-h">Não inclui</div><div class="cond-t"><ul>
+          <li>Seguro-viagem (obrigatório, ver ao lado)</li>
+          <li>Jantar em Punta Arenas na noite de retorno</li>
+          <li>Bebidas do bar a bordo</li>
+          <li>Gorjetas</li>
+          <li>Jaqueta de expedição (vendida à parte)</li>
+          <li>Opcionais e despesas pessoais</li>
+        </ul></div></div>
+      </div>
+      <div>
+        <div class="cond"><div class="cond-h">Seguro obrigatório</div><div class="cond-t">Seguro médico com cobertura de doenças preexistentes e evacuação aeromédica é exigido pela operadora. Recomendamos cobertura mínima de USD 100.000, incluindo cancelamento e alteração de voos.</div></div>
+        <div class="cond"><div class="cond-h">Clima e contingência</div><div class="cond-t">O voo para a Antártida depende do tempo. Se atrasar, a hospedagem e as refeições em Punta Arenas ficam por conta da operadora. Se até as 14h do dia 4 não for possível voar, a viagem é interrompida e o valor da expedição é devolvido integralmente. Na volta, se o voo atrasar, o grupo aguarda a bordo; eventuais custos de remarcação do aéreo são do passageiro.</div></div>
+        <div class="cond"><div class="cond-h">Pagamento e cancelamento</div><div class="cond-t">Por estarmos a menos de 120 dias do embarque, a reserva exige pagamento integral. Em caso de cancelamento pelo passageiro, o reembolso da expedição segue a política da operadora:
+          <table class="ctab">
+            <tr><td>119 a 90 dias antes</td><td>10% do valor pago</td></tr>
+            <tr><td>89 a 60 dias antes</td><td>7,5% do valor pago</td></tr>
+            <tr><td>59 a 30 dias antes</td><td>5% do valor pago</td></tr>
+            <tr><td>Menos de 30 dias</td><td>Sem reembolso</td></tr>
+          </table></div></div>
+        <div class="cond"><div class="cond-h">Lembre-se</div><div class="cond-t">É obrigatório estar em Punta Arenas até as 14h do dia 1. Brasileiros entram no Chile com passaporte válido ou RG emitido há menos de 10 anos.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">
+    <a href="mailto:atendimentolusatravel@gmail.com">atendimentolusatravel@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://wa.me/5541991896076">+55 41 99189-6076</a>
+  </div>
+</section>
+
+</body>
+</html>
