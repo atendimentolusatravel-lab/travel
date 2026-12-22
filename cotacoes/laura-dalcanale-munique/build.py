@@ -2,7 +2,7 @@
 """Gera src/index.html — Munique · Laura Dalcanale · 5 pessoas (quarto duplo + quarto triplo) · 28 a 30/12/2026.
 
 Fonte: tabela de hotéis enviada pela agência em 22/12/2026 (valores em BRL por quarto, estadia de 2 noites, sem café).
-Viagem nova, só hospedagem (usuário, 22/12/2026). Arthotel é da Laura (confirmado; R$ 2.910 por quarto). AdvaStay acrescentado em 22/12/2026 (1.570 + 3.273).
+Viagem nova, só hospedagem (usuário, 22/12/2026). Arthotel é da Laura (confirmado; R$ 2.910 por quarto). AdvaStay acrescentado em 22/12/2026 (1.570 + 3.273); fotos sem café e sem cozinha, a pedido (3 de quarto).
 Forma de pagamento: perguntada e não respondida — a página diz "a confirmar".
 Fotos: Tripadvisor e Booking.com. Bayers: só 5 fotos disponíveis (sem banheiro e sem café). Arthotel: sem foto de banheiro.
 """
