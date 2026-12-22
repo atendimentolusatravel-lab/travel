@@ -27,22 +27,22 @@ def brl(x):
 
 # (chave, nome, classificação, endereço/local, nota, duplo, triplo, desc duplo, desc triplo, texto, n fotos)
 HOTEIS = [
-    ("euro", "Eurostars Grand Central", "4★", "Arnulfstraße 35 · Maxvorstadt", "8,8 no Booking",
+    ("euro", "Eurostars Grand Central", "4★", "Arnulfstraße 35 · Maxvorstadt", "Tripadvisor 4,2/5 (1.824 avaliações) · Booking 8,8",
      D("1732"), D("2769"),
      "Standard Double or Twin · 1 cama king", "Triple Room · 1 cama king + 1 cama de solteiro",
      "Hotel moderno a cerca de 800 m da estação central (Hauptbahnhof), com piscina coberta, sauna e academia. "
      "Bom ponto de partida para o centro histórico e para os trens que saem da estação.", 6),
-    ("bayers", "Bayer's Boardinghouse &amp; Hotel", "apart-hotel", "Schwanthalerstraße 45 · Ludwigsvorstadt", "8,1 no Booking",
+    ("bayers", "Bayer's Boardinghouse &amp; Hotel", "4★ · apart-hotel", "Schwanthalerstraße 45 · Ludwigsvorstadt", "Tripadvisor 4,0/5 (89 avaliações) · Booking 8,1",
      D("2771"), D("2771"),
      "Standard One Bedroom Apartment · 1 cama king", "Standard Apartment · 1 cama queen + sofá-cama",
      "Apartamentos com cozinha completa, a cerca de 260 m da estação central e 10 minutos a pé da Marienplatz. "
      "Boa opção para a família ter mais espaço e preparar refeições.", 5),
-    ("adva", "AdvaStay by KING's", "apart-hotel", "Dachauer Straße 12 · Maxvorstadt", "8,5 no Booking",
+    ("adva", "AdvaStay by KING's", "4★ · apart-hotel", "Dachauer Straße 12 · Maxvorstadt", "Tripadvisor 4,4/5 (234 avaliações) · Booking 8,5",
      D("1570"), D("3273"),
      "Comfort Double Room", "Superior Triple · 1 cama king + 1 cama de solteiro",
      "Apart-hotel a 150 m da estação central, com quartos de kitchenette (o uso da cozinha é cobrado à parte) e terraço na cobertura. "
      "O check-in é feito em totens de autoatendimento no lobby, sem recepção tradicional. Há uma obra em andamento perto do hotel.", 6),
-    ("art", "Arthotel Munich", "3★ superior", "Paul-Heyse-Straße 10 · Ludwigsvorstadt", "8,4 no Booking",
+    ("art", "Arthotel Munich", "3★ superior", "Paul-Heyse-Straße 10 · Ludwigsvorstadt", "Tripadvisor 4,2/5 (1.681 avaliações) · Booking 8,4",
      D("2910"), D("2910"),
      "Standard Quadruple Room · 2 camas de solteiro + 1 sofá-cama de casal",
      "Standard Triple Room · 2 camas de solteiro + 1 sofá-cama de casal",
@@ -86,7 +86,7 @@ def card(n, h):
 
 cards = "\n".join(card(i, h) for i, h in enumerate(HOTEIS, 1))
 linhas = "\n".join(
-    f'      <tr><td><b>Opção {i} · {h[1]}</b><div class="rm">{h[2]}</div></td><td>duplo {brl(h[5])} + triplo {brl(h[6])}</td>'
+    f'      <tr><td><b>Opção {i} · {h[1]}</b><div class="rm">{h[2]} · {h[4].split(" (")[0]}</div></td><td>duplo {brl(h[5])} + triplo {brl(h[6])}</td>'
     f'<td class="v">{brl(h[5] + h[6])}<div class="rm">{brl(q((h[5] + h[6]) / PESSOAS))} por pessoa</div></td></tr>'
     for i, h in enumerate(HOTEIS, 1))
 menor = HOTEIS[0][5] + HOTEIS[0][6]
