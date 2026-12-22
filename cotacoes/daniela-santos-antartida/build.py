@@ -201,7 +201,7 @@ html = f"""<!DOCTYPE html>
 <body>
 <div class="page">
 
-  <div class="brandbar"><img src="img/logo-green.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'"></div>
+  <div class="brandbar"><img class="brandlogo" src="img/logo-green.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'"></div>
 
   <header class="hero">
     <div class="eyebrow">Cotação para sua viagem</div>
