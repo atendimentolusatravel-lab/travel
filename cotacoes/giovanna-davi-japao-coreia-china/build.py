@@ -46,7 +46,11 @@ CSS = (ROOT / "style.part.html").read_text().replace(
     "td .sub{display:block;font-size:.74rem;color:var(--muted);font-weight:400}\n"
     ".part{margin-top:44px;padding-top:18px;border-top:2px solid var(--green)}\n"
     ".part .eyebrow{display:block;margin-bottom:6px}.part h3{font-size:1.45rem;font-weight:700}\n"
-    ".part p{font-size:.88rem;color:var(--muted);margin-top:6px}\n</style>")
+    ".part p{font-size:.88rem;color:var(--muted);margin-top:6px}\n"
+    ".tag-c{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;"
+    "padding:2px 8px;margin-left:5px;white-space:nowrap;color:#8a6d1f;background:#fbf3e6;border:1px solid #e9d7b3}\n"
+    ".hextra{margin-top:10px;font-size:.84rem;color:var(--muted)}.hextra li{margin:3px 0 3px 18px}\n"
+    ".nophoto{margin-top:14px;background:#f4f5ef;border-radius:8px;padding:12px 14px;font-size:.8rem;color:var(--muted)}\n</style>")
 exec((ROOT / "prune.part.py").read_text())
 
 FOTOS = {}
@@ -64,6 +68,7 @@ DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 MES = {5: "Mai", 6: "Jun"}
 Q = '<span class="tag-q">cotado</span>'
 S = '<span class="tag-s">sugestão</span>'
+C = '<span class="tag-c">a cotar</span>'
 
 BLDG = ('<span class="bldg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
         '<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/></svg></span>')
@@ -99,7 +104,9 @@ TL = [
     ("Xangai", "China", "30/05 – 02/06 · voo Jeju–Xangai · 1h30", 3),
     ("Pequim", "China", "02 – 05/06 · trem-bala · 4h30", 3),
     ("Chengdu", "China", "05 – 08/06 · voo Pequim–Chengdu · 3h · bate-volta a Chongqing", 3),
-    ("Hong Kong", "China", "08 – 12/06 · voo Chengdu–Hong Kong · 2h40 · saída 12/06 às 19:40", 4),
+    ("Zhangjiajie", "China", "08 – 09/06 · voo Chengdu–Zhangjiajie · hotel e voo a cotar", 1),
+    ("Furong Town", "China", "09 – 10/06 · carro até Furong, cerca de 1h30 · quarto com vista para a cachoeira", 1),
+    ("Hong Kong", "China", "10 – 12/06 · trem-bala de Furong · a cotar · saída 12/06 às 19:40", 2),
 ]
 tl_html = "\n".join(
     f'      <div class="tl-item"><div class="tl-num">{i}</div><div><div class="tl-city">{c}</div>'
@@ -120,8 +127,8 @@ LOGICA = [
      "Uma mistura de 4★ e 5★ bem localizados, todos com café da manhã (exceto quando indicado), para vocês escolherem "
      "onde investir: a vista do Fuji, a ponte de Busan ou o luxo em Kyoto."),
     ("cal", "Calendário · dois festivais no caminho",
-     "Em Kyoto, o <b>Aoi Matsuri</b> no sábado 15/05, procissão em trajes da corte imperial. Em Hong Kong, as corridas "
-     "do <b>Dragon Boat</b>, previstas para 09/06."),
+     "Em Kyoto, o <b>Aoi Matsuri</b> no sábado 15/05, procissão em trajes da corte imperial. Em Hunan, as montanhas de "
+     "<b>Zhangjiajie</b> e a noite em <b>Furong Town</b>, a vila sobre a cachoeira."),
 ]
 logica_html = "\n".join(
     f'    <div class="svc">{ico(k)}<div><div class="t">{t}</div><div class="d">{d}</div></div><div class="dt"></div></div>'
@@ -164,7 +171,10 @@ PQ = [
         ("Chengdu e Chongqing", 3, ["Os pandas e a culinária de Sichuan, com aula de cozinha e hot pot.",
                                     "Chongqing, a cidade “cyberpunk”, a uma hora de trem-bala.",
                                     "Ópera com troca de máscaras e os bares de Jiuyanqiao."]),
-        ("Hong Kong e Shenzhen", 4, ["Corridas do Dragon Boat em 09/06 e o show de luzes sobre o porto.",
+        ("Zhangjiajie e Furong Town", 2, ["As montanhas de pedra que inspiraram o filme Avatar, no Parque Florestal de Zhangjiajie.",
+                                         "Furong Town, a vila milenar construída sobre uma cachoeira, iluminada à noite.",
+                                         "Uma noite em quarto com janela voltada para a cachoeira."]),
+        ("Hong Kong e Shenzhen", 2, ["O show de luzes sobre o porto e o Star Ferry.",
                                      "Shenzhen, a capital mundial do hardware, a 15 minutos de trem.",
                                      "Dim sum, Victoria Peak, Macau e um jantar de despedida com estrela Michelin."]),
     ]),
@@ -184,10 +194,9 @@ VOOS = [  # data, cia, de, para, cidade de, cidade para, saída, chegada, duraç
     ("27/05", "Korean Air", "GMP", "CJU", "Seul (Gimpo)", "Jeju", "11:20", "12:35", "1h15", "KE1113", 1909.04),
     ("30/05", "Juneyao Air", "CJU", "PVG", "Jeju", "Xangai (Pudong)", "11:45", "12:15", "1h30", "HO1376", 4185.02),
     ("05/06", "Air China", "PEK", "TFU", "Pequim (Capital)", "Chengdu (Shuangliu)", "11:00", "14:00", "3h", "CA4120", 5957.12),
-    ("08/06", "Air China", "TFU", "HKG", "Chengdu (Shuangliu)", "Hong Kong", "13:15", "15:55", "2h40", "CA427", 4677.38),
 ]
 VOOS_T = sum(v[10] for v in VOOS)
-assert close(VOOS_T, 16728.56)
+assert close(VOOS_T, 12051.18)
 air_html = "\n".join(
     f'    <div class="air"><div class="air-head"><div class="dir">{d} · voo direto · {du}</div>'
     f'<div class="route">{cd} → {cp}</div></div><div class="leg">'
@@ -196,8 +205,14 @@ air_html = "\n".join(
     f'<div class="pt"><div class="code">{b}</div><div class="tm">{cp.split(" (")[0]} · {d} {c}</div></div></div>'
     f'<div class="cls"><b>R$ {brl(val)}</b>2 adultos · 20 kg por pessoa</div></div></div>'
     for d, cia, a, b, cd, cp, s, c, du, vn, val in VOOS)
-air_html += (f'\n    <div class="pkg-note"><b>Total dos 4 voos internos: R$ {brl(VOOS_T)}</b> · PIX ou até 2x no cartão '
-             f'(2x de R$ {brl(VOOS_T / 2)}).</div>')
+air_html += (f'\n    <div class="air"><div class="air-head"><div class="dir">08/06 · {C}</div>'
+             f'<div class="route">Chengdu → Zhangjiajie</div></div><div class="leg">'
+             f'<div class="fl">Voo a cotar<b>TFU → DYG</b>Chengdu → Zhangjiajie (Hehua)</div>'
+             f'<div class="rt"><div class="pt"><div class="code">TFU</div><div class="tm">Chengdu · 08/06</div></div>{ARROW}'
+             f'<div class="pt"><div class="code">DYG</div><div class="tm">Zhangjiajie · 08/06</div></div></div>'
+             f'<div class="cls"><b>a cotar</b>2 adultos</div></div></div>')
+air_html += (f'\n    <div class="pkg-note"><b>Total dos 3 voos internos cotados: R$ {brl(VOOS_T)}</b> · PIX ou até 2x no cartão '
+             f'(2x de R$ {brl(VOOS_T / 2)}). O voo Chengdu → Zhangjiajie ainda está a cotar e fica fora do total.</div>')
 
 # ---------------------------------------------------------------- hotéis
 CAFE = "Café da manhã"
@@ -241,10 +256,23 @@ CIDADES = [
          nota="No centro de Chengdu, perto da Chunxi Road e do Taikoo Li, o centro gastronômico e noturno da cidade.",
          hoteis=[dict(slug="canopy-chengdu", valor="2.585", nome="Canopy by Hilton Chengdu City Centre", loc="Centro", st=4, regime=CAFE),
                  dict(slug="voco-chengdu", valor="2.795", nome="voco Chengdu Chunxi Road by IHG", loc="Chunxi Road", st=4, regime=CAFE)]),
-    dict(nome="Hong Kong", datas="08 – 12 JUN · 4 noites", noites=4,
+    dict(nome="Zhangjiajie", datas="08 – 09 JUN · 1 noite", noites=1, acotar=True,
+         nota="Uma noite perto do Parque Florestal de Zhangjiajie, para entrar cedo no parque no dia 09 antes de seguir para Furong Town. Hotel a cotar."),
+    dict(nome="Furong Town", datas="09 – 10 JUN · 1 noite", noites=1,
+         nota="Furong Town (Hunan) é uma vila milenar de casas de madeira construída sobre uma cachoeira, a cerca de 1h30 de Zhangjiajie. O quarto fica de frente para a queda d’água.",
+         hoteis=[dict(slug="tianquan-furong", valor="2.337,01", nome="Tianquan Inn · Furong Town Waterfall Branch",
+                      loc="Furong Town · vista para a cachoeira", st=3, regime="Café da manhã a confirmar", pag="a confirmar",
+                      quarto="Floral Shadows and Misty Moon · Comfort Double com vista para a cachoeira",
+                      extra=["1 cama queen · 40 m² · 2º andar · janela voltada para a cachoeira · Wi-Fi",
+                             "Traslado do hotel de/para a estação de trem de Furong Town",
+                             "Nota 9,5/10 · Excepcional, em 759 avaliações",
+                             "Cancelamento grátis até 07/06/2027, às 23:00",
+                             "Check-in a partir das 14:00 · check-out até as 12:00"])]),
+    dict(nome="Hong Kong", datas="10 – 12 JUN · 2 noites", noites=2,
          nota="Em Kowloon, perto do Star Ferry e do trem de alta velocidade para Shenzhen. Late check-out no dia 12, com voo às 19:40.",
-         hoteis=[dict(slug="ic-grand-stanford", valor="6.045", nome="InterContinental Grand Stanford Hong Kong by IHG", loc="Tsim Sha Tsui East · Kowloon", st=5, regime=CAFE),
-                 dict(slug="mondrian-hk", valor="6.950", nome="Mondrian Hong Kong", loc="Tsim Sha Tsui · Kowloon", st=5, regime=CAFE)]),
+         alerta="Com a parada em Zhangjiajie e Furong, Hong Kong passa de 4 para 2 noites. Os valores acima são proporcionais à tarifa de 4 noites cotada em 06/11 e serão reconfirmados para as novas datas.",
+         hoteis=[dict(slug="ic-grand-stanford", valor="3.022,50", nome="InterContinental Grand Stanford Hong Kong by IHG", loc="Tsim Sha Tsui East · Kowloon", st=5, regime=CAFE),
+                 dict(slug="mondrian-hk", valor="3.475,00", nome="Mondrian Hong Kong", loc="Tsim Sha Tsui · Kowloon", st=5, regime=CAFE)]),
 ]
 SUBS = []
 
@@ -260,28 +288,36 @@ def card(h, i, noites):
         st = ' style="object-position:center top"' if pos == "top" else ""
         return f'<img src="{u}" alt="{h["nome"]}" loading="lazy" referrerpolicy="no-referrer"{st}>'
     imgs = "".join(img(u) for u in urls)
+    gal = (f'<div class="hgal">{imgs}</div>' if imgs else
+           '<div class="nophoto">Fotos do hotel em atualização.</div>')
+    pag = (f'<div class="parc">pagamento {h["pag"]}</div>' if h.get("pag") else
+           f'<div class="parc">ou {parc(num(h["valor"]), 10)} sem juros</div>')
+    extra = ('<ul class="hextra">' + "".join(f"<li>{x}</li>" for x in h["extra"]) + "</ul>") if h.get("extra") else ""
+    bf = "Café da manhã" if h["regime"] == CAFE else ("Café a confirmar" if "confirmar" in h["regime"] else "Café à parte")
     return (f'        <div class="hotel"><div class="hotel-top"><div class="hotel-name">{BLDG}<span>'
             f'<span class="opt">Opção {i:02d}</span><br>{h["nome"]} <span class="loc2">· {h["loc"]}</span></span></div>'
             f'<div class="hotel-price"><div class="v">R$ {h["valor"]}</div>'
             f'<div class="u">2 adultos · {noites} noite{"s" if noites > 1 else ""}</div>'
-            f'<div class="parc">ou {parc(num(h["valor"]), 10)} sem juros</div></div></div>'
-            f'<div class="hgal">{imgs}</div><div class="hotel-room"><b>Quarto de casal</b> · {h["regime"]}</div>'
-            f'<span class="bf">{"Café da manhã" if h["regime"] == CAFE else "Café à parte"}</span></div>')
+            f'{pag}</div></div>'
+            f'{gal}<div class="hotel-room"><b>{h.get("quarto", "Quarto de casal")}</b> · {h["regime"]}</div>{extra}'
+            f'<span class="bf">{bf}</span></div>')
 
 
 hoteis_html = "\n".join(
-    f'    <div class="city-block">\n      <div class="city-head"><h3>{c["nome"]}</h3><span class="dates">{c["datas"]}</span></div>\n'
-    f'      <div class="hgrid">\n' + "\n".join(card(h, i, c["noites"]) for i, h in enumerate(c["hoteis"], 1))
-    + f'\n      </div>\n      <p class="note">{c["nota"]}</p>'
-    + (f'\n      <div class="tnote">{c["alerta"]}</div>' if c.get("alerta") else "") + "\n    </div>"
+    f'    <div class="city-block">\n      <div class="city-head"><h3>{c["nome"]}{" " + C if c.get("acotar") else ""}</h3><span class="dates">{c["datas"]}</span></div>\n'
+    + (f'      <p class="note">{c["nota"]}</p>\n    </div>' if c.get("acotar") else
+       f'      <div class="hgrid">\n' + "\n".join(card(h, i, c["noites"]) for i, h in enumerate(c["hoteis"], 1))
+       + f'\n      </div>\n      <p class="note">{c["nota"]}</p>'
+       + (f'\n      <div class="tnote">{c["alerta"]}</div>' if c.get("alerta") else "") + "\n    </div>")
     for c in CIDADES)
-N_HOTEIS = sum(len(c["hoteis"]) for c in CIDADES)
+CIDADES_Q = [c for c in CIDADES if not c.get("acotar")]
+N_HOTEIS = sum(len(c["hoteis"]) for c in CIDADES_Q)
 assert sum(c["noites"] for c in CIDADES) == 35
 MITSUI = "mitsui-kyoto"
-HMIN = sum(min(num(h["valor"]) for h in c["hoteis"]) for c in CIDADES)
-HMAX = sum(max(num(h["valor"]) for h in c["hoteis"] if h["slug"] != MITSUI) for c in CIDADES)
-HMAX_M = sum(max(num(h["valor"]) for h in c["hoteis"]) for c in CIDADES)
-assert (HMIN, HMAX, HMAX_M) == (53880, 69540, 88323), (HMIN, HMAX, HMAX_M)
+HMIN = sum(min(num(h["valor"]) for h in c["hoteis"]) for c in CIDADES_Q)
+HMAX = sum(max(num(h["valor"]) for h in c["hoteis"] if h["slug"] != MITSUI) for c in CIDADES_Q)
+HMAX_M = sum(max(num(h["valor"]) for h in c["hoteis"]) for c in CIDADES_Q)
+assert close(HMIN, 53880 - 6045 + 3022.5 + 2337.01) and close(HMAX, 69540 - 6950 + 3475 + 2337.01), (HMIN, HMAX, HMAX_M)
 
 # ---------------------------------------------------------------- trens e traslados
 TRENS = [  # data, trecho, detalhe, horário, valor (2 adultos), nº de trechos, obs. do valor
@@ -305,8 +341,10 @@ trens_rows = "\n".join(
     for d, t, det, h, v, _, ob in TRENS)
 trens_rows += ('\n      <tr><td><b>Kawaguchiko → Mishima</b><span class="sub">14/05</span></td>'
                '<td>Táxi local reservado pelo hotel</td><td class="v">cerca de 1h</td><td class="v">pago no local</td></tr>')
+trens_rows += (f'\n      <tr><td><b>Furong Town → Hong Kong West Kowloon</b><span class="sub">10/06</span></td>'
+               f'<td>Trem-bala via Huaihua Sul e Guangzhou Sul, com conexões</td><td class="v">horário a definir</td><td class="v">{C}</td></tr>')
 trens_rows += (f'\n      <tr class="total-row"><td colspan="3"><b>Total dos trens · {N_TRECHOS} trechos</b></td>'
-               f'<td class="v">R$ {brl(TRENS_T)}<span class="sub">com executiva Xangai–Pequim: R$ {brl(TRENS_TX)}</span></td></tr>')
+               f'<td class="v">R$ {brl(TRENS_T)}<span class="sub">com executiva Xangai–Pequim: R$ {brl(TRENS_TX)} · sem o trecho a cotar</span></td></tr>')
 
 TRANSFERS = [  # data, trecho, veículo, valor, obs
     ("07/05", "Tóquio · aeroporto → hotel", "Business MPV · chegada 23:55", 460, "chegando por Narita: R$ 790,00"),
@@ -318,16 +356,19 @@ TRANSFERS = [  # data, trecho, veículo, valor, obs
     ("05/06", "Pequim · hotel → aeroporto Capital", "Economy Sedan", 140, ""),
     ("05/06", "Chengdu · aeroporto → hotel", "Economy Sedan", 170, ""),
     ("08/06", "Chengdu · hotel → aeroporto", "Economy Sedan", 170, ""),
-    ("08/06", "Hong Kong · aeroporto → hotel", "Business Sedan", 290, ""),
     ("12/06", "Hong Kong · hotel → aeroporto", "Business Sedan · voo às 19:40", 275, ""),
 ]
 TRANSF_T = sum(t[3] for t in TRANSFERS)
-assert TRANSF_T == 3585
+assert TRANSF_T == 3295
 transf_rows = "\n".join(
     f'      <tr><td><b>{t}</b><span class="sub">{d}</span></td><td>{vei}</td>'
     f'<td class="v">R$ {brl(v)}' + (f'<span class="sub">{ob}</span>' if ob else "") + '</td></tr>'
     for d, t, vei, v, ob in TRANSFERS)
-transf_rows += (f'\n      <tr class="total-row"><td colspan="2"><b>Total dos {len(TRANSFERS)} transfers</b></td>'
+TRANSF_Q = [("08/06", "Zhangjiajie · aeroporto → hotel"), ("09/06", "Zhangjiajie → Furong Town · cerca de 1h30"),
+            ("10/06", "Hong Kong · estação West Kowloon → hotel")]
+transf_rows += "".join(f'\n      <tr><td><b>{t}</b><span class="sub">{d}</span></td><td>a definir</td><td class="v">{C}</td></tr>'
+                       for d, t in TRANSF_Q)
+transf_rows += (f'\n      <tr class="total-row"><td colspan="2"><b>Total dos {len(TRANSFERS)} transfers cotados</b></td>'
                 f'<td class="v">R$ {brl(TRANSF_T)}</td></tr>')
 
 # ---------------------------------------------------------------- passeios
@@ -351,7 +392,6 @@ PASSEIOS = [
         ("guide", "03/06", 2569.5, "Grande Muralha em Mutianyu com guia", "Teleférico na subida e tobogã na descida."),
         ("guide", "04/06", 2569.5, "Cidade Proibida e Templo do Céu com guia", "Ingresso nominal reservado antes, Praça da Paz Celestial e o pôr do sol no Parque Jingshan."),
         ("food", "06/06", 1326.2, "Aula de culinária sichuanesa · 4h", "Mercado de especiarias, pausa para o chá e macarrão Dan Dan com um chef, em cozinha profissional. Receitas e lembrança inclusas."),
-        ("guide", "09/06", 3997.0, "Hong Kong com guia · Dragon Boat", "Corridas de barcos-dragão em Stanley, dim sum e Victoria Peak no fim da tarde."),
     ]),
 ]
 pas_html = ""
@@ -362,7 +402,7 @@ for pais, itens in PASSEIOS:
                      f'<div class="dt">{d}<br><span style="color:var(--green)">R$ {brl(v)}</span></div></div>\n')
 N_PASSEIOS = sum(len(i) for _, i in PASSEIOS)
 PASS_T = sum(p[2] for _, i in PASSEIOS for p in i)
-assert close(PASS_T, 33769.09), PASS_T
+assert close(PASS_T, 29772.09), PASS_T
 pas_html += (f'    <div class="pkg-note"><b>Total de guias, motorista e experiências: R$ {brl(PASS_T)}</b> · até 6x '
              f'({parc(PASS_T, 6)}) ou 10% de desconto no PIX. Nos dias com guia particular, o valor é do guia para o dia; '
              f'ingressos e refeições do roteiro são confirmados na reserva.</div>\n')
@@ -445,10 +485,17 @@ PARTES = [
         ((6, 7), "Chongqing", "Bate-volta a Chongqing", [f"Manhã livre em Chengdu {S}",
                                                          f"Trem-bala em primeira classe às 13:16, chegada às 14:31; volta às 21:14, chegada às 22:36 {Q}",
                                                          f"Monotrilho de Liziba, mirantes dos rios Yangtzé e Jialing, hot pot original e Hongyadong iluminado {S}"]),
-        ((6, 8), "Chengdu → Hong Kong", "Voo para Hong Kong", [f"Transfers privativos hotel → aeroporto em Chengdu e aeroporto → hotel em Hong Kong {Q}", f"Voo direto Air China às 13:15, chegada a Hong Kong às 15:55 {Q}",
-                                                               f"Star Ferry e o show de luzes Symphony of Lights às 20h {S}"]),
-        ((6, 9), "Hong Kong", "Dragon Boat", [f"Dia com guia: corridas de barcos-dragão em Stanley, dim sum e Victoria Peak {Q}", f"Noite no Soho e em Lan Kwai Fong {S}"]),
-        ((6, 10), "Hong Kong", "Dia livre", [f"Compras ou bate-volta a Macau pela ponte sobre o mar {S}"]),
+        ((6, 8), "Chengdu → Zhangjiajie", "Voo para Zhangjiajie", [f"Transfer privativo do hotel ao aeroporto em Chengdu {Q}",
+                                                                   f"Voo Chengdu → Zhangjiajie {C}", f"Transfer do aeroporto ao hotel {C}",
+                                                                   f"Noite em Zhangjiajie, hotel {C}"]),
+        ((6, 9), "Zhangjiajie → Furong", "Avatar e a vila da cachoeira", [f"Manhã no Parque Florestal de Zhangjiajie, as montanhas de pedra que inspiraram Avatar {S}",
+                                                                         f"Carro até Furong Town, cerca de 1h30 {C}",
+                                                                         f"Noite no Tianquan Inn, em quarto de frente para a cachoeira {Q}",
+                                                                         f"Vila iluminada à noite sobre a queda d’água {S}"]),
+        ((6, 10), "Furong → Hong Kong", "Trem-bala para Hong Kong", [f"Manhã em Furong Town e traslado do hotel à estação {Q}",
+                                                                    f"Trem-bala até Hong Kong West Kowloon, com conexões em Huaihua e Guangzhou {C}",
+                                                                    f"Transfer da estação ao hotel {C}",
+                                                                    f"Star Ferry e o show de luzes Symphony of Lights às 20h {S}"]),
         ((6, 11), "Shenzhen", "Bate-volta a Shenzhen", [f"Trem-bala em primeira classe às 09:28, chegada às 09:46; volta às 18:30, chegada às 18:48 {Q}",
                                                         f"Huaqiangbei, loja-conceito da DJI e showrooms de carros elétricos {S}",
                                                         "Shenzhen fica na China continental: levem o passaporte, a ida conta como nova entrada no país",
@@ -505,12 +552,19 @@ FIXOS = NAVIO + VOOS_T + TRANSF_T + PASS_T
 TOT_MIN = HMIN + FIXOS + TRENS_T + SEG_MIN
 TOT_MAX = HMAX + FIXOS + TRENS_TX + SEG_MAX
 TOT_MAX_M = HMAX_M + FIXOS + TRENS_TX + SEG_MAX
-assert close(TOT_MIN, 128201.73) and close(TOT_MAX, 147413.36) and close(TOT_MAX_M, 166196.36), (TOT_MIN, TOT_MAX, TOT_MAX_M)
+assert close(TOT_MIN, 118551.86) and close(TOT_MAX, 137310.99) and close(TOT_MAX_M, 156093.99), (TOT_MIN, TOT_MAX, TOT_MAX_M)
+
+def _hsub(h):
+    return "café da manhã" if h["regime"] == CAFE else ("café a confirmar" if "confirmar" in h["regime"] else "café à parte")
+
 
 hotel_rows = "\n".join(
-    f'      <tr class="sec-row"><td colspan="2">{c["nome"]} · {c["noites"]} noite{"s" if c["noites"] > 1 else ""} · escolher 1</td></tr>\n'
-    + "\n".join(f'      <tr><td><b>{h["nome"]}</b><span class="sub">{"café da manhã" if h["regime"] == CAFE else "café à parte"}</span></td>'
-                f'<td class="v">R$ {h["valor"]}<span class="sub">{parc(num(h["valor"]), 10)}</span></td></tr>' for h in c["hoteis"])
+    (f'      <tr class="sec-row"><td colspan="2">{c["nome"]} · 1 noite</td></tr>\n'
+     f'      <tr><td><b>Hotel em Zhangjiajie</b><span class="sub">08/06</span></td><td class="v">{C}</td></tr>')
+    if c.get("acotar") else
+    f'      <tr class="sec-row"><td colspan="2">{c["nome"]} · {c["noites"]} noite{"s" if c["noites"] > 1 else ""}{" · escolher 1" if len(c["hoteis"]) > 1 else ""}</td></tr>\n'
+    + "\n".join(f'      <tr><td><b>{h["nome"]}</b><span class="sub">{_hsub(h)}</span></td>'
+                f'<td class="v">R$ {h["valor"]}<span class="sub">{"pagamento " + h["pag"] if h.get("pag") else parc(num(h["valor"]), 10)}</span></td></tr>' for h in c["hoteis"])
     for c in CIDADES)
 seg_rows = "\n".join(f'      <tr><td><b>{n}</b><span class="sub">36 dias · 21 coberturas · {d}</span></td>'
                       f'<td class="v">R$ {brl(v)}<span class="sub">{parc(v, 6)}</span></td></tr>' for n, d, v in SEGURO)
@@ -524,9 +578,9 @@ CHIP = ('<div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none"
 chips = "\n      ".join(CHIP.format(svg=ICON[k], n=n, t=t) for k, n, t in [
     ("pin", "3", "Países · Japão, Coreia do Sul e China"),
     ("moon", "36", "Noites"),
-    ("bed", "11", "Cidades"),
+    ("bed", "13", "Cidades"),
     ("ship", "1", "Noite de navio"),
-    ("plane", "4", "Voos internos"),
+    ("plane", str(len(VOOS) + 1), "Voos internos"),
     ("train", str(N_TRECHOS), "Trechos de trem"),
     ("guide", str(N_PASSEIOS), "Passeios"),
 ])
@@ -553,7 +607,7 @@ html = f"""<!DOCTYPE html>
     <div class="eyebrow">Cotação para sua viagem</div>
     <h1>JAPÃO, COREIA <span class="amp">&amp;</span> CHINA</h1>
     <div class="accent-line"></div>
-    <p class="hero-sub"><b>Giovanna e Davi</b> · Tóquio · Fuji · Kyoto · Osaka · Busan · Seul · Jeju · Xangai · Pequim · Chengdu · Hong Kong — <b>7 de maio a 12 de junho de 2027</b></p>
+    <p class="hero-sub"><b>Giovanna e Davi</b> · Tóquio · Fuji · Kyoto · Osaka · Busan · Seul · Jeju · Xangai · Pequim · Chengdu · Zhangjiajie · Furong · Hong Kong — <b>7 de maio a 12 de junho de 2027</b></p>
 
     <div class="hero-img">
       <img src="{CAPA["url"]}" alt="{CAPA["alt"]}" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -566,12 +620,12 @@ html = f"""<!DOCTYPE html>
     <div class="hero-info">
       <div>
         <div class="lbl">Detalhes da viagem</div>
-        <p>2 viajantes · 36 noites · 11 cidades em 3 países · gastronomia, vida noturna, cultura com roupas tradicionais, doramas e tecnologia</p>
-        <p class="muted" style="margin-top:8px;font-size:.86rem">Emitida em <b>06/11/2026</b> · câmbio: {CAMBIO} · aéreo internacional já reservado por vocês (chegada a Tóquio 07/05 às 23:55 · saída de Hong Kong 12/06 às 19:40)</p>
+        <p>2 viajantes · 36 noites · 13 cidades em 3 países · gastronomia, vida noturna, cultura com roupas tradicionais, doramas e tecnologia</p>
+        <p class="muted" style="margin-top:8px;font-size:.86rem">Emitida em <b>06/11/2026</b>, atualizada em <b>23/12/2026</b> · câmbio: {CAMBIO} · aéreo internacional já reservado por vocês (chegada a Tóquio 07/05 às 23:55 · saída de Hong Kong 12/06 às 19:40)</p>
       </div>
       <div class="r">
         <div class="lbl">Contato</div>
-        <p>atendimentolusatravel@gmail.com<br>+55 41 99189-6076</p>
+        <p>+55 41 99189-6076</p>
       </div>
     </div>
 
@@ -583,7 +637,7 @@ html = f"""<!DOCTYPE html>
   <!-- ===== 2. RESUMO DO ROTEIRO ===== -->
   <section class="section sh">
     <span class="eyebrow">Resumo</span>
-    <h2>Doze paradas, 36 noites</h2>
+    <h2>Catorze paradas, 36 noites</h2>
     <div class="accent-line"></div>
     <p class="note" style="margin-top:16px">Com chegada em Tóquio e saída por Hong Kong já definidas, a rota segue sempre para o oeste, sem voltar pelo mesmo caminho.</p>
     <div class="tl">
@@ -613,7 +667,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Passagens aéreas</span>
     <h2>Aéreo · voos internos</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Os voos internacionais já estão reservados por vocês. Abaixo, os <b>4 voos diretos</b> dentro da Ásia, com valor para os <b>2 adultos</b> e <b>20 kg de bagagem despachada por pessoa</b>; bagagem extra pode ser comprada.</p>
+    <p class="note" style="margin-top:16px">Os voos internacionais já estão reservados por vocês. Abaixo, os <b>voos diretos</b> dentro da Ásia, com valor para os <b>2 adultos</b> e <b>20 kg de bagagem despachada por pessoa</b>; bagagem extra pode ser comprada.</p>
 {air_html}
   </section>
 
@@ -631,7 +685,7 @@ html = f"""<!DOCTYPE html>
     <span class="eyebrow">Acomodações</span>
     <h2>Hotéis</h2>
     <div class="accent-line"></div>
-    <p class="note" style="margin-top:16px">Na ordem da viagem, valor total do período para os <b>2 adultos</b>. <b>Escolher 1 hotel por cidade.</b> Hotéis em até <b>10x sem juros</b> ou <b>5% de desconto no PIX</b>. Disponibilidade e tarifas são confirmadas no momento da reserva.</p>
+    <p class="note" style="margin-top:16px">Na ordem da viagem, valor total do período para os <b>2 adultos</b>. <b>Escolher 1 hotel por cidade.</b> Hotéis em até <b>10x sem juros</b> ou <b>5% de desconto no PIX</b>, exceto o Tianquan Inn em Furong Town, com pagamento a confirmar. Disponibilidade e tarifas são confirmadas no momento da reserva.</p>
 {hoteis_html}
   </section>
 
@@ -706,7 +760,7 @@ html = f"""<!DOCTYPE html>
     <p class="note" style="margin-top:16px">*Valores totais em reais para os <b>2 adultos</b>. Escolher 1 hotel por cidade, a classe do trem Xangai–Pequim e 1 seguro: por isso o total é uma faixa. <b>O aéreo internacional não consta: já está reservado por vocês.</b> Nada reservado, apenas cotado.</p>
 
     <div class="tbl-wrap"><table>
-      <tr class="head-row"><td>Hotelaria · 35 noites</td><td class="v">Valor · até 10x sem juros</td></tr>
+      <tr class="head-row"><td>Hotelaria · 34 noites cotadas + 1 a cotar</td><td class="v">Valor · até 10x sem juros</td></tr>
 {hotel_rows}
     </table></div>
 
@@ -714,33 +768,34 @@ html = f"""<!DOCTYPE html>
       <tr class="head-row"><td>Navio, voos, trens, transfers, experiências e seguro</td><td class="v">Valor</td></tr>
       <tr class="sec-row"><td colspan="2">Navio · Panstar Cruise</td></tr>
       <tr><td><b>Osaka → Busan · Balcony Suite</b><span class="sub">21/05 · jantar e café da manhã a bordo</span></td><td class="v">R$ {brl(NAVIO)}<span class="sub">{parc(NAVIO, 6)}</span></td></tr>
-      <tr class="sec-row"><td colspan="2">Voos internos · 4 trechos</td></tr>
-      <tr><td><b>Seul → Jeju → Xangai · Pequim → Chengdu → Hong Kong</b><span class="sub">27/05, 30/05, 05/06 e 08/06 · 20 kg por pessoa</span></td><td class="v">R$ {brl(VOOS_T)}<span class="sub">2x de R$ {brl(VOOS_T / 2)}</span></td></tr>
+      <tr class="sec-row"><td colspan="2">Voos internos · 3 trechos cotados</td></tr>
+      <tr><td><b>Seul → Jeju → Xangai · Pequim → Chengdu</b><span class="sub">27/05, 30/05 e 05/06 · 20 kg por pessoa</span></td><td class="v">R$ {brl(VOOS_T)}<span class="sub">2x de R$ {brl(VOOS_T / 2)}</span></td></tr>
       <tr class="sec-row"><td colspan="2">Trens · {N_TRECHOS} trechos</td></tr>
       <tr><td><b>Japão, Coreia e China · primeira classe</b><span class="sub">Xangai–Pequim em primeira classe</span></td><td class="v">R$ {brl(TRENS_T)}<span class="sub">{parc(TRENS_T, 6)}</span></td></tr>
       <tr><td><b>Com classe executiva Xangai–Pequim</b><span class="sub">alternativa · escolher 1</span></td><td class="v">R$ {brl(TRENS_TX)}<span class="sub">{parc(TRENS_TX, 6)}</span></td></tr>
       <tr class="sec-row"><td colspan="2">Transfers privativos · {len(TRANSFERS)} trechos</td></tr>
       <tr><td><b>Aeroportos, porto e estações</b><span class="sub">07/05 a 12/06 · com recepção</span></td><td class="v">R$ {brl(TRANSF_T)}<span class="sub">{parc(TRANSF_T, 6)}</span></td></tr>
       <tr class="sec-row"><td colspan="2">Guias, motorista e experiências · {N_PASSEIOS} itens</td></tr>
-      <tr><td><b>9 dias com guia particular, motorista em Jeju, DisneySea, soju, hanbok, excursão em Jeju e aula de culinária</b><span class="sub">detalhe na seção Passeios e ingressos</span></td><td class="v">R$ {brl(PASS_T)}<span class="sub">{parc(PASS_T, 6)}</span></td></tr>
+      <tr><td><b>8 dias com guia particular, motorista em Jeju, DisneySea, soju, hanbok, excursão em Jeju e aula de culinária</b><span class="sub">detalhe na seção Passeios e ingressos</span></td><td class="v">R$ {brl(PASS_T)}<span class="sub">{parc(PASS_T, 6)}</span></td></tr>
       <tr class="sec-row"><td colspan="2">Seguro viagem · escolher 1</td></tr>
 {seg_rows}
     </table></div>
 
-    <div class="flval"><span class="lbl">Total estimado da viagem</span><div class="amt"><div class="t">R$ {brl(TOT_MIN)} – {brl(TOT_MAX)}</div><div class="p">da combinação mais econômica à mais completa, sem o Mitsui Kyoto</div></div></div>
+    <div class="flag-note"><b>Ainda a cotar, fora do total abaixo:</b> hotel em Zhangjiajie (08/06) · voo Chengdu → Zhangjiajie (08/06) · transfer aeroporto → hotel em Zhangjiajie (08/06) · carro Zhangjiajie → Furong Town (09/06) · trem-bala Furong Town → Hong Kong (10/06) · transfer estação West Kowloon → hotel (10/06). Os hotéis de Hong Kong estão com valor proporcional a 2 noites e serão reconfirmados. Quando esses valores chegarem, o total é atualizado.</div>
+    <div class="flval"><span class="lbl">Total estimado da viagem · parcial</span><div class="amt"><div class="t">R$ {brl(TOT_MIN)} – {brl(TOT_MAX)}</div><div class="p">da combinação mais econômica à mais completa, sem o Mitsui Kyoto</div></div></div>
     <div class="flval" style="background:var(--green-soft)"><span class="lbl">Com o HOTEL THE MITSUI KYOTO em Kyoto</span><div class="amt"><div class="t">até R$ {brl(TOT_MAX_M)}</div><div class="p">combinação mais completa com o Mitsui Kyoto</div></div></div>
     <p class="note"><b>Como é calculado:</b> {calc}. O valor final depende dos hotéis, da classe do trem e do seguro escolhidos.</p>
 
     <div class="pay">
       <div class="box">
         <h4>Condições de pagamento</h4>
-        <p><b>Hotéis</b>: até <b>10x sem juros</b> ou <b>5% de desconto no PIX</b></p>
+        <p><b>Hotéis</b>: até <b>10x sem juros</b> ou <b>5% de desconto no PIX</b> · Tianquan Inn (Furong Town): a confirmar</p>
         <p><b>Navio, trens, transfers, guias e experiências, seguro</b>: até <b>6x</b> ou <b>10% de desconto no PIX</b></p>
         <p><b>Voos internos</b>: PIX ou até <b>2x</b> no cartão</p>
       </div>
       <div class="box">
         <h4>Referência</h4>
-        <p>Cotação emitida em 06/11/2026 · valores em <b>BRL</b></p>
+        <p>Cotação emitida em 06/11/2026, atualizada em 23/12/2026 · valores em <b>BRL</b></p>
         <p>Câmbio: {CAMBIO}</p>
         <p class="muted" style="margin-top:8px;font-size:.82rem">Tarifas de hotel, voo e trem são dinâmicas e podem mudar até o fechamento.</p>
       </div>
@@ -761,7 +816,8 @@ html = f"""<!DOCTYPE html>
         <li>Este documento não constitui confirmação ou reserva firme dos serviços descritos.</li>
         <li>A confirmação está sujeita à disponibilidade no momento do pagamento.</li>
         <li>Preços dinâmicos de companhias aéreas, ferroviárias e hotéis; horários sujeitos a alteração.</li>
-        <li>As corridas do Dragon Boat estão previstas para 09/06; a data oficial sai mais perto do evento.</li>
+        <li>Com a parada em Zhangjiajie e Furong Town, o passeio do Dragon Boat em Hong Kong (09/06) saiu do roteiro.</li>
+        <li>Tianquan Inn: cancelamento grátis até 07/06/2027, às 23:00.</li>
       </ul>
     </div>
   </section>
@@ -769,7 +825,7 @@ html = f"""<!DOCTYPE html>
   <footer class="footer">
     <img class="footlogo" src="img/logo-white.png" alt="Lusa Travel" onerror="this.outerHTML='<div class=brandtext>LUSA TRAVEL</div>'">
     <div class="contact">
-      atendimentolusatravel@gmail.com&nbsp; · &nbsp;+55 41 99189-6076<br>
+      +55 41 99189-6076<br>
       Rua Grã Nicco, 113 — Sala 102, Bloco 2 · Curitiba - PR
     </div>
     <div class="fnote">*Nada reservado, apenas cotado.</div>
@@ -806,7 +862,7 @@ def compacta(h):
 html = compacta(html)
 (ROOT / "src").mkdir(exist_ok=True)
 (ROOT / "src" / "index.html").write_text(html)
-faltam = [h["slug"] for c in CIDADES for h in c["hoteis"] if len(FOTOS.get(h["slug"], {}).get("fotos", [])) != 6]
+faltam = [h["slug"] for c in CIDADES_Q for h in c["hoteis"] if len(FOTOS.get(h["slug"], {}).get("fotos", [])) != 6]
 print("ok", len(html.encode()), "hoteis", N_HOTEIS, "passeios", N_PASSEIOS, "sem 6 fotos:", faltam)
 for s in SUBS:
     print("  sub:", s)
