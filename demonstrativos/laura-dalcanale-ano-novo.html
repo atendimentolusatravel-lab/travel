@@ -233,10 +233,10 @@ const PAGAMENTOS = [
     parcelas:null, valor:13128.00 },
   { servico:'Aegean · Atenas → Istambul', cartao:'Pago', titular:'Forma não informada',
     parcelas:null, valor:8059.50 },
-  { servico:'Seguro viagem — Laura', cartao:'Pago', titular:'Forma não informada',
-    parcelas:null, valor:812.24 },
-  { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', cartao:'Pago', titular:'Forma não informada',
-    parcelas:null, valor:2341.87 },
+  { servico:'Seguro viagem — Laura', cartao:'Elo final 4317', titular:'Laura Dalcanale',
+    parcelas:null, parcTxt:'À vista', valor:812.24 },
+  { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', cartao:'Elo final 4317', titular:'Laura Dalcanale',
+    parcelas:null, parcTxt:'5x', valor:2341.87 },
 ];
 
 // Saldo a pagar: { servico, detalhe, valor }
@@ -282,7 +282,7 @@ if (PAGAMENTOS.length) {
       <tbody>${PAGAMENTOS.map(p=>`<tr>
         <td><div class="svc">${p.servico}</div></td>
         <td><div class="card">${p.cartao}</div><div class="hold">${p.titular}</div></td>
-        <td class="num">${p.parcelas?`<span class="parc">${p.parcelas}x de ${brl(Math.round(p.valor*100/p.parcelas)/100)}</span>`:'—'}</td>
+        <td class="num">${p.parcelas?`<span class="parc">${p.parcelas}x de ${brl(Math.round(p.valor*100/p.parcelas)/100)}</span>`:(p.parcTxt?`<span class="parc">${p.parcTxt}</span>`:'—')}</td>
         <td class="num">${brl(p.valor)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td colspan="3">Total pago</td><td class="num">${brl(payC/100)}</td></tr></tfoot>
     </table></div>`;
