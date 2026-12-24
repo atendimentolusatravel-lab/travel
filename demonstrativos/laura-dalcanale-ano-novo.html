@@ -223,15 +223,18 @@ const PAGAMENTOS = [
     parcelas:10, valor:33300.00 },
   { servico:'Bilhete aéreo nacional — LATAM', cartao:'Visa Unique Santander final 5876', titular:'Laura Dalcanale',
     parcelas:4, valor:15512.60 },
+  { servico:'Bilhetes aéreos — Aegean · Atenas → Istambul', cartao:'Pago', titular:'Forma não informada',
+    parcelas:null, valor:8059.50 },
+  { servico:'Seguro viagem — Laura', cartao:'Pago', titular:'Forma não informada',
+    parcelas:null, valor:812.24 },
+  { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', cartao:'Pago', titular:'Forma não informada',
+    parcelas:null, valor:2341.87 },
 ];
 
 // Saldo a pagar: { servico, detalhe, valor }
 const SALDO = [
   { servico:'Bilhetes aéreos — Economy Premium', detalhe:'50% restante', valor:33300.00 },
   { servico:'Marcação de assentos — Economy Premium', detalhe:'Valor integral', valor:3726.48 },
-  { servico:'Bilhetes aéreos — Aegean · Atenas → Istambul', detalhe:'Valor integral', valor:8059.50 },
-  { servico:'Seguro viagem — Laura', detalhe:'Valor integral', valor:812.24 },
-  { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', detalhe:'Valor integral', valor:2341.87 },
 ];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
