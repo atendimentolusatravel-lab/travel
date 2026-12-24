@@ -47,7 +47,7 @@ tr, .total, .sec-hd{ break-inside:avoid; }
 .eyebrow{ font-size:7pt; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-txt); }
 
 /* Cliente */
-.client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:6mm; border-bottom:1px solid var(--line); }
+.client{ display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:end; padding-bottom:5mm; border-bottom:1px solid var(--line); }
 .client .name{ font-size:17pt; font-weight:700; color:var(--ink); letter-spacing:.01em; margin-top:1.5mm; line-height:1.2; }
 .client .trip{ font-size:9.5pt; color:var(--green); font-weight:500; margin-top:1.5mm; }
 .kpis{ display:flex; gap:7mm; }
@@ -55,14 +55,14 @@ tr, .total, .sec-hd{ break-inside:avoid; }
 .kpi .v{ font-size:13pt; font-weight:700; color:var(--green); line-height:1.1; margin-top:1mm; white-space:nowrap; }
 
 /* Tabela */
-.sec{ margin-top:6mm; }
+.sec{ margin-top:5mm; }
 .sec-hd{ display:flex; align-items:center; gap:3mm; margin-bottom:3mm; }
 .sec-hd .n{ width:6.5mm; height:6.5mm; border-radius:50%; background:var(--green); color:var(--gold); font-size:7.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
 .sec-hd .t{ font-size:10.5pt; font-weight:600; color:var(--green); letter-spacing:.02em; }
 table{ width:100%; border-collapse:collapse; font-size:8.5pt; }
 thead th{ background:var(--green); color:#fff; font-weight:500; font-size:6.8pt; letter-spacing:.14em; text-transform:uppercase; padding:2.6mm 3mm; text-align:left; }
 thead th.num{ text-align:right; }
-tbody td{ padding:2.2mm 3mm; border-bottom:1px solid var(--line); vertical-align:top; }
+tbody td{ padding:1.8mm 3mm; border-bottom:1px solid var(--line); vertical-align:top; }
 tbody tr:nth-child(even) td{ background:#fcfaf6; }
 td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 td.qtd{ text-align:center; }
@@ -207,6 +207,8 @@ const SERVICOS = [
     passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:3726.48 },
   { cat:'Aéreo', servico:'Bilhete aéreo nacional — LATAM', detalhe:'Curitiba (CWB) ⇄ São Paulo (GRU) · ida e volta',
     passageiros:'—', qtd:1, valor:15512.60 },
+  { cat:'Aéreo', servico:'Bilhetes aéreos — Aegean · Atenas → Istambul', detalhe:'04/01/2027 · voo A3 992 · 5 bilhetes · R$ 1.611,90 cada',
+    passageiros:'Laura, Artur, Adriano, Amanda e Priscila', qtd:5, valor:8059.50 },
   { cat:'Seguro viagem', servico:'Seguro viagem', detalhe:'1 segurado',
     passageiros:'Laura Dalcanale Pereira Alves', qtd:1, valor:812.24 },
   { cat:'Seguro viagem', servico:'Seguro viagem', detalhe:'4 segurados',
@@ -227,6 +229,7 @@ const PAGAMENTOS = [
 const SALDO = [
   { servico:'Bilhetes aéreos — Economy Premium', detalhe:'50% restante', valor:33300.00 },
   { servico:'Marcação de assentos — Economy Premium', detalhe:'Valor integral', valor:3726.48 },
+  { servico:'Bilhetes aéreos — Aegean · Atenas → Istambul', detalhe:'Valor integral', valor:8059.50 },
   { servico:'Seguro viagem — Laura', detalhe:'Valor integral', valor:812.24 },
   { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', detalhe:'Valor integral', valor:2341.87 },
 ];
