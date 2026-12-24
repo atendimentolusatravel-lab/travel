@@ -225,6 +225,10 @@ const PAGAMENTOS = [
     parcelas:10, valor:33300.00 },
   { servico:'Bilhete aéreo nacional — LATAM', cartao:'Visa Unique Santander final 5876', titular:'Laura Dalcanale',
     parcelas:4, valor:15512.60 },
+  { servico:'Bilhetes aéreos — Economy Premium', cartao:'PIX', titular:'50% restante',
+    parcelas:null, valor:33300.00 },
+  { servico:'Marcação de assentos — Economy Premium', cartao:'PIX', titular:'Valor integral',
+    parcelas:null, valor:3726.48 },
   { servico:'Lufthansa · Munique → Atenas', cartao:'Pago', titular:'Forma não informada',
     parcelas:null, valor:13128.00 },
   { servico:'Aegean · Atenas → Istambul', cartao:'Pago', titular:'Forma não informada',
@@ -236,10 +240,7 @@ const PAGAMENTOS = [
 ];
 
 // Saldo a pagar: { servico, detalhe, valor }
-const SALDO = [
-  { servico:'Bilhetes aéreos — Economy Premium', detalhe:'50% restante', valor:33300.00 },
-  { servico:'Marcação de assentos — Economy Premium', detalhe:'Valor integral', valor:3726.48 },
-];
+const SALDO = [];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cents = v => Math.round(v*100);
@@ -301,6 +302,7 @@ if (SALDO.length) {
 }
 document.getElementById('t-pago').textContent = brl(payC/100);
 document.getElementById('t-saldo').textContent = brl(saldoC/100);
+if (saldoC === 0) document.querySelector('.total .split').innerHTML = `Pago <b>${brl(payC/100)}</b><span class="dot">·</span><b class="due">Quitado</b>`;
 window.__check = { total: totalC, pago: payC, saldo: saldoC, fecha: totalC === payC + saldoC };
 </script>
 </body>
