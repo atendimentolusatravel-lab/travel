@@ -12,7 +12,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap');
 
 :root{
-  --gold:#da8d00;        /* FIXO — nunca muda */
+  --gold:#c9a24a;        /* FIXO — nunca muda (barras, badges, fundos escuros) */
+  --gold-txt:#a8843a;    /* ouro para texto pequeno sobre fundo claro */
   --dest:#730505;        /* COR DE DESTINO — troque por viagem (Itália=#730505) */
   --ink:#1a1510;         /* preto quente */
   --char:#333131;        /* carvão / texto */
@@ -45,7 +46,7 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .ft .sep{ color:rgba(255,255,255,.2); }
 
 .body{ padding:16mm 22mm; flex:1; }
-.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.eyebrow{ font-size:8pt; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-txt); font-weight:700; }
 .h2{ font-size:22pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; margin:4mm 0 8mm; }
 
 /* ══ CAPA ══ */
@@ -84,7 +85,7 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .dest-hd{ background:var(--dest); padding:5mm 22mm; display:flex; align-items:center;
   justify-content:space-between; flex-shrink:0; }
 .dest-hd .city{ font-size:12pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85); }
-.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(218,141,0,.9);
+.dest-hd .no{ width:12mm; height:12mm; border-radius:50%; border:2px solid rgba(201,162,74,.9);
   color:var(--gold); font-weight:800; font-size:12pt; display:flex; align-items:center; justify-content:center; }
 .dest-photo{ height:120mm; background:linear-gradient(160deg,#9a8a7a,#4a3a2a); position:relative; flex-shrink:0; }
 .dest-photo .cap{ position:absolute; bottom:6mm; left:22mm; font-size:13pt; font-weight:800;
@@ -93,14 +94,14 @@ html,body{ font-family:var(--sans); color:var(--char); }
 .hotel-card{ margin-top:10mm; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
 .hotel-card .top{ background:#faf7f2; padding:6mm 8mm; border-bottom:1px solid var(--line); }
 .hotel-card .name{ font-size:15pt; font-weight:700; color:var(--ink); }
-.hotel-card .stars{ font-size:14pt; color:var(--gold); letter-spacing:2px; margin-top:1mm; }
+.hotel-card .stars{ font-size:14pt; color:var(--gold-txt); letter-spacing:2px; margin-top:1mm; }
 .hotel-card .rows{ padding:6mm 8mm; display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm; }
 .hotel-card .k{ font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); font-weight:700; }
 .hotel-card .v{ font-size:11pt; font-weight:300; color:var(--char); margin-top:1mm; } /* Poppins Light */
 
 /* ══ ROTEIRO DIA A DIA ══ */
 .day{ margin-bottom:8mm; }
-.day-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+.day-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-txt); }
 .day-t{ font-size:11pt; line-height:1.7; color:var(--char); margin-top:2mm; }
 
 /* ══ VALORES ══ */
@@ -116,7 +117,7 @@ html,body{ font-family:var(--sans); color:var(--char); }
 
 /* ══ CONDIÇÕES ══ */
 .cond{ margin-bottom:7mm; }
-.cond-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm; }
+.cond-h{ font-size:11pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-txt); margin-bottom:2mm; }
 .cond-t{ font-size:11pt; line-height:1.8; color:var(--char); }
 </style>
 </head>
