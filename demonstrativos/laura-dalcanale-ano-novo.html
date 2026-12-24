@@ -196,7 +196,7 @@ tfoot.due td{ color:var(--ink); background:#f7f0e0; border-top:1.5px solid var(-
 </section>
 
 <script>
-const EMISSAO = '22/12/2026';
+const EMISSAO = '24/12/2026';
 
 const SERVICOS = [
   { cat:'Aéreo', servico:'Bilhete aéreo — Executiva', detalhe:'1 bilhete',
@@ -207,6 +207,10 @@ const SERVICOS = [
     passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:3726.48 },
   { cat:'Aéreo', servico:'Bilhete aéreo nacional — LATAM', detalhe:'Curitiba (CWB) ⇄ São Paulo (GRU) · ida e volta',
     passageiros:'—', qtd:1, valor:15512.60 },
+  { cat:'Seguro viagem', servico:'Seguro viagem', detalhe:'1 segurado',
+    passageiros:'Laura Dalcanale Pereira Alves', qtd:1, valor:812.24 },
+  { cat:'Seguro viagem', servico:'Seguro viagem', detalhe:'4 segurados',
+    passageiros:'Artur, Amanda, Adriano e Priscila', qtd:4, valor:2341.87 },
 ];
 
 // Cada pagamento: { servico, cartao, titular, parcelas, valor }  (valor = total pago; parcelas:null = não informado)
@@ -223,6 +227,8 @@ const PAGAMENTOS = [
 const SALDO = [
   { servico:'Bilhetes aéreos — Economy Premium', detalhe:'50% restante', valor:33300.00 },
   { servico:'Marcação de assentos — Economy Premium', detalhe:'Valor integral', valor:3726.48 },
+  { servico:'Seguro viagem — Laura', detalhe:'Valor integral', valor:812.24 },
+  { servico:'Seguro viagem — Artur, Amanda, Adriano e Priscila', detalhe:'Valor integral', valor:2341.87 },
 ];
 
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
